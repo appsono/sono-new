@@ -69,6 +69,7 @@
 - [ ] Library:
   - [ ] Redesign Folder Exclusion to be interactive
   - [ ] Allow Exclusion of individual songs
+- [ ] Android Home screen Widgets
 
 ## Improvements (pre-UI)
 
