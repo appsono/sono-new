@@ -10,8 +10,15 @@
 // MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
 // GNU General Public License for more details.
 
+import 'package:sono/pages/settings/settings_search.dart';
+
 abstract final class SonoRoutes {
   static const settings = '/settings';
+  static const settingsContributors = '/settings/contributors';
+  static const settingsShots = '/settings/shots';
+
+  static String settingsSection(SettingsDestination d) =>
+      d == SettingsDestination.root ? settings : '$settings/${d.name}';
 
   static const songs = '/songs';
   static const recentlyAdded = '/songs/recent';

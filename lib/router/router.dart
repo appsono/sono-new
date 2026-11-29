@@ -10,6 +10,7 @@
 // MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
 // GNU General Public License for more details.
 
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -30,6 +31,20 @@ import 'package:sono/pages/library/subpages/playlists_page.dart';
 import 'package:sono/pages/library/subpages/songs_page.dart';
 //settings pages
 import 'package:sono/pages/settings/settings_page.dart';
+import 'package:sono/pages/settings/settings_search.dart';
+import 'package:sono/pages/settings/subpages/settings_about_page.dart';
+import 'package:sono/pages/settings/subpages/settings_appearance_page.dart';
+import 'package:sono/pages/settings/subpages/settings_backup_page.dart';
+import 'package:sono/pages/settings/subpages/settings_contributors_page.dart';
+import 'package:sono/pages/settings/subpages/settings_discord_page.dart';
+import 'package:sono/pages/settings/subpages/settings_equalizer_page.dart';
+import 'package:sono/pages/settings/subpages/settings_language_page.dart';
+import 'package:sono/pages/settings/subpages/settings_library_page.dart';
+import 'package:sono/pages/settings/subpages/settings_normalisation_page.dart';
+import 'package:sono/pages/settings/subpages/settings_playback_page.dart';
+import 'package:sono/pages/settings/subpages/settings_profile_page.dart';
+import 'package:sono/pages/settings/subpages/settings_scrobbling_page.dart';
+import 'package:sono/pages/settings/subpages/settings_shots_page.dart';
 //other stuff
 import 'package:sono/providers/core_providers.dart';
 import 'package:sono/router/routes.dart';
@@ -41,16 +56,19 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/',
         builder: (_, _) => AppShell(db: ref.read(databaseProvider)),
       ),
+      for (final d in SettingsDestination.values)
+        GoRoute(
+          path: SonoRoutes.settingsSection(d),
+          builder: (_, _) => _settingsPage(ref, d),
+        ),
       GoRoute(
-        path: SonoRoutes.settings,
-        builder: (_, _) {
-          final scanner = ref.read(libraryScannerProvider);
-          return SettingsPage(
-            db: ref.read(databaseProvider),
-            onRescan: () => scanner.scan(force: true),
-            scanProgress: scanner.progress,
-          );
-        },
+        path: SonoRoutes.settingsContributors,
+        builder: (_, _) =>
+            SettingsContributorsPage(db: ref.read(databaseProvider)),
+      ),
+      GoRoute(
+        path: SonoRoutes.settingsShots,
+        builder: (_, _) => SettingsShotsPage(db: ref.read(databaseProvider)),
       ),
       GoRoute(
         path: SonoRoutes.songs,
@@ -131,3 +149,28 @@ final routerProvider = Provider<GoRouter>((ref) {
   ref.onDispose(router.dispose);
   return router;
 });
+
+Widget _settingsPage(Ref ref, SettingsDestination d) {
+  final db = ref.read(databaseProvider);
+  final scanner = ref.read(libraryScannerProvider);
+  Future<void> rescan() => scanner.scan(force: true);
+
+  return switch (d) {
+    SettingsDestination.root => SettingsPage(db: db),
+    SettingsDestination.profile => SettingsProfilePage(db: db),
+    SettingsDestination.appearance => SettingsAppearancePage(db: db),
+    SettingsDestination.language => SettingsLanguagePage(db: db),
+    SettingsDestination.playback => SettingsPlaybackPage(db: db),
+    SettingsDestination.normalisation => SettingsNormalisationPage(db: db),
+    SettingsDestination.equalizer => SettingsEqualizerPage(db: db),
+    SettingsDestination.library => SettingsLibraryPage(
+      db: db,
+      onRescan: rescan,
+      scanProgress: scanner.progress,
+    ),
+    SettingsDestination.discord => SettingsDiscordPage(db: db),
+    SettingsDestination.scrobbling => SettingsScrobblingPage(db: db),
+    SettingsDestination.backup => SettingsBackupPage(db: db),
+    SettingsDestination.about => SettingsAboutPage(db: db),
+  };
+}
