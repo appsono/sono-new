@@ -13,6 +13,7 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/gestures.dart';
@@ -25,6 +26,7 @@ import 'package:image_picker_platform_interface/image_picker_platform_interface.
 
 import 'package:sono/l10n/localizations.dart';
 import 'package:sono/pages/startup_error_page.dart';
+import 'package:sono/providers/core_providers.dart';
 import 'package:sono/services/audio/sleep_timer_service.dart';
 import 'package:sono/services/covers/cover_memory_pressure.dart';
 import 'package:sono/services/device_profile.dart';
@@ -85,7 +87,12 @@ void main() async {
     picker.useAndroidPhotoPicker = true;
   }
 
-  runApp(SonoApp(db: db));
+  runApp(
+    ProviderScope(
+      overrides: [databaseProvider.overrideWithValue(db)],
+      child: const SonoApp(),
+    ),
+  );
 
   //everything below does not affect first paint
   //keystore reads (discord) are slow on android
@@ -161,17 +168,16 @@ Future<SonoDatabase> _startup() async {
   return db;
 }
 
-class SonoApp extends StatefulWidget {
-  final SonoDatabase db;
-  const SonoApp({required this.db, super.key});
+class SonoApp extends ConsumerStatefulWidget {
+  const SonoApp({super.key});
 
   static final messengerKey = GlobalKey<ScaffoldMessengerState>();
 
   @override
-  State<SonoApp> createState() => _SonoAppState();
+  ConsumerState<SonoApp> createState() => _SonoAppState();
 }
 
-class _SonoAppState extends State<SonoApp> with WidgetsBindingObserver {
+class _SonoAppState extends ConsumerState<SonoApp> with WidgetsBindingObserver {
   @override
   void initState() {
     super.initState();
@@ -224,7 +230,7 @@ class _SonoAppState extends State<SonoApp> with WidgetsBindingObserver {
                 }
                 return wrapped;
               },
-              home: AppShell(db: widget.db),
+              home: AppShell(db: ref.watch(databaseProvider)),
             );
           },
         );
