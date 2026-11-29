@@ -15,4 +15,7 @@ abstract final class SonoRoutes {
 
   static String album(int id) => '/album/$id';
   static String artist(int id) => '/artist/$id';
+  static String discography(int artistId) => '/artist/$artistId/discography';
+  static String playlist(int id) => '/playlist/$id';
+  static String genre(String name) => '/genre/${Uri.encodeComponent(name)}';
 }

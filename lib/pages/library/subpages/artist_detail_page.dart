@@ -37,8 +37,6 @@ import 'package:sono/widgets/section.dart';
 import 'package:sono/widgets/header.dart';
 
 import 'package:sono/pages/library/library_sheets.dart';
-import 'package:sono/pages/library/subpages/artist_discography_page.dart';
-import 'package:sono/pages/library/subpages/playlist_detail_page.dart';
 import 'package:sono/router/routes.dart';
 
 const double _bottomInset = SonoSizes.playerHeight + 22 + 16;
@@ -311,11 +309,7 @@ class _ArtistDetailPageState extends State<ArtistDetailPage> {
   Future<void> _openDiscography() async {
     final artist = _artist;
     if (artist == null) return;
-    await Navigator.of(context).push(
-      MaterialPageRoute(
-        builder: (_) => ArtistDiscographyPage(db: widget.db, artist: artist),
-      ),
-    );
+    await context.push(SonoRoutes.discography(artist.id));
     if (!mounted) return;
     await _reloadAlbums();
   }
@@ -337,12 +331,7 @@ class _ArtistDetailPageState extends State<ArtistDetailPage> {
   );
 
   Future<void> _openPlaylist(Playlist playlist) async {
-    await Navigator.of(context).push(
-      MaterialPageRoute(
-        builder: (_) =>
-            PlaylistDetailPage(db: widget.db, playlistId: playlist.id),
-      ),
-    );
+    await context.push(SonoRoutes.playlist(playlist.id));
     if (!mounted) return;
     await _loadRest();
   }

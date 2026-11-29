@@ -11,10 +11,12 @@
 // GNU General Public License for more details.
 
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import 'package:sono/l10n/localizations.dart';
 
 import 'package:sono/db/database.dart';
+import 'package:sono/router/routes.dart';
 import 'package:sono/theme/icons.dart';
 import 'package:sono/theme/theme.dart';
 import 'package:sono/theme/tokens.dart';
@@ -24,7 +26,6 @@ import 'package:sono/widgets/list_row.dart';
 import 'package:sono/widgets/mini_player.dart';
 import 'package:sono/widgets/playlist_cover.dart';
 import 'package:sono/pages/library/playlist_sheets.dart';
-import 'package:sono/pages/library/subpages/playlist_detail_page.dart';
 
 enum PlaylistListSource { all, search }
 
@@ -96,12 +97,7 @@ class _PlaylistsPageState extends State<PlaylistsPage> {
   }
 
   void _openPlaylist(int playlistId) async {
-    await Navigator.of(context).push(
-      MaterialPageRoute(
-        builder: (_) =>
-            PlaylistDetailPage(db: widget.db, playlistId: playlistId),
-      ),
-    );
+    await context.push(SonoRoutes.playlist(playlistId));
     if (mounted) _load();
   }
 

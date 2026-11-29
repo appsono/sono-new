@@ -21,7 +21,6 @@ import 'package:sono/db/database.dart';
 import 'package:sono/main.dart' show kShots;
 import 'package:sono/pages/home/home_actions.dart';
 import 'package:sono/pages/library/playlist_sheets.dart';
-import 'package:sono/pages/library/subpages/playlist_detail_page.dart';
 import 'package:sono/pages/player/player_colors.dart';
 import 'package:sono/pages/settings/subpages/settings_shots_page.dart';
 import 'package:sono/router/routes.dart';
@@ -556,9 +555,7 @@ class _HomePageState extends State<HomePage> {
                       );
                       if (newId == null || !context.mounted) return;
                       //jump into new playlist after creation
-                      _push(
-                        PlaylistDetailPage(db: widget.db, playlistId: newId),
-                      );
+                      context.push(SonoRoutes.playlist(newId));
                     },
                   ),
                 ),

@@ -16,6 +16,9 @@ import 'package:go_router/go_router.dart';
 import 'package:sono/pages/app_shell.dart';
 import 'package:sono/pages/library/subpages/album_detail_page.dart';
 import 'package:sono/pages/library/subpages/artist_detail_page.dart';
+import 'package:sono/pages/library/subpages/artist_discography_page.dart';
+import 'package:sono/pages/library/subpages/genre_detail_page.dart';
+import 'package:sono/pages/library/subpages/playlist_detail_page.dart';
 import 'package:sono/pages/settings/settings_page.dart';
 import 'package:sono/providers/core_providers.dart';
 import 'package:sono/router/routes.dart';
@@ -50,6 +53,27 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (_, state) => ArtistDetailPage(
           db: ref.read(databaseProvider),
           artistId: int.parse(state.pathParameters['id']!),
+        ),
+      ),
+      GoRoute(
+        path: '/artist/:id/discography',
+        builder: (_, state) => ArtistDiscographyPage(
+          db: ref.read(databaseProvider),
+          artistId: int.parse(state.pathParameters['id']!),
+        ),
+      ),
+      GoRoute(
+        path: '/playlist/:id',
+        builder: (_, state) => PlaylistDetailPage(
+          db: ref.read(databaseProvider),
+          playlistId: int.parse(state.pathParameters['id']!),
+        ),
+      ),
+      GoRoute(
+        path: '/genre/:name',
+        builder: (_, state) => GenreDetailPage(
+          db: ref.read(databaseProvider),
+          genre: state.pathParameters['name']!,
         ),
       ),
     ],

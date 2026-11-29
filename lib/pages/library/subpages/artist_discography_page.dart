@@ -35,11 +35,11 @@ enum DiscographyFilter { albums, singleEps, featured }
 
 class ArtistDiscographyPage extends StatefulWidget {
   final SonoDatabase db;
-  final Artist artist;
+  final int artistId;
 
   const ArtistDiscographyPage({
     required this.db,
-    required this.artist,
+    required this.artistId,
     super.key,
   });
 
@@ -61,7 +61,7 @@ class _ArtistDiscographyPageState extends State<ArtistDiscographyPage> {
   /// Their own albums, collabs and features (deduped)
   Future<void> _load() async {
     final db = widget.db;
-    final id = widget.artist.id;
+    final id = widget.artistId;
     try {
       final own = await db.getArtistAlbumsWithMetadata(id);
       final featured = (await db.getArtistFeaturedAlbumIds(id)).toSet();

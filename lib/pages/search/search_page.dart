@@ -31,8 +31,6 @@ import 'package:sono/theme/tokens.dart';
 //library stuff
 import 'package:sono/pages/library/library_sheets.dart';
 import 'package:sono/pages/library/playlist_sheets.dart';
-import 'package:sono/pages/library/subpages/playlist_detail_page.dart';
-import 'package:sono/pages/library/subpages/genre_detail_page.dart';
 import 'package:sono/pages/library/subpages/genres_page.dart';
 
 //widgets
@@ -603,9 +601,7 @@ class _SearchPageState extends State<SearchPage> {
                           subtitle: l.commonSongsCount(
                             _playlistCounts[p.id] ?? 0,
                           ),
-                          onTap: () => _push(
-                            PlaylistDetailPage(db: widget.db, playlistId: p.id),
-                          ),
+                          onTap: () => context.push(SonoRoutes.playlist(p.id)),
                           onLongPress: () => _openPlaylistSheet(p),
                           onMore: () => _openPlaylistSheet(p),
                         );
@@ -642,9 +638,7 @@ class _SearchPageState extends State<SearchPage> {
                           ),
                           title: g.genre,
                           subtitle: l.commonSongsCount(g.count),
-                          onTap: () => _push(
-                            GenreDetailPage(db: widget.db, genre: g.genre),
-                          ),
+                          onTap: () => context.push(SonoRoutes.genre(g.genre)),
                         );
                       },
                     ),
@@ -759,9 +753,8 @@ class _SearchPageState extends State<SearchPage> {
                             genre: g.genre,
                             count: g.count,
                             accent: _accentForIndex(context, i),
-                            onTap: () => _push(
-                              GenreDetailPage(db: widget.db, genre: g.genre),
-                            ),
+                            onTap: () =>
+                                context.push(SonoRoutes.genre(g.genre)),
                           );
                         }, childCount: shown.length),
                       );
