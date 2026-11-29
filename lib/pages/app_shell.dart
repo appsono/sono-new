@@ -10,12 +10,14 @@
 // MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
 // GNU General Public License for more details.
 
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/services.dart';
 import 'package:flutter/material.dart';
 import 'package:drift/drift.dart' show Value;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import 'package:sono/l10n/localizations.dart';
 import 'package:sono/main.dart';
@@ -28,7 +30,6 @@ import 'package:sono/db/database.dart';
 import 'package:sono/pages/home/home_page.dart';
 import 'package:sono/pages/search/search_page.dart';
 import 'package:sono/pages/library/library_page.dart';
-import 'package:sono/pages/settings/settings_page.dart';
 
 import 'package:sono/services/audio/audio_service.dart';
 import 'package:sono/services/migration/legacy_migration_service.dart';
@@ -54,6 +55,7 @@ class _AppShellState extends ConsumerState<AppShell>
   int _tab = 0;
 
   LibraryScanner get _scanner => ref.read(libraryScannerProvider);
+  late final StreamSubscription<void> _scanDone;
 
   @override
   void initState() {
@@ -64,7 +66,8 @@ class _AppShellState extends ConsumerState<AppShell>
       AudioService.instance.loadState();
     });
     _deleteBrokenGenre();
-    _scanAndOfferMigration();
+    _scanDone = _scanner.completed.listen((_) => _offerLegacyMigration());
+    _scanner.scan();
     _checkForUpdates();
     if (Platform.isAndroid && !kShots) {
       WidgetsBinding.instance.addPostFrameCallback(
@@ -99,6 +102,7 @@ class _AppShellState extends ConsumerState<AppShell>
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     SystemChrome.setSystemUIChangeCallback(null);
+    _scanDone.cancel();
     super.dispose();
   }
 
@@ -112,7 +116,7 @@ class _AppShellState extends ConsumerState<AppShell>
     }
     //activity available, permission dialog can show
     if (state == AppLifecycleState.resumed && _scanner.takePendingScan()) {
-      _scanAndOfferMigration();
+      _scanner.scan();
     }
   }
 
@@ -125,22 +129,7 @@ class _AppShellState extends ConsumerState<AppShell>
     await UpdateService.instance.checkForUpdates();
   }
 
-  void _openSettings() {
-    Navigator.of(context).push(
-      MaterialPageRoute(
-        builder: (_) => SettingsPage(
-          db: widget.db,
-          onRescan: () => _scanAndOfferMigration(force: true),
-          scanProgress: _scanner.progress,
-        ),
-      ),
-    );
-  }
-
-  Future<void> _scanAndOfferMigration({bool force = false}) async {
-    if (!await _scanner.scanIfPermitted(force: force)) return;
-    await _offerLegacyMigration();
-  }
+  void _openSettings() => context.push('/settings');
 
   //runs after scan, album fallback needs populated library
   Future<void> _offerLegacyMigration() async {

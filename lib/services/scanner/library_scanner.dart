@@ -10,6 +10,7 @@
 // MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
 // GNU General Public License for more details.
 
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -29,6 +30,9 @@ class LibraryScanner {
   final progress = ValueNotifier<ScanProgress?>(null);
   final version = ValueNotifier<int>(0);
 
+  final _completed = StreamController<void>.broadcast();
+  Stream<void> get completed => _completed.stream;
+
   DateTime _lastProgressPush = DateTime.fromMillisecondsSinceEpoch(0);
   bool _permissionPending = false;
 
@@ -40,8 +44,8 @@ class LibraryScanner {
     return pending;
   }
 
-  Future<bool> scanIfPermitted({bool force = false}) async {
-    if (Platform.isAndroid && !await _ensureMediaPermission()) return false;
+  Future<void> scan({bool force = false}) async {
+    if (Platform.isAndroid && !await _ensureMediaPermission()) return;
     final forced = force || await _db.takeForceRescan();
     final settings = ScanSettings(_db);
     final config = await settings.load();
@@ -64,7 +68,7 @@ class LibraryScanner {
       progress.value = null;
     }
     markLibraryChanged();
-    return true;
+    _completed.add(null);
   }
 
   //permission requests wait until an activity exists
@@ -85,6 +89,7 @@ class LibraryScanner {
   }
 
   void dispose() {
+    _completed.close();
     progress.dispose();
     version.dispose();
   }

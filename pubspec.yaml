@@ -39,6 +39,9 @@ dependencies:
   flutter_riverpod: ^3.3.2
   rxdart: ^0.28.0
 
+  # navigation
+  go_router: ^17.5.0
+
   # files & storage
   file_picker: ^11.0.2
   flutter_secure_storage: ^10.0.0

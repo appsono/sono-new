@@ -27,16 +27,16 @@ import 'package:image_picker_platform_interface/image_picker_platform_interface.
 import 'package:sono/l10n/localizations.dart';
 import 'package:sono/pages/startup_error_page.dart';
 import 'package:sono/providers/core_providers.dart';
+import 'package:sono/router/router.dart';
+
+import 'package:sono/db/database.dart';
+import 'package:sono/services/audio/audio_handler.dart';
+import 'package:sono/services/audio/audio_service.dart' as sono;
+import 'package:sono/services/audio/audio_effects_service.dart';
 import 'package:sono/services/audio/sleep_timer_service.dart';
 import 'package:sono/services/covers/cover_memory_pressure.dart';
 import 'package:sono/services/device_profile.dart';
 import 'package:sono/services/locale_service.dart';
-
-import 'package:sono/db/database.dart';
-import 'package:sono/pages/app_shell.dart';
-import 'package:sono/services/audio/audio_handler.dart';
-import 'package:sono/services/audio/audio_service.dart' as sono;
-import 'package:sono/services/audio/audio_effects_service.dart';
 import 'package:sono/services/discord_rpc/discord_rpc_service.dart';
 import 'package:sono/services/scrobble/audio_binder.dart';
 import 'package:sono/services/scrobble/scrobble_service.dart';
@@ -205,7 +205,8 @@ class _SonoAppState extends ConsumerState<SonoApp> with WidgetsBindingObserver {
         return ValueListenableBuilder<Locale?>(
           valueListenable: LocaleService.notifier,
           builder: (_, locale, _) {
-            return MaterialApp(
+            return MaterialApp.router(
+              routerConfig: ref.watch(routerProvider),
               scaffoldMessengerKey: SonoApp.messengerKey,
               debugShowCheckedModeBanner: !kShots,
               theme: buildSonoTheme(colors),
@@ -230,7 +231,6 @@ class _SonoAppState extends ConsumerState<SonoApp> with WidgetsBindingObserver {
                 }
                 return wrapped;
               },
-              home: AppShell(db: ref.watch(databaseProvider)),
             );
           },
         );
