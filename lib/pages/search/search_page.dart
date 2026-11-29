@@ -31,7 +31,6 @@ import 'package:sono/theme/tokens.dart';
 //library stuff
 import 'package:sono/pages/library/library_sheets.dart';
 import 'package:sono/pages/library/playlist_sheets.dart';
-import 'package:sono/pages/library/subpages/genres_page.dart';
 
 //widgets
 import 'package:sono/widgets/header.dart';
@@ -271,9 +270,6 @@ class _SearchPageState extends State<SearchPage> {
         playlist: playlist,
         onChanged: () {},
       );
-
-  void _push(Widget page) =>
-      Navigator.of(context).push(MaterialPageRoute(builder: (_) => page));
 
   void _onFilter(SearchFilter f) {
     if (f == _filter) return;
@@ -718,7 +714,7 @@ class _SearchPageState extends State<SearchPage> {
                         const Spacer(),
                         if (_allGenres.length > _kGenreBrowseCap)
                           GestureDetector(
-                            onTap: () => _push(GenresPage(db: widget.db)),
+                            onTap: () => context.push(SonoRoutes.genres),
                             behavior: HitTestBehavior.opaque,
                             child: Text(
                               l.commonSeeAll,

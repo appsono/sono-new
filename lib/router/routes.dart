@@ -13,6 +13,16 @@
 abstract final class SonoRoutes {
   static const settings = '/settings';
 
+  static const songs = '/songs';
+  static const recentlyAdded = '/songs/recent';
+  static const likedSongs = '/songs/liked';
+  static const albums = '/albums';
+  static const favoriteAlbums = '/albums/favorites';
+  static const artists = '/artists';
+  static const favoriteArtists = '/artists/favorites';
+  static const playlists = '/playlists';
+  static const genres = '/genres';
+
   static String album(int id) => '/album/$id';
   static String artist(int id) => '/artist/$id';
   static String discography(int artistId) => '/artist/$artistId/discography';

@@ -14,12 +14,23 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:sono/pages/app_shell.dart';
+//library pages
 import 'package:sono/pages/library/subpages/album_detail_page.dart';
+import 'package:sono/pages/library/subpages/albums_page.dart';
 import 'package:sono/pages/library/subpages/artist_detail_page.dart';
 import 'package:sono/pages/library/subpages/artist_discography_page.dart';
+import 'package:sono/pages/library/subpages/artists_page.dart';
+import 'package:sono/pages/library/subpages/favorite_albums_page.dart';
+import 'package:sono/pages/library/subpages/favorite_artists_page.dart';
 import 'package:sono/pages/library/subpages/genre_detail_page.dart';
+import 'package:sono/pages/library/subpages/genres_page.dart';
+import 'package:sono/pages/library/subpages/liked_songs_page.dart';
 import 'package:sono/pages/library/subpages/playlist_detail_page.dart';
+import 'package:sono/pages/library/subpages/playlists_page.dart';
+import 'package:sono/pages/library/subpages/songs_page.dart';
+//settings pages
 import 'package:sono/pages/settings/settings_page.dart';
+//other stuff
 import 'package:sono/providers/core_providers.dart';
 import 'package:sono/router/routes.dart';
 
@@ -40,6 +51,45 @@ final routerProvider = Provider<GoRouter>((ref) {
             scanProgress: scanner.progress,
           );
         },
+      ),
+      GoRoute(
+        path: SonoRoutes.songs,
+        builder: (_, _) => SongsPage(db: ref.read(databaseProvider)),
+      ),
+      GoRoute(
+        path: SonoRoutes.recentlyAdded,
+        builder: (_, _) => SongsPage(
+          db: ref.read(databaseProvider),
+          source: SongListSource.recentlyAdded,
+        ),
+      ),
+      GoRoute(
+        path: SonoRoutes.likedSongs,
+        builder: (_, _) => LikedSongsPage(db: ref.read(databaseProvider)),
+      ),
+      GoRoute(
+        path: SonoRoutes.albums,
+        builder: (_, _) => AlbumsPage(db: ref.read(databaseProvider)),
+      ),
+      GoRoute(
+        path: SonoRoutes.favoriteAlbums,
+        builder: (_, _) => FavoriteAlbumsPage(db: ref.read(databaseProvider)),
+      ),
+      GoRoute(
+        path: SonoRoutes.artists,
+        builder: (_, _) => ArtistsPage(db: ref.read(databaseProvider)),
+      ),
+      GoRoute(
+        path: SonoRoutes.favoriteArtists,
+        builder: (_, _) => FavoriteArtistsPage(db: ref.read(databaseProvider)),
+      ),
+      GoRoute(
+        path: SonoRoutes.playlists,
+        builder: (_, _) => PlaylistsPage(db: ref.read(databaseProvider)),
+      ),
+      GoRoute(
+        path: SonoRoutes.genres,
+        builder: (_, _) => GenresPage(db: ref.read(databaseProvider)),
       ),
       GoRoute(
         path: '/album/:id',

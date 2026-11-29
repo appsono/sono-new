@@ -35,9 +35,6 @@ import 'package:sono/theme/icons.dart';
 import 'package:sono/theme/tokens.dart';
 import 'package:sono/theme/theme.dart';
 
-import 'package:sono/pages/library/subpages/songs_page.dart';
-import 'package:sono/pages/library/subpages/albums_page.dart';
-import 'package:sono/pages/library/subpages/artists_page.dart';
 import 'package:sono/pages/library/library_sheets.dart';
 
 import 'package:sono/widgets/changelog_sheet.dart';
@@ -322,10 +319,6 @@ class _HomePageState extends State<HomePage> {
     setState(() => _tintColors = null);
   }
 
-  void _push(Widget page) {
-    Navigator.of(context).push(MaterialPageRoute(builder: (_) => page));
-  }
-
   // ==== long press sheets ====
   Future<void> _openSongSheet(SongWithArtistViewData song) =>
       LibrarySheets.openForSong(context: context, db: widget.db, song: song);
@@ -383,7 +376,7 @@ class _HomePageState extends State<HomePage> {
           SonoSectionHeader(
             title: l.commonAlbums,
             titleStyle: const TextStyle(fontSize: 20),
-            onSeeAll: () => _push(AlbumsPage(db: widget.db)),
+            onSeeAll: () => context.push(SonoRoutes.albums),
           ),
           const SizedBox(height: 12),
           Padding(
@@ -402,7 +395,7 @@ class _HomePageState extends State<HomePage> {
       body = SonoSection(
         title: l.commonAlbums,
         titleStyle: const TextStyle(fontSize: 20),
-        onSeeAll: () => _push(AlbumsPage(db: widget.db)),
+        onSeeAll: () => context.push(SonoRoutes.albums),
         itemExtent: 168,
         children: [
           for (final a in fallback)
@@ -567,12 +560,7 @@ class _HomePageState extends State<HomePage> {
                   child: SonoSection(
                     title: l.homeSectionRecentlyAdded,
                     titleStyle: const TextStyle(fontSize: 20),
-                    onSeeAll: () => _push(
-                      SongsPage(
-                        db: widget.db,
-                        source: SongListSource.recentlyAdded,
-                      ),
-                    ),
+                    onSeeAll: () => context.push(SonoRoutes.recentlyAdded),
                     itemExtent: _recentCardH,
                     children: [
                       for (final (i, s) in _recent!.indexed)
@@ -605,7 +593,7 @@ class _HomePageState extends State<HomePage> {
                   child: SonoSection(
                     title: l.commonArtists,
                     titleStyle: const TextStyle(fontSize: 20),
-                    onSeeAll: () => _push(ArtistsPage(db: widget.db)),
+                    onSeeAll: () => context.push(SonoRoutes.artists),
                     itemExtent: 168,
                     children: _artists!.map((a) {
                       final count = _artistSongCounts?[a.id] ?? 0;
