@@ -14,8 +14,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:sono/pages/app_shell.dart';
+import 'package:sono/pages/library/subpages/album_detail_page.dart';
+import 'package:sono/pages/library/subpages/artist_detail_page.dart';
 import 'package:sono/pages/settings/settings_page.dart';
 import 'package:sono/providers/core_providers.dart';
+import 'package:sono/router/routes.dart';
 
 final routerProvider = Provider<GoRouter>((ref) {
   final router = GoRouter(
@@ -25,7 +28,7 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (_, _) => AppShell(db: ref.read(databaseProvider)),
       ),
       GoRoute(
-        path: '/settings',
+        path: SonoRoutes.settings,
         builder: (_, _) {
           final scanner = ref.read(libraryScannerProvider);
           return SettingsPage(
@@ -34,6 +37,20 @@ final routerProvider = Provider<GoRouter>((ref) {
             scanProgress: scanner.progress,
           );
         },
+      ),
+      GoRoute(
+        path: '/album/:id',
+        builder: (_, state) => AlbumDetailPage(
+          db: ref.read(databaseProvider),
+          albumId: int.parse(state.pathParameters['id']!),
+        ),
+      ),
+      GoRoute(
+        path: '/artist/:id',
+        builder: (_, state) => ArtistDetailPage(
+          db: ref.read(databaseProvider),
+          artistId: int.parse(state.pathParameters['id']!),
+        ),
       ),
     ],
   );

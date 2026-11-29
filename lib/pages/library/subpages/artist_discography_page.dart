@@ -11,6 +11,7 @@
 // GNU General Public License for more details.
 
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import 'package:sono/l10n/localizations.dart';
 import 'package:sono/db/database.dart';
@@ -24,8 +25,8 @@ import 'package:sono/widgets/header.dart';
 import 'package:sono/widgets/mini_player.dart';
 
 import 'package:sono/pages/library/library_sheets.dart';
-import 'package:sono/pages/library/subpages/album_detail_page.dart';
 import 'package:sono/widgets/section.dart';
+import 'package:sono/router/routes.dart';
 
 const double _bottomInset = SonoSizes.playerHeight + 22 + 16;
 
@@ -147,11 +148,7 @@ class _ArtistDiscographyPageState extends State<ArtistDiscographyPage> {
   }
 
   void _openAlbum(int albumId) async {
-    await Navigator.of(context).push(
-      MaterialPageRoute(
-        builder: (_) => AlbumDetailPage(db: widget.db, albumId: albumId),
-      ),
-    );
+    await context.push(SonoRoutes.album(albumId));
     if (!mounted) return;
     await _refreshAlbum(albumId);
   }

@@ -13,12 +13,11 @@
 import 'dart:async';
 import 'dart:math';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:sono_query/sono_query.dart' hide Song;
 import 'package:sono/main.dart';
 
 import 'package:sono/l10n/localizations.dart';
-import 'package:sono/pages/library/subpages/album_detail_page.dart';
-import 'package:sono/pages/library/subpages/artist_detail_page.dart';
 import 'package:sono/utils/queue_origin_label.dart';
 
 import 'package:sono/db/database.dart';
@@ -33,6 +32,7 @@ import 'package:sono/widgets/cover_art.dart';
 import 'package:sono/widgets/bouncy_tap.dart';
 import 'package:sono/widgets/song_sheet.dart';
 import 'package:sono/utils/format_ms.dart';
+import 'package:sono/router/routes.dart';
 
 /// ==== Queue View ====
 ///
@@ -384,16 +384,8 @@ class _PlayerQueueViewState extends State<PlayerQueueView> {
             icon: IconsSheet.albumOutlined,
             label: l.commonGoToAlbum,
             onTap: () {
-              final navigator = Navigator.of(context);
-              Future.microtask(() {
-                if (!context.mounted) return;
-                navigator.push(
-                  MaterialPageRoute(
-                    builder: (_) =>
-                        AlbumDetailPage(db: widget.db, albumId: album.id),
-                  ),
-                );
-              });
+              final router = GoRouter.of(context);
+              Future.microtask(() => router.push(SonoRoutes.album(album.id)));
             },
           ),
         SongSheetAction(
@@ -402,17 +394,11 @@ class _PlayerQueueViewState extends State<PlayerQueueView> {
           onTap: song.artistId == null
               ? () {}
               : () {
-                  final navigator = Navigator.of(context);
+                  final router = GoRouter.of(context);
                   final artistId = song.artistId!;
-                  Future.microtask(() {
-                    if (!navigator.mounted) return;
-                    navigator.push(
-                      MaterialPageRoute(
-                        builder: (_) =>
-                            ArtistDetailPage(db: widget.db, artistId: artistId),
-                      ),
-                    );
-                  });
+                  Future.microtask(
+                    () => router.push(SonoRoutes.artist(artistId)),
+                  );
                 },
         ),
         if (!isCurrent)

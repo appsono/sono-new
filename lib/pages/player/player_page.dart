@@ -12,6 +12,7 @@
 
 import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:sono_query/sono_query.dart' hide Song;
 
 import 'package:sono/main.dart';
@@ -35,12 +36,11 @@ import 'package:sono/widgets/song_sheet.dart';
 import 'package:sono/pages/player/player_queue_view.dart';
 import 'package:sono/pages/player/player_lyrics_view.dart';
 import 'package:sono/pages/library/playlist_sheets.dart';
-import 'package:sono/pages/library/subpages/album_detail_page.dart';
-import 'package:sono/pages/library/subpages/artist_detail_page.dart';
 import 'package:sono/pages/global/edit_tags_page.dart';
 //utils
 import 'package:sono/utils/format_ms.dart';
 import 'package:sono/utils/status_bar_style.dart';
+import 'package:sono/router/routes.dart';
 
 enum _SubView { none, queue, lyrics }
 
@@ -226,17 +226,11 @@ class _FullscreenPlayerState extends State<FullscreenPlayer>
           onGoToArtist: song.artistId == null
               ? null
               : () {
-                  final navigator = Navigator.of(context);
+                  final router = GoRouter.of(context);
                   final artistId = song.artistId!;
-                  Future.microtask(() {
-                    if (!navigator.mounted) return;
-                    navigator.push(
-                      MaterialPageRoute(
-                        builder: (_) =>
-                            ArtistDetailPage(db: widget.db, artistId: artistId),
-                      ),
-                    );
-                  });
+                  Future.microtask(
+                    () => router.push(SonoRoutes.artist(artistId)),
+                  );
                 },
           sharePath: song.path,
         );
@@ -335,32 +329,20 @@ class _FullscreenPlayerState extends State<FullscreenPlayer>
           onGoToAlbum: album == null
               ? null
               : () {
-                  final navigator = Navigator.of(context);
+                  final router = GoRouter.of(context);
                   final albumId = album.id;
-                  Future.microtask(() {
-                    if (!navigator.mounted) return;
-                    navigator.push(
-                      MaterialPageRoute(
-                        builder: (_) =>
-                            AlbumDetailPage(db: widget.db, albumId: albumId),
-                      ),
-                    );
-                  });
+                  Future.microtask(
+                    () => router.push(SonoRoutes.album(albumId)),
+                  );
                 },
           onGoToArtist: song.artistId == null
               ? null
               : () {
-                  final navigator = Navigator.of(context);
+                  final router = GoRouter.of(context);
                   final artistId = song.artistId!;
-                  Future.microtask(() {
-                    if (!navigator.mounted) return;
-                    navigator.push(
-                      MaterialPageRoute(
-                        builder: (_) =>
-                            ArtistDetailPage(db: widget.db, artistId: artistId),
-                      ),
-                    );
-                  });
+                  Future.microtask(
+                    () => router.push(SonoRoutes.artist(artistId)),
+                  );
                 },
           onAddToPlaylist: () {
             Future.microtask(() {

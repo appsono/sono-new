@@ -11,6 +11,7 @@
 // GNU General Public License for more details.
 
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:sono_query/sono_query.dart' hide Song;
 import 'package:sono/main.dart';
 import 'package:sono/pages/global/edit_tags_page.dart';
@@ -18,8 +19,6 @@ import 'package:sono/pages/global/edit_tags_page.dart';
 import 'package:sono/l10n/localizations.dart';
 
 import 'package:sono/db/database.dart';
-import 'package:sono/pages/library/subpages/album_detail_page.dart';
-import 'package:sono/pages/library/subpages/artist_detail_page.dart';
 import 'package:sono/services/audio/audio_service.dart';
 import 'package:sono/theme/icons.dart';
 import 'package:sono/theme/theme.dart';
@@ -27,6 +26,7 @@ import 'package:sono/utils/format_ms.dart';
 import 'package:sono/widgets/song_sheet.dart';
 
 import 'package:sono/pages/library/playlist_sheets.dart';
+import 'package:sono/router/routes.dart';
 
 /// Opens appropriate SongSheet for library item
 ///
@@ -130,28 +130,17 @@ class LibrarySheets {
               : () {
                   Future.microtask(() {
                     if (!context.mounted) return;
-                    Navigator.of(context).push(
-                      MaterialPageRoute(
-                        builder: (_) =>
-                            AlbumDetailPage(db: db, albumId: album.id),
-                      ),
-                    );
+                    context.push(SonoRoutes.album(album.id));
                   });
                 },
           onGoToArtist: song.artistId == null
               ? null
               : () {
-                  final navigator = Navigator.of(context);
+                  final router = GoRouter.of(context);
                   final artistId = song.artistId!;
-                  Future.microtask(() {
-                    if (!navigator.mounted) return;
-                    navigator.push(
-                      MaterialPageRoute(
-                        builder: (_) =>
-                            ArtistDetailPage(db: db, artistId: artistId),
-                      ),
-                    );
-                  });
+                  Future.microtask(
+                    () => router.push(SonoRoutes.artist(artistId)),
+                  );
                 },
           sharePath: song.path,
         );
@@ -270,16 +259,10 @@ class LibrarySheets {
           await db.setAlbumFavorited(album.id, favorited);
         },
         onGoToArtist: () {
-          final navigator = Navigator.of(context);
-          Future.microtask(() {
-            if (!navigator.mounted) return;
-            navigator.push(
-              MaterialPageRoute(
-                builder: (_) =>
-                    ArtistDetailPage(db: db, artistId: album.artistId),
-              ),
-            );
-          });
+          final router = GoRouter.of(context);
+          Future.microtask(
+            () => router.push(SonoRoutes.artist(album.artistId)),
+          );
         },
       ),
     );

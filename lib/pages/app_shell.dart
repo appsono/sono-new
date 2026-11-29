@@ -22,6 +22,7 @@ import 'package:go_router/go_router.dart';
 import 'package:sono/l10n/localizations.dart';
 import 'package:sono/main.dart';
 import 'package:sono/providers/core_providers.dart';
+import 'package:sono/router/routes.dart';
 
 import 'package:sono/widgets/legacy_migration_sheet.dart';
 
@@ -129,7 +130,7 @@ class _AppShellState extends ConsumerState<AppShell>
     await UpdateService.instance.checkForUpdates();
   }
 
-  void _openSettings() => context.push('/settings');
+  void _openSettings() => context.push(SonoRoutes.settings);
 
   //runs after scan, album fallback needs populated library
   Future<void> _offerLegacyMigration() async {

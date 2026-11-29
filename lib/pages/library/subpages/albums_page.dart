@@ -11,6 +11,7 @@
 // GNU General Public License for more details.
 
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import 'package:sono/l10n/localizations.dart';
 
@@ -20,7 +21,7 @@ import 'package:sono/widgets/header.dart';
 import 'package:sono/widgets/list_row.dart';
 import 'package:sono/widgets/mini_player.dart';
 import 'package:sono/pages/library/library_sheets.dart';
-import 'package:sono/pages/library/subpages/album_detail_page.dart';
+import 'package:sono/router/routes.dart';
 
 enum AlbumListSource { all, search }
 
@@ -133,12 +134,7 @@ class _AlbumsPageState extends State<AlbumsPage> {
                         coverPath: _coverPaths?[a.id] ?? '',
                         title: a.title,
                         subtitle: a.artistName ?? l.commonUnknownArtist,
-                        onTap: () => Navigator.of(context).push(
-                          MaterialPageRoute(
-                            builder: (_) =>
-                                AlbumDetailPage(db: widget.db, albumId: a.id),
-                          ),
-                        ),
+                        onTap: () => context.push(SonoRoutes.album(a.id)),
                         onLongPress: () => _openSheet(a),
                         onMore: () => _openSheet(a),
                       );

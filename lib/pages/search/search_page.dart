@@ -13,9 +13,11 @@
 import 'dart:async';
 import 'dart:convert';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import 'package:sono/l10n/localizations.dart';
 import 'package:sono/db/database.dart';
+import 'package:sono/router/routes.dart';
 
 //services
 import 'package:sono/services/audio/audio_service.dart';
@@ -29,8 +31,6 @@ import 'package:sono/theme/tokens.dart';
 //library stuff
 import 'package:sono/pages/library/library_sheets.dart';
 import 'package:sono/pages/library/playlist_sheets.dart';
-import 'package:sono/pages/library/subpages/album_detail_page.dart';
-import 'package:sono/pages/library/subpages/artist_detail_page.dart';
 import 'package:sono/pages/library/subpages/playlist_detail_page.dart';
 import 'package:sono/pages/library/subpages/genre_detail_page.dart';
 import 'package:sono/pages/library/subpages/genres_page.dart';
@@ -506,9 +506,7 @@ class _SearchPageState extends State<SearchPage> {
                             return SearchAlbumRailCard(
                               album: a,
                               coverPath: _albumCovers[a.id] ?? '',
-                              onTap: () => _push(
-                                AlbumDetailPage(db: widget.db, albumId: a.id),
-                              ),
+                              onTap: () => context.push(SonoRoutes.album(a.id)),
                               onLongPress: () => _openAlbumSheet(a),
                             );
                           },
@@ -528,9 +526,7 @@ class _SearchPageState extends State<SearchPage> {
                             coverPath: _albumCovers[a.id] ?? '',
                             title: a.title,
                             subtitle: a.artistName ?? l.commonUnknownArtist,
-                            onTap: () => _push(
-                              AlbumDetailPage(db: widget.db, albumId: a.id),
-                            ),
+                            onTap: () => context.push(SonoRoutes.album(a.id)),
                             onLongPress: () => _openAlbumSheet(a),
                             onMore: () => _openAlbumSheet(a),
                           );
@@ -566,9 +562,7 @@ class _SearchPageState extends State<SearchPage> {
                           subtitle: l.commonSongsCount(
                             _artistsCounts[a.id] ?? 0,
                           ),
-                          onTap: () => _push(
-                            ArtistDetailPage(db: widget.db, artistId: a.id),
-                          ),
+                          onTap: () => context.push(SonoRoutes.artist(a.id)),
                           onLongPress: () => _openArtistSheet(a),
                           onMore: () => _openArtistSheet(a),
                         );

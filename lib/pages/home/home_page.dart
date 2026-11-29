@@ -12,6 +12,7 @@
 
 import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import 'package:sono/l10n/localizations.dart';
 
@@ -23,6 +24,7 @@ import 'package:sono/pages/library/playlist_sheets.dart';
 import 'package:sono/pages/library/subpages/playlist_detail_page.dart';
 import 'package:sono/pages/player/player_colors.dart';
 import 'package:sono/pages/settings/subpages/settings_shots_page.dart';
+import 'package:sono/router/routes.dart';
 
 import 'package:sono/services/appearance_service.dart';
 import 'package:sono/services/audio/audio_service.dart';
@@ -36,9 +38,7 @@ import 'package:sono/theme/theme.dart';
 
 import 'package:sono/pages/library/subpages/songs_page.dart';
 import 'package:sono/pages/library/subpages/albums_page.dart';
-import 'package:sono/pages/library/subpages/album_detail_page.dart';
 import 'package:sono/pages/library/subpages/artists_page.dart';
-import 'package:sono/pages/library/subpages/artist_detail_page.dart';
 import 'package:sono/pages/library/library_sheets.dart';
 
 import 'package:sono/widgets/changelog_sheet.dart';
@@ -393,8 +393,7 @@ class _HomePageState extends State<HomePage> {
               albums: bento,
               coverPaths: covers,
               unknownArtist: l.commonUnknownArtist,
-              onOpen: (a) =>
-                  _push(AlbumDetailPage(db: widget.db, albumId: a.id)),
+              onOpen: (a) => context.push(SonoRoutes.album(a.id)),
               onSheet: _openAlbumSheet,
             ),
           ),
@@ -416,7 +415,7 @@ class _HomePageState extends State<HomePage> {
               titleStyle: Theme.of(
                 context,
               ).textTheme.headlineSmall?.copyWith(fontSize: 13),
-              onTap: () => _push(AlbumDetailPage(db: widget.db, albumId: a.id)),
+              onTap: () => context.push(SonoRoutes.album(a.id)),
               onLongPress: () => _openAlbumSheet(a),
             ),
         ],
@@ -622,9 +621,7 @@ class _HomePageState extends State<HomePage> {
                         titleStyle: Theme.of(
                           context,
                         ).textTheme.headlineSmall?.copyWith(fontSize: 13),
-                        onTap: () => _push(
-                          ArtistDetailPage(db: widget.db, artistId: a.id),
-                        ),
+                        onTap: () => context.push(SonoRoutes.artist(a.id)),
                         onLongPress: () => _openArtistSheet(a),
                       );
                     }).toList(),
