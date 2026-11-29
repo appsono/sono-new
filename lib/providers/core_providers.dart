@@ -14,6 +14,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:sono/db/database.dart';
 import 'package:sono/services/audio/audio_service.dart';
+import 'package:sono/services/scanner/library_scanner.dart';
 
 final databaseProvider = Provider<SonoDatabase>(
   (ref) => throw UnimplementedError('databaseProvider must be overridden'),
@@ -22,3 +23,9 @@ final databaseProvider = Provider<SonoDatabase>(
 final audioServiceProvider = Provider<AudioService>(
   (ref) => AudioService.instance,
 );
+
+final libraryScannerProvider = Provider<LibraryScanner>((ref) {
+  final scanner = LibraryScanner(ref.watch(databaseProvider));
+  ref.onDispose(scanner.dispose);
+  return scanner;
+});

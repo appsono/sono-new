@@ -11,15 +11,17 @@
 // GNU General Public License for more details.
 
 import 'dart:io';
+
 import 'package:flutter/services.dart';
 import 'package:flutter/material.dart';
 import 'package:drift/drift.dart' show Value;
-import 'package:permission_handler/permission_handler.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
 import 'package:sono/l10n/localizations.dart';
 import 'package:sono/main.dart';
-import 'package:sono/services/migration/legacy_migration_service.dart';
+import 'package:sono/providers/core_providers.dart';
+
 import 'package:sono/widgets/legacy_migration_sheet.dart';
-import 'package:sono_query/sono_query.dart' hide Song;
 
 import 'package:sono/db/database.dart';
 
@@ -29,9 +31,9 @@ import 'package:sono/pages/library/library_page.dart';
 import 'package:sono/pages/settings/settings_page.dart';
 
 import 'package:sono/services/audio/audio_service.dart';
-import 'package:sono/services/scanner/scan_service.dart';
+import 'package:sono/services/migration/legacy_migration_service.dart';
+import 'package:sono/services/scanner/library_scanner.dart';
 import 'package:sono/services/update_service.dart';
-import 'package:sono/services/scanner/scan_settings.dart';
 
 import 'package:sono/widgets/mini_player.dart';
 import 'package:sono/widgets/bottom_nav.dart';
@@ -39,22 +41,19 @@ import 'package:sono/widgets/scan_pill.dart';
 
 import 'package:sono/utils/toast.dart';
 
-class AppShell extends StatefulWidget {
+class AppShell extends ConsumerStatefulWidget {
   final SonoDatabase db;
   const AppShell({required this.db, super.key});
 
   @override
-  State<AppShell> createState() => _AppShellState();
+  ConsumerState<AppShell> createState() => _AppShellState();
 }
 
-class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
+class _AppShellState extends ConsumerState<AppShell>
+    with WidgetsBindingObserver {
   int _tab = 0;
-  final _scanProgress = ValueNotifier<ScanProgress?>(null);
-  DateTime _lastProgressPush = DateTime.fromMillisecondsSinceEpoch(0);
-  final _scanVersion = ValueNotifier<int>(0);
 
-  //permission request deferref until next resume
-  bool _scanPending = false;
+  LibraryScanner get _scanner => ref.read(libraryScannerProvider);
 
   @override
   void initState() {
@@ -65,7 +64,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
       AudioService.instance.loadState();
     });
     _deleteBrokenGenre();
-    _checkPermissionAndScan();
+    _scanAndOfferMigration();
     _checkForUpdates();
     if (Platform.isAndroid && !kShots) {
       WidgetsBinding.instance.addPostFrameCallback(
@@ -100,7 +99,6 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     SystemChrome.setSystemUIChangeCallback(null);
-    _scanProgress.dispose();
     super.dispose();
   }
 
@@ -112,10 +110,10 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
       AudioService.instance.flushState();
       return;
     }
-    if (state != AppLifecycleState.resumed || !_scanPending) return;
     //activity available, permission dialog can show
-    _scanPending = false;
-    _checkPermissionAndScan();
+    if (state == AppLifecycleState.resumed && _scanner.takePendingScan()) {
+      _scanAndOfferMigration();
+    }
   }
 
   Future<void> _deleteBrokenGenre() async {
@@ -132,54 +130,15 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
       MaterialPageRoute(
         builder: (_) => SettingsPage(
           db: widget.db,
-          onRescan: () => _checkPermissionAndScan(force: true),
-          scanProgress: _scanProgress,
+          onRescan: () => _scanAndOfferMigration(force: true),
+          scanProgress: _scanner.progress,
         ),
       ),
     );
   }
 
-  //permission requests wait until an activity exists
-  Future<bool> _ensureMediaPermission() async {
-    try {
-      if (await Permission.audio.isGranted ||
-          await Permission.storage.isGranted) {
-        return true;
-      }
-      final audio = await Permission.audio.request();
-      final storage = await Permission.storage.request();
-      return audio.isGranted || storage.isGranted;
-    } on PlatformException catch (e) {
-      debugPrint('permission request deferred, no activity yet: $e');
-      _scanPending = true;
-      return false;
-    }
-  }
-
-  Future<void> _checkPermissionAndScan({bool force = false}) async {
-    if (Platform.isAndroid && !await _ensureMediaPermission()) return;
-    final forced = force || await widget.db.takeForceRescan();
-    final config = await ScanSettings(widget.db).load();
-    final grouping = await ScanSettings(widget.db).loadAlbumGrouping();
-    try {
-      await ScanService(widget.db).scan(
-        config: config,
-        grouping: grouping,
-        force: forced,
-        onProgress: (progress) {
-          final now = DateTime.now();
-          if (now.difference(_lastProgressPush).inMilliseconds < 120) return;
-          _lastProgressPush = now;
-          _scanProgress.value = progress;
-        },
-      );
-    } catch (e, st) {
-      debugPrint('startup scan failed: $e\n$st');
-    } finally {
-      _scanProgress.value = null;
-    }
-    _scanProgress.value = null;
-    _scanVersion.value++;
+  Future<void> _scanAndOfferMigration({bool force = false}) async {
+    if (!await _scanner.scanIfPermitted(force: force)) return;
     await _offerLegacyMigration();
   }
 
@@ -202,7 +161,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
       final result = await service.migrate(dump);
       if (!mounted) return;
 
-      _scanVersion.value++;
+      _scanner.markLibraryChanged();
       context.toast(
         result.likedSongs == 0 &&
                 result.favoriteAlbums == 0 &&
@@ -243,12 +202,12 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
             children: [
               HomePage(
                 db: widget.db,
-                scanVersion: _scanVersion,
+                scanVersion: _scanner.version,
                 onOpenSettings: _openSettings,
               ),
               SearchPage(
                 db: widget.db,
-                scanVersion: _scanVersion,
+                scanVersion: _scanner.version,
                 onOpenSettings: _openSettings,
               ),
               LibraryPage(db: widget.db, onOpenSettings: _openSettings),
@@ -258,7 +217,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
             top: MediaQuery.paddingOf(context).top + 8,
             left: 0,
             right: 0,
-            child: Center(child: SonoScanPill(progress: _scanProgress)),
+            child: Center(child: SonoScanPill(progress: _scanner.progress)),
           ),
           Positioned(
             left: 12,
