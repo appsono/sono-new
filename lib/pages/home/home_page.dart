@@ -12,7 +12,6 @@
 
 import 'dart:async';
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
 
 import 'package:sono/l10n/localizations.dart';
 
@@ -24,6 +23,7 @@ import 'package:sono/pages/library/playlist_sheets.dart';
 import 'package:sono/pages/player/player_colors.dart';
 import 'package:sono/pages/settings/subpages/settings_shots_page.dart';
 import 'package:sono/router/routes.dart';
+import 'package:sono/router/tab_navigation.dart';
 
 import 'package:sono/services/appearance_service.dart';
 import 'package:sono/services/audio/audio_service.dart';
@@ -376,7 +376,7 @@ class _HomePageState extends State<HomePage> {
           SonoSectionHeader(
             title: l.commonAlbums,
             titleStyle: const TextStyle(fontSize: 20),
-            onSeeAll: () => context.push(SonoRoutes.albums),
+            onSeeAll: () => context.pushInTab(SonoRoutes.albums),
           ),
           const SizedBox(height: 12),
           Padding(
@@ -385,7 +385,7 @@ class _HomePageState extends State<HomePage> {
               albums: bento,
               coverPaths: covers,
               unknownArtist: l.commonUnknownArtist,
-              onOpen: (a) => context.push(SonoRoutes.album(a.id)),
+              onOpen: (a) => context.pushInTab(SonoRoutes.album(a.id)),
               onSheet: _openAlbumSheet,
             ),
           ),
@@ -395,7 +395,7 @@ class _HomePageState extends State<HomePage> {
       body = SonoSection(
         title: l.commonAlbums,
         titleStyle: const TextStyle(fontSize: 20),
-        onSeeAll: () => context.push(SonoRoutes.albums),
+        onSeeAll: () => context.pushInTab(SonoRoutes.albums),
         itemExtent: 168,
         children: [
           for (final a in fallback)
@@ -407,7 +407,7 @@ class _HomePageState extends State<HomePage> {
               titleStyle: Theme.of(
                 context,
               ).textTheme.headlineSmall?.copyWith(fontSize: 13),
-              onTap: () => context.push(SonoRoutes.album(a.id)),
+              onTap: () => context.pushInTab(SonoRoutes.album(a.id)),
               onLongPress: () => _openAlbumSheet(a),
             ),
         ],
@@ -548,7 +548,7 @@ class _HomePageState extends State<HomePage> {
                       );
                       if (newId == null || !context.mounted) return;
                       //jump into new playlist after creation
-                      context.push(SonoRoutes.playlist(newId));
+                      context.pushInTab(SonoRoutes.playlist(newId));
                     },
                   ),
                 ),
@@ -560,7 +560,7 @@ class _HomePageState extends State<HomePage> {
                   child: SonoSection(
                     title: l.homeSectionRecentlyAdded,
                     titleStyle: const TextStyle(fontSize: 20),
-                    onSeeAll: () => context.push(SonoRoutes.recentlyAdded),
+                    onSeeAll: () => context.pushInTab(SonoRoutes.recentlyAdded),
                     itemExtent: _recentCardH,
                     children: [
                       for (final (i, s) in _recent!.indexed)
@@ -593,7 +593,7 @@ class _HomePageState extends State<HomePage> {
                   child: SonoSection(
                     title: l.commonArtists,
                     titleStyle: const TextStyle(fontSize: 20),
-                    onSeeAll: () => context.push(SonoRoutes.artists),
+                    onSeeAll: () => context.pushInTab(SonoRoutes.artists),
                     itemExtent: 168,
                     children: _artists!.map((a) {
                       final count = _artistSongCounts?[a.id] ?? 0;
@@ -606,7 +606,7 @@ class _HomePageState extends State<HomePage> {
                         titleStyle: Theme.of(
                           context,
                         ).textTheme.headlineSmall?.copyWith(fontSize: 13),
-                        onTap: () => context.push(SonoRoutes.artist(a.id)),
+                        onTap: () => context.pushInTab(SonoRoutes.artist(a.id)),
                         onLongPress: () => _openArtistSheet(a),
                       );
                     }).toList(),

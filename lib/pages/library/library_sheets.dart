@@ -27,6 +27,7 @@ import 'package:sono/widgets/song_sheet.dart';
 
 import 'package:sono/pages/library/playlist_sheets.dart';
 import 'package:sono/router/routes.dart';
+import 'package:sono/router/tab_navigation.dart';
 
 /// Opens appropriate SongSheet for library item
 ///
@@ -130,7 +131,7 @@ class LibrarySheets {
               : () {
                   Future.microtask(() {
                     if (!context.mounted) return;
-                    context.push(SonoRoutes.album(album.id));
+                    context.pushInTab(SonoRoutes.album(album.id));
                   });
                 },
           onGoToArtist: song.artistId == null
@@ -139,7 +140,7 @@ class LibrarySheets {
                   final router = GoRouter.of(context);
                   final artistId = song.artistId!;
                   Future.microtask(
-                    () => router.push(SonoRoutes.artist(artistId)),
+                    () => router.pushInTab(SonoRoutes.artist(artistId)),
                   );
                 },
           sharePath: song.path,
@@ -261,7 +262,7 @@ class LibrarySheets {
         onGoToArtist: () {
           final router = GoRouter.of(context);
           Future.microtask(
-            () => router.push(SonoRoutes.artist(album.artistId)),
+            () => router.pushInTab(SonoRoutes.artist(album.artistId)),
           );
         },
       ),

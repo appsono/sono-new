@@ -11,7 +11,6 @@
 // GNU General Public License for more details.
 
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
 import 'package:sono/l10n/localizations.dart';
@@ -38,6 +37,7 @@ import 'package:sono/widgets/header.dart';
 
 import 'package:sono/pages/library/library_sheets.dart';
 import 'package:sono/router/routes.dart';
+import 'package:sono/router/tab_navigation.dart';
 
 const double _bottomInset = SonoSizes.playerHeight + 22 + 16;
 const double _scrolledThreshold = 60;
@@ -309,20 +309,20 @@ class _ArtistDetailPageState extends State<ArtistDetailPage> {
   Future<void> _openDiscography() async {
     final artist = _artist;
     if (artist == null) return;
-    await context.push(SonoRoutes.discography(artist.id));
+    await context.pushInTab(SonoRoutes.discography(artist.id));
     if (!mounted) return;
     await _reloadAlbums();
   }
 
   void _openAlbum(int albumId) async {
-    await context.push(SonoRoutes.album(albumId));
+    await context.pushInTab(SonoRoutes.album(albumId));
 
     if (!mounted) return;
     await _reloadAlbums();
   }
 
   void _openArtist(int artistId) async =>
-      await context.push(SonoRoutes.artist(artistId));
+      await context.pushInTab(SonoRoutes.artist(artistId));
 
   Future<void> _openRelatedSheet(Artist artist) => LibrarySheets.openForArtist(
     context: context,
@@ -331,7 +331,7 @@ class _ArtistDetailPageState extends State<ArtistDetailPage> {
   );
 
   Future<void> _openPlaylist(Playlist playlist) async {
-    await context.push(SonoRoutes.playlist(playlist.id));
+    await context.pushInTab(SonoRoutes.playlist(playlist.id));
     if (!mounted) return;
     await _loadRest();
   }

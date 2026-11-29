@@ -41,6 +41,7 @@ import 'package:sono/pages/global/edit_tags_page.dart';
 import 'package:sono/utils/format_ms.dart';
 import 'package:sono/utils/status_bar_style.dart';
 import 'package:sono/router/routes.dart';
+import 'package:sono/router/tab_navigation.dart';
 
 enum _SubView { none, queue, lyrics }
 
@@ -229,7 +230,7 @@ class _FullscreenPlayerState extends State<FullscreenPlayer>
                   final router = GoRouter.of(context);
                   final artistId = song.artistId!;
                   Future.microtask(
-                    () => router.push(SonoRoutes.artist(artistId)),
+                    () => router.pushInTab(SonoRoutes.artist(artistId)),
                   );
                 },
           sharePath: song.path,
@@ -332,7 +333,7 @@ class _FullscreenPlayerState extends State<FullscreenPlayer>
                   final router = GoRouter.of(context);
                   final albumId = album.id;
                   Future.microtask(
-                    () => router.push(SonoRoutes.album(albumId)),
+                    () => router.pushInTab(SonoRoutes.album(albumId)),
                   );
                 },
           onGoToArtist: song.artistId == null
@@ -341,7 +342,7 @@ class _FullscreenPlayerState extends State<FullscreenPlayer>
                   final router = GoRouter.of(context);
                   final artistId = song.artistId!;
                   Future.microtask(
-                    () => router.push(SonoRoutes.artist(artistId)),
+                    () => router.pushInTab(SonoRoutes.artist(artistId)),
                   );
                 },
           onAddToPlaylist: () {

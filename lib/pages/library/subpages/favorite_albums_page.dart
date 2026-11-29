@@ -11,7 +11,6 @@
 // GNU General Public License for more details.
 
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
 
 import 'package:sono/l10n/localizations.dart';
 
@@ -22,6 +21,7 @@ import 'package:sono/widgets/list_row.dart';
 import 'package:sono/widgets/mini_player.dart';
 import 'package:sono/pages/library/library_sheets.dart';
 import 'package:sono/router/routes.dart';
+import 'package:sono/router/tab_navigation.dart';
 
 const double _bottomInset = SonoSizes.playerHeight + 22 + 16;
 
@@ -107,7 +107,7 @@ class _FavoriteAlbumsPageState extends State<FavoriteAlbumsPage> {
                         coverPath: _coverPaths?[a.id] ?? '',
                         title: a.title,
                         subtitle: a.artistName ?? l.commonUnknownArtist,
-                        onTap: () => context.push(SonoRoutes.album(a.id)),
+                        onTap: () => context.pushInTab(SonoRoutes.album(a.id)),
                         onLongPress: () => _openSheet(a),
                         onMore: () => _openSheet(a),
                       );

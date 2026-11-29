@@ -11,12 +11,12 @@
 // GNU General Public License for more details.
 
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
 
 import 'package:sono/l10n/localizations.dart';
 
 import 'package:sono/db/database.dart';
 import 'package:sono/router/routes.dart';
+import 'package:sono/router/tab_navigation.dart';
 import 'package:sono/theme/tokens.dart';
 import 'package:sono/widgets/header.dart';
 import 'package:sono/widgets/list_row.dart';
@@ -49,7 +49,7 @@ class _GenresPageState extends State<GenresPage> {
     setState(() => _genres = genres);
   }
 
-  void _openGenre(String genre) => context.push(SonoRoutes.genre(genre));
+  void _openGenre(String genre) => context.pushInTab(SonoRoutes.genre(genre));
 
   @override
   Widget build(BuildContext context) {

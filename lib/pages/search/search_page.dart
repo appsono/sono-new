@@ -13,11 +13,11 @@
 import 'dart:async';
 import 'dart:convert';
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
 
 import 'package:sono/l10n/localizations.dart';
 import 'package:sono/db/database.dart';
 import 'package:sono/router/routes.dart';
+import 'package:sono/router/tab_navigation.dart';
 
 //services
 import 'package:sono/services/audio/audio_service.dart';
@@ -500,7 +500,8 @@ class _SearchPageState extends State<SearchPage> {
                             return SearchAlbumRailCard(
                               album: a,
                               coverPath: _albumCovers[a.id] ?? '',
-                              onTap: () => context.push(SonoRoutes.album(a.id)),
+                              onTap: () =>
+                                  context.pushInTab(SonoRoutes.album(a.id)),
                               onLongPress: () => _openAlbumSheet(a),
                             );
                           },
@@ -520,7 +521,8 @@ class _SearchPageState extends State<SearchPage> {
                             coverPath: _albumCovers[a.id] ?? '',
                             title: a.title,
                             subtitle: a.artistName ?? l.commonUnknownArtist,
-                            onTap: () => context.push(SonoRoutes.album(a.id)),
+                            onTap: () =>
+                                context.pushInTab(SonoRoutes.album(a.id)),
                             onLongPress: () => _openAlbumSheet(a),
                             onMore: () => _openAlbumSheet(a),
                           );
@@ -556,7 +558,8 @@ class _SearchPageState extends State<SearchPage> {
                           subtitle: l.commonSongsCount(
                             _artistsCounts[a.id] ?? 0,
                           ),
-                          onTap: () => context.push(SonoRoutes.artist(a.id)),
+                          onTap: () =>
+                              context.pushInTab(SonoRoutes.artist(a.id)),
                           onLongPress: () => _openArtistSheet(a),
                           onMore: () => _openArtistSheet(a),
                         );
@@ -597,7 +600,8 @@ class _SearchPageState extends State<SearchPage> {
                           subtitle: l.commonSongsCount(
                             _playlistCounts[p.id] ?? 0,
                           ),
-                          onTap: () => context.push(SonoRoutes.playlist(p.id)),
+                          onTap: () =>
+                              context.pushInTab(SonoRoutes.playlist(p.id)),
                           onLongPress: () => _openPlaylistSheet(p),
                           onMore: () => _openPlaylistSheet(p),
                         );
@@ -634,7 +638,8 @@ class _SearchPageState extends State<SearchPage> {
                           ),
                           title: g.genre,
                           subtitle: l.commonSongsCount(g.count),
-                          onTap: () => context.push(SonoRoutes.genre(g.genre)),
+                          onTap: () =>
+                              context.pushInTab(SonoRoutes.genre(g.genre)),
                         );
                       },
                     ),
@@ -714,7 +719,7 @@ class _SearchPageState extends State<SearchPage> {
                         const Spacer(),
                         if (_allGenres.length > _kGenreBrowseCap)
                           GestureDetector(
-                            onTap: () => context.push(SonoRoutes.genres),
+                            onTap: () => context.pushInTab(SonoRoutes.genres),
                             behavior: HitTestBehavior.opaque,
                             child: Text(
                               l.commonSeeAll,
@@ -750,7 +755,7 @@ class _SearchPageState extends State<SearchPage> {
                             count: g.count,
                             accent: _accentForIndex(context, i),
                             onTap: () =>
-                                context.push(SonoRoutes.genre(g.genre)),
+                                context.pushInTab(SonoRoutes.genre(g.genre)),
                           );
                         }, childCount: shown.length),
                       );

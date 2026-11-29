@@ -11,12 +11,12 @@
 // GNU General Public License for more details.
 
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
 
 import 'package:sono/l10n/localizations.dart';
 
 import 'package:sono/db/database.dart';
 import 'package:sono/router/routes.dart';
+import 'package:sono/router/tab_navigation.dart';
 import 'package:sono/theme/icons.dart';
 import 'package:sono/theme/theme.dart';
 import 'package:sono/theme/tokens.dart';
@@ -73,7 +73,7 @@ class _PlaylistsPageState extends State<PlaylistsPage> {
   }
 
   void _openPlaylist(int playlistId) async {
-    await context.push(SonoRoutes.playlist(playlistId));
+    await context.pushInTab(SonoRoutes.playlist(playlistId));
     if (mounted) _load();
   }
 

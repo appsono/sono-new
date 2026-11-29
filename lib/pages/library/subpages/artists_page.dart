@@ -11,7 +11,6 @@
 // GNU General Public License for more details.
 
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
 
 import 'package:sono/l10n/localizations.dart';
 
@@ -23,6 +22,7 @@ import 'package:sono/widgets/list_row.dart';
 import 'package:sono/widgets/mini_player.dart';
 import 'package:sono/pages/library/library_sheets.dart';
 import 'package:sono/router/routes.dart';
+import 'package:sono/router/tab_navigation.dart';
 
 const double _bottomInset = SonoSizes.playerHeight + 22 + 16;
 
@@ -68,7 +68,8 @@ class _ArtistsPageState extends State<ArtistsPage> {
     });
   }
 
-  void _openArtist(int artistId) => context.push(SonoRoutes.artist(artistId));
+  void _openArtist(int artistId) =>
+      context.pushInTab(SonoRoutes.artist(artistId));
 
   Future<void> _openSheet(Artist artist) => LibrarySheets.openForArtist(
     context: context,

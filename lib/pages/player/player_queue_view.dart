@@ -33,6 +33,7 @@ import 'package:sono/widgets/bouncy_tap.dart';
 import 'package:sono/widgets/song_sheet.dart';
 import 'package:sono/utils/format_ms.dart';
 import 'package:sono/router/routes.dart';
+import 'package:sono/router/tab_navigation.dart';
 
 /// ==== Queue View ====
 ///
@@ -385,7 +386,9 @@ class _PlayerQueueViewState extends State<PlayerQueueView> {
             label: l.commonGoToAlbum,
             onTap: () {
               final router = GoRouter.of(context);
-              Future.microtask(() => router.push(SonoRoutes.album(album.id)));
+              Future.microtask(
+                () => router.pushInTab(SonoRoutes.album(album.id)),
+              );
             },
           ),
         SongSheetAction(
@@ -397,7 +400,7 @@ class _PlayerQueueViewState extends State<PlayerQueueView> {
                   final router = GoRouter.of(context);
                   final artistId = song.artistId!;
                   Future.microtask(
-                    () => router.push(SonoRoutes.artist(artistId)),
+                    () => router.pushInTab(SonoRoutes.artist(artistId)),
                   );
                 },
         ),

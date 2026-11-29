@@ -13,6 +13,8 @@
 import 'package:sono/pages/settings/settings_search.dart';
 
 abstract final class SonoRoutes {
+  static const tabs = ['home', 'search', 'library'];
+
   static const settings = '/settings';
   static const settingsContributors = '/settings/contributors';
   static const settingsShots = '/settings/shots';

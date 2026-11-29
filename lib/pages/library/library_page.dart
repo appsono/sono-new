@@ -10,13 +10,13 @@
 // MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
 // GNU General Public License for more details.
 
-import 'package:go_router/go_router.dart';
 import 'package:sono/l10n/localizations.dart';
 
 import 'package:flutter/material.dart';
 import 'package:sono/db/database.dart';
 import 'package:sono/pages/library/library_cards.dart';
 import 'package:sono/router/routes.dart';
+import 'package:sono/router/tab_navigation.dart';
 import 'package:sono/theme/icons.dart';
 import 'package:sono/theme/tokens.dart';
 import 'package:sono/theme/theme.dart';
@@ -55,13 +55,13 @@ class _LibraryPageState extends State<LibraryPage> {
           l.libraryCardPlaylists,
           IconsSheet.playlistFilled,
           c.accentBlue,
-          () => context.push(SonoRoutes.playlists),
+          () => context.pushInTab(SonoRoutes.playlists),
         ),
         long: _CardData(
           l.libraryCardLikedSongs,
           IconsSheet.heartFilled,
           c.primary,
-          () => context.push(SonoRoutes.likedSongs),
+          () => context.pushInTab(SonoRoutes.likedSongs),
         ),
         shortFirst: true,
       ),
@@ -70,13 +70,13 @@ class _LibraryPageState extends State<LibraryPage> {
           l.commonAlbums,
           IconsSheet.albumFilled,
           c.accentOrange,
-          () => context.push(SonoRoutes.albums),
+          () => context.pushInTab(SonoRoutes.albums),
         ),
         long: _CardData(
           l.libraryCardFavoriteAlbums,
           IconsSheet.favoriteAlbumFilled,
           c.accentPurple,
-          () => context.push(SonoRoutes.favoriteAlbums),
+          () => context.pushInTab(SonoRoutes.favoriteAlbums),
         ),
         shortFirst: false,
       ),
@@ -85,13 +85,13 @@ class _LibraryPageState extends State<LibraryPage> {
           l.commonArtists,
           IconsSheet.artistFilled,
           c.accentTeal,
-          () => context.push(SonoRoutes.artists),
+          () => context.pushInTab(SonoRoutes.artists),
         ),
         long: _CardData(
           l.libraryCardFavoriteArtists,
           IconsSheet.favoriteArtistFilled,
           c.accentRed,
-          () => context.push(SonoRoutes.favoriteArtists),
+          () => context.pushInTab(SonoRoutes.favoriteArtists),
         ),
         shortFirst: true,
       ),
@@ -100,13 +100,13 @@ class _LibraryPageState extends State<LibraryPage> {
           l.libraryCardGenres,
           IconsSheet.genreFilled,
           c.accentAmber,
-          () => context.push(SonoRoutes.genres),
+          () => context.pushInTab(SonoRoutes.genres),
         ),
         long: _CardData(
           l.libraryCardSongs,
           IconsSheet.songFilled,
           c.accentGreen,
-          () => context.push(SonoRoutes.songs),
+          () => context.pushInTab(SonoRoutes.songs),
         ),
         shortFirst: false,
       ),
