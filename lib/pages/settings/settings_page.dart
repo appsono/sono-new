@@ -12,6 +12,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:package_info_plus/package_info_plus.dart';
+import 'package:sono/pages/settings/subpages/settings_normalisation_page.dart';
 import 'package:sono/theme/tokens.dart';
 import 'package:sono_query/sono_query.dart';
 
@@ -235,6 +236,7 @@ class _SettingsPageState extends State<SettingsPage> {
       SettingsDestination.appearance => SettingsAppearancePage(db: db),
       SettingsDestination.language => SettingsLanguagePage(db: db),
       SettingsDestination.playback => SettingsPlaybackPage(db: db),
+      SettingsDestination.normalisation => SettingsNormalisationPage(db: db),
       SettingsDestination.equalizer => SettingsEqualizerPage(db: db),
       SettingsDestination.library => SettingsLibraryPage(
         db: db,
