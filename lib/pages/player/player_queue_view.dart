@@ -13,7 +13,7 @@
 import 'dart:async';
 import 'dart:math';
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
+import 'package:sono/pages/player/player_navigation.dart';
 import 'package:sono_query/sono_query.dart' hide Song;
 import 'package:sono/main.dart';
 
@@ -33,7 +33,6 @@ import 'package:sono/widgets/bouncy_tap.dart';
 import 'package:sono/widgets/song_sheet.dart';
 import 'package:sono/utils/format_ms.dart';
 import 'package:sono/router/routes.dart';
-import 'package:sono/router/tab_navigation.dart';
 
 /// ==== Queue View ====
 ///
@@ -384,25 +383,18 @@ class _PlayerQueueViewState extends State<PlayerQueueView> {
           SongSheetAction(
             icon: IconsSheet.albumOutlined,
             label: l.commonGoToAlbum,
-            onTap: () {
-              final router = GoRouter.of(context);
-              Future.microtask(
-                () => router.pushInTab(SonoRoutes.album(album.id)),
-              );
-            },
+            onTap: () =>
+                closePlayerAndOpen(context, SonoRoutes.album(album.id)),
           ),
         SongSheetAction(
           icon: IconsSheet.artistOutlined,
           label: l.commonGoToArtist,
           onTap: song.artistId == null
               ? () {}
-              : () {
-                  final router = GoRouter.of(context);
-                  final artistId = song.artistId!;
-                  Future.microtask(
-                    () => router.pushInTab(SonoRoutes.artist(artistId)),
-                  );
-                },
+              : () => closePlayerAndOpen(
+                  context,
+                  SonoRoutes.artist(song.artistId!),
+                ),
         ),
         if (!isCurrent)
           SongSheetAction(

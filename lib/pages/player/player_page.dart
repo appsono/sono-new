@@ -12,7 +12,7 @@
 
 import 'dart:async';
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
+import 'package:sono/pages/player/player_navigation.dart';
 import 'package:sono_query/sono_query.dart' hide Song;
 
 import 'package:sono/main.dart';
@@ -41,7 +41,6 @@ import 'package:sono/pages/global/edit_tags_page.dart';
 import 'package:sono/utils/format_ms.dart';
 import 'package:sono/utils/status_bar_style.dart';
 import 'package:sono/router/routes.dart';
-import 'package:sono/router/tab_navigation.dart';
 
 enum _SubView { none, queue, lyrics }
 
@@ -226,13 +225,10 @@ class _FullscreenPlayerState extends State<FullscreenPlayer>
           onLike: _toggleLiked,
           onGoToArtist: song.artistId == null
               ? null
-              : () {
-                  final router = GoRouter.of(context);
-                  final artistId = song.artistId!;
-                  Future.microtask(
-                    () => router.pushInTab(SonoRoutes.artist(artistId)),
-                  );
-                },
+              : () => closePlayerAndOpen(
+                  context,
+                  SonoRoutes.artist(song.artistId!),
+                ),
           sharePath: song.path,
         );
         return defaults;
@@ -329,22 +325,13 @@ class _FullscreenPlayerState extends State<FullscreenPlayer>
           onLike: _toggleLiked,
           onGoToAlbum: album == null
               ? null
-              : () {
-                  final router = GoRouter.of(context);
-                  final albumId = album.id;
-                  Future.microtask(
-                    () => router.pushInTab(SonoRoutes.album(albumId)),
-                  );
-                },
+              : () => closePlayerAndOpen(context, SonoRoutes.album(album.id)),
           onGoToArtist: song.artistId == null
               ? null
-              : () {
-                  final router = GoRouter.of(context);
-                  final artistId = song.artistId!;
-                  Future.microtask(
-                    () => router.pushInTab(SonoRoutes.artist(artistId)),
-                  );
-                },
+              : () => closePlayerAndOpen(
+                  context,
+                  SonoRoutes.artist(song.artistId!),
+                ),
           onAddToPlaylist: () {
             Future.microtask(() {
               if (!context.mounted) return;
