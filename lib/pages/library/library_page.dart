@@ -24,8 +24,6 @@ import 'package:sono/services/update_service.dart';
 import 'package:sono/widgets/header.dart';
 import 'package:sono/widgets/changelog_sheet.dart';
 
-const double _bottomInset = SonoSizes.playerHeight * 2 + 22 + 16;
-
 class _CardData {
   final String title;
   final String icon;
@@ -199,7 +197,9 @@ class _LibraryPageState extends State<LibraryPage> {
           ),
 
           // ==== bottom clearance ====
-          SliverToBoxAdapter(child: SizedBox(height: _bottomInset)),
+          SliverToBoxAdapter(
+            child: SizedBox(height: SonoSizes.shellBottomInset),
+          ),
         ],
       ),
     );

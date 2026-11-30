@@ -15,6 +15,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:sono/pages/app_shell.dart';
+//root pages
+import 'package:sono/pages/home/home_page.dart';
+import 'package:sono/pages/library/library_page.dart';
+import 'package:sono/pages/search/search_page.dart';
 //library pages
 import 'package:sono/pages/library/subpages/album_detail_page.dart';
 import 'package:sono/pages/library/subpages/albums_page.dart';
@@ -51,10 +55,39 @@ import 'package:sono/router/routes.dart';
 
 final routerProvider = Provider<GoRouter>((ref) {
   final router = GoRouter(
+    initialLocation: SonoRoutes.home,
     routes: [
-      GoRoute(
-        path: '/',
-        builder: (_, _) => AppShell(db: ref.read(databaseProvider)),
+      StatefulShellRoute.indexedStack(
+        builder: (_, _, shell) =>
+            AppShell(db: ref.read(databaseProvider), shell: shell),
+        branches: [
+          _tab(
+            ref,
+            SonoRoutes.home,
+            (context) => HomePage(
+              db: ref.read(databaseProvider),
+              scanVersion: ref.read(libraryScannerProvider).version,
+              onOpenSettings: () => context.push(SonoRoutes.settings),
+            ),
+          ),
+          _tab(
+            ref,
+            SonoRoutes.search,
+            (context) => SearchPage(
+              db: ref.read(databaseProvider),
+              scanVersion: ref.read(libraryScannerProvider).version,
+              onOpenSettings: () => context.push(SonoRoutes.settings),
+            ),
+          ),
+          _tab(
+            ref,
+            SonoRoutes.library,
+            (context) => LibraryPage(
+              db: ref.read(databaseProvider),
+              onOpenSettings: () => context.push(SonoRoutes.settings),
+            ),
+          ),
+        ],
       ),
       for (final d in SettingsDestination.values)
         GoRoute(
@@ -69,80 +102,6 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: SonoRoutes.settingsShots,
         builder: (_, _) => SettingsShotsPage(db: ref.read(databaseProvider)),
-      ),
-      GoRoute(
-        path: SonoRoutes.songs,
-        builder: (_, _) => SongsPage(db: ref.read(databaseProvider)),
-      ),
-      GoRoute(
-        path: SonoRoutes.recentlyAdded,
-        builder: (_, _) => SongsPage(
-          db: ref.read(databaseProvider),
-          source: SongListSource.recentlyAdded,
-        ),
-      ),
-      GoRoute(
-        path: SonoRoutes.likedSongs,
-        builder: (_, _) => LikedSongsPage(db: ref.read(databaseProvider)),
-      ),
-      GoRoute(
-        path: SonoRoutes.albums,
-        builder: (_, _) => AlbumsPage(db: ref.read(databaseProvider)),
-      ),
-      GoRoute(
-        path: SonoRoutes.favoriteAlbums,
-        builder: (_, _) => FavoriteAlbumsPage(db: ref.read(databaseProvider)),
-      ),
-      GoRoute(
-        path: SonoRoutes.artists,
-        builder: (_, _) => ArtistsPage(db: ref.read(databaseProvider)),
-      ),
-      GoRoute(
-        path: SonoRoutes.favoriteArtists,
-        builder: (_, _) => FavoriteArtistsPage(db: ref.read(databaseProvider)),
-      ),
-      GoRoute(
-        path: SonoRoutes.playlists,
-        builder: (_, _) => PlaylistsPage(db: ref.read(databaseProvider)),
-      ),
-      GoRoute(
-        path: SonoRoutes.genres,
-        builder: (_, _) => GenresPage(db: ref.read(databaseProvider)),
-      ),
-      GoRoute(
-        path: '/album/:id',
-        builder: (_, state) => AlbumDetailPage(
-          db: ref.read(databaseProvider),
-          albumId: int.parse(state.pathParameters['id']!),
-        ),
-      ),
-      GoRoute(
-        path: '/artist/:id',
-        builder: (_, state) => ArtistDetailPage(
-          db: ref.read(databaseProvider),
-          artistId: int.parse(state.pathParameters['id']!),
-        ),
-      ),
-      GoRoute(
-        path: '/artist/:id/discography',
-        builder: (_, state) => ArtistDiscographyPage(
-          db: ref.read(databaseProvider),
-          artistId: int.parse(state.pathParameters['id']!),
-        ),
-      ),
-      GoRoute(
-        path: '/playlist/:id',
-        builder: (_, state) => PlaylistDetailPage(
-          db: ref.read(databaseProvider),
-          playlistId: int.parse(state.pathParameters['id']!),
-        ),
-      ),
-      GoRoute(
-        path: '/genre/:name',
-        builder: (_, state) => GenreDetailPage(
-          db: ref.read(databaseProvider),
-          genre: state.pathParameters['name']!,
-        ),
       ),
     ],
   );
@@ -170,7 +129,101 @@ Widget _settingsPage(Ref ref, SettingsDestination d) {
     ),
     SettingsDestination.discord => SettingsDiscordPage(db: db),
     SettingsDestination.scrobbling => SettingsScrobblingPage(db: db),
-    SettingsDestination.backup => SettingsBackupPage(db: db),
+    SettingsDestination.backup => SettingsBackupPage(db: db, onRescan: rescan),
     SettingsDestination.about => SettingsAboutPage(db: db),
   };
 }
+
+StatefulShellBranch _tab(
+  Ref ref,
+  String path,
+  Widget Function(BuildContext context) root,
+) {
+  return StatefulShellBranch(
+    routes: [
+      GoRoute(
+        path: path,
+        builder: (context, _) => root(context),
+        routes: _tabRoutes(ref),
+      ),
+    ],
+  );
+}
+
+//one copy per tab, pages stay in their tab
+List<RouteBase> _tabRoutes(Ref ref) => [
+  GoRoute(
+    path: 'songs',
+    builder: (_, _) => SongsPage(db: ref.read(databaseProvider)),
+  ),
+  GoRoute(
+    path: 'songs/recent',
+    builder: (_, _) => SongsPage(
+      db: ref.read(databaseProvider),
+      source: SongListSource.recentlyAdded,
+    ),
+  ),
+  GoRoute(
+    path: 'songs/liked',
+    builder: (_, _) => LikedSongsPage(db: ref.read(databaseProvider)),
+  ),
+  GoRoute(
+    path: 'albums',
+    builder: (_, _) => AlbumsPage(db: ref.read(databaseProvider)),
+  ),
+  GoRoute(
+    path: 'albums/favorites',
+    builder: (_, _) => FavoriteAlbumsPage(db: ref.read(databaseProvider)),
+  ),
+  GoRoute(
+    path: 'artists',
+    builder: (_, _) => ArtistsPage(db: ref.read(databaseProvider)),
+  ),
+  GoRoute(
+    path: 'artists/favorites',
+    builder: (_, _) => FavoriteArtistsPage(db: ref.read(databaseProvider)),
+  ),
+  GoRoute(
+    path: 'playlists',
+    builder: (_, _) => PlaylistsPage(db: ref.read(databaseProvider)),
+  ),
+  GoRoute(
+    path: 'genres',
+    builder: (_, _) => GenresPage(db: ref.read(databaseProvider)),
+  ),
+  GoRoute(
+    path: 'album/:id',
+    builder: (_, state) => AlbumDetailPage(
+      db: ref.read(databaseProvider),
+      albumId: int.parse(state.pathParameters['id']!),
+    ),
+  ),
+  GoRoute(
+    path: 'artist/:id',
+    builder: (_, state) => ArtistDetailPage(
+      db: ref.read(databaseProvider),
+      artistId: int.parse(state.pathParameters['id']!),
+    ),
+  ),
+  GoRoute(
+    path: 'artist/:id/discography',
+    builder: (_, state) => ArtistDiscographyPage(
+      db: ref.read(databaseProvider),
+      artistId: int.parse(state.pathParameters['id']!),
+    ),
+  ),
+  GoRoute(
+    path: 'playlist/:id',
+    builder: (_, state) => PlaylistDetailPage(
+      db: ref.read(databaseProvider),
+      playlistId: int.parse(state.pathParameters['id']!),
+    ),
+  ),
+  GoRoute(
+    path: 'genre/:name',
+    builder: (_, state) => GenreDetailPage(
+      db: ref.read(databaseProvider),
+      genre: state.pathParameters['name']!,
+    ),
+  ),
+];

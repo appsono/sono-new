@@ -30,7 +30,6 @@ import 'package:sono/widgets/bouncy_tap.dart';
 import 'package:sono/widgets/cover_art.dart';
 import 'package:sono/widgets/list_row.dart';
 import 'package:sono/widgets/media_card.dart';
-import 'package:sono/widgets/mini_player.dart';
 import 'package:sono/widgets/playlist_cover.dart';
 import 'package:sono/widgets/section.dart';
 import 'package:sono/widgets/header.dart';
@@ -39,7 +38,6 @@ import 'package:sono/pages/library/library_sheets.dart';
 import 'package:sono/router/routes.dart';
 import 'package:sono/router/tab_navigation.dart';
 
-const double _bottomInset = SonoSizes.playerHeight + 22 + 16;
 const double _scrolledThreshold = 60;
 const double _heroCover = 200;
 
@@ -511,15 +509,10 @@ class _ArtistDetailPageState extends State<ArtistDetailPage> {
                 ),
               ],
 
-              SliverToBoxAdapter(child: SizedBox(height: _bottomInset)),
+              SliverToBoxAdapter(
+                child: SizedBox(height: SonoSizes.shellBottomInset),
+              ),
             ],
-          ),
-
-          Positioned(
-            left: 12,
-            right: 12,
-            bottom: 22,
-            child: SonoMiniPlayer(db: widget.db, navBarVisible: false),
           ),
         ],
       ),

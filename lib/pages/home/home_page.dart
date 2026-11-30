@@ -46,8 +46,6 @@ import 'package:sono/widgets/media_card.dart';
 
 import 'package:sono/utils/status_bar_style.dart';
 
-const double _bottomInset = SonoSizes.playerHeight * 2 + 22 + 16;
-
 const double _gradientReach = 155;
 
 //tint source tone
@@ -645,7 +643,9 @@ class _HomePageState extends State<HomePage> {
               ],
 
               // ==== bottom clearance ====
-              const SliverToBoxAdapter(child: SizedBox(height: _bottomInset)),
+              const SliverToBoxAdapter(
+                child: SizedBox(height: SonoSizes.shellBottomInset),
+              ),
             ],
           ),
         ],

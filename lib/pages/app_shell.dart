@@ -22,15 +22,10 @@ import 'package:go_router/go_router.dart';
 import 'package:sono/l10n/localizations.dart';
 import 'package:sono/main.dart';
 import 'package:sono/providers/core_providers.dart';
-import 'package:sono/router/routes.dart';
 
 import 'package:sono/widgets/legacy_migration_sheet.dart';
 
 import 'package:sono/db/database.dart';
-
-import 'package:sono/pages/home/home_page.dart';
-import 'package:sono/pages/search/search_page.dart';
-import 'package:sono/pages/library/library_page.dart';
 
 import 'package:sono/services/audio/audio_service.dart';
 import 'package:sono/services/migration/legacy_migration_service.dart';
@@ -45,7 +40,8 @@ import 'package:sono/utils/toast.dart';
 
 class AppShell extends ConsumerStatefulWidget {
   final SonoDatabase db;
-  const AppShell({required this.db, super.key});
+  final StatefulNavigationShell shell;
+  const AppShell({required this.db, required this.shell, super.key});
 
   @override
   ConsumerState<AppShell> createState() => _AppShellState();
@@ -53,8 +49,6 @@ class AppShell extends ConsumerStatefulWidget {
 
 class _AppShellState extends ConsumerState<AppShell>
     with WidgetsBindingObserver {
-  int _tab = 0;
-
   LibraryScanner get _scanner => ref.read(libraryScannerProvider);
   late final StreamSubscription<void> _scanDone;
 
@@ -130,8 +124,6 @@ class _AppShellState extends ConsumerState<AppShell>
     await UpdateService.instance.checkForUpdates();
   }
 
-  void _openSettings() => context.push(SonoRoutes.settings);
-
   //runs after scan, album fallback needs populated library
   Future<void> _offerLegacyMigration() async {
     final service = LegacyMigrationService(db: widget.db);
@@ -187,22 +179,7 @@ class _AppShellState extends ConsumerState<AppShell>
       resizeToAvoidBottomInset: false,
       body: Stack(
         children: [
-          IndexedStack(
-            index: _tab,
-            children: [
-              HomePage(
-                db: widget.db,
-                scanVersion: _scanner.version,
-                onOpenSettings: _openSettings,
-              ),
-              SearchPage(
-                db: widget.db,
-                scanVersion: _scanner.version,
-                onOpenSettings: _openSettings,
-              ),
-              LibraryPage(db: widget.db, onOpenSettings: _openSettings),
-            ],
-          ),
+          widget.shell,
           Positioned(
             top: MediaQuery.paddingOf(context).top + 8,
             left: 0,
@@ -225,10 +202,14 @@ class _AppShellState extends ConsumerState<AppShell>
                     SonoMiniPlayer(db: widget.db, navBarVisible: true),
                     const SizedBox(height: 6),
                     SonoNavBar(
-                      selectedIndex: _tab,
+                      selectedIndex: widget.shell.currentIndex,
                       onDestinationSelected: (i) {
                         FocusManager.instance.primaryFocus?.unfocus();
-                        setState(() => _tab = i);
+                        //tapping the open tab goes back to its top page
+                        widget.shell.goBranch(
+                          i,
+                          initialLocation: i == widget.shell.currentIndex,
+                        );
                       },
                       miniPlayerVisible: hasSong,
                     ),

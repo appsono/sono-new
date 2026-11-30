@@ -44,7 +44,7 @@ class EditTagsPage extends StatefulWidget {
     String path,
     SonoDatabase db,
   ) {
-    return Navigator.of(context).push<bool>(
+    return Navigator.of(context, rootNavigator: true).push<bool>(
       PageRouteBuilder(
         opaque: false,
         barrierColor: Colors.transparent,

@@ -46,7 +46,6 @@ import 'package:sono/pages/search/widgets/search_album_rail_card.dart';
 import 'package:sono/pages/search/widgets/search_recent_row.dart';
 import 'package:sono/pages/search/widgets/search_genre_tile.dart';
 
-const double _bottomInset = SonoSizes.playerHeight * 2 + 22 + 16;
 const int _kSectionCap = 4;
 const String _kRecentKey = 'search.recent';
 const int _kRecentMax = 4;
@@ -765,7 +764,9 @@ class _SearchPageState extends State<SearchPage> {
               ],
 
               // ==== bottom clearance ====
-              SliverToBoxAdapter(child: SizedBox(height: _bottomInset)),
+              SliverToBoxAdapter(
+                child: SizedBox(height: SonoSizes.shellBottomInset),
+              ),
             ],
           ),
         ],
