@@ -11,6 +11,7 @@
 // GNU General Public License for more details.
 
 import 'package:flutter/material.dart';
+import 'package:sono/theme/sizing.dart';
 import 'package:sono/theme/tokens.dart';
 
 extension SonoThemeExtension on BuildContext {
@@ -34,7 +35,7 @@ class SonoThemeData extends ThemeExtension<SonoThemeData> {
   }
 }
 
-ThemeData buildSonoTheme(SonoColors colors) {
+ThemeData buildSonoTheme(SonoColors colors, {double scale = 1}) {
   final isLight = colors.bgPrimary.computeLuminance() > 0.5;
   return ThemeData(
     brightness: isLight ? Brightness.light : Brightness.dark,
@@ -187,6 +188,9 @@ ThemeData buildSonoTheme(SonoColors colors) {
         color: colors.textTertiary,
       ),
     ),
-    extensions: [SonoThemeData(colors: colors)],
+    extensions: [
+      SonoThemeData(colors: colors),
+      SonoSizing(scale: scale),
+    ],
   );
 }
