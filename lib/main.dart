@@ -29,6 +29,9 @@ import 'package:sono/pages/startup_error_page.dart';
 import 'package:sono/providers/core_providers.dart';
 import 'package:sono/router/router.dart';
 
+import 'package:sono/theme/theme.dart';
+import 'package:sono/theme/breakpoints.dart';
+
 import 'package:sono/db/database.dart';
 import 'package:sono/services/audio/audio_handler.dart';
 import 'package:sono/services/audio/audio_service.dart' as sono;
@@ -46,7 +49,6 @@ import 'package:sono/services/theme_service.dart';
 import 'package:sono/services/appearance_service.dart';
 
 import 'package:sono/utils/status_bar_style.dart';
-import 'package:sono/theme/theme.dart';
 
 const kShots = bool.fromEnvironment('SONO_SHOTS');
 
@@ -214,7 +216,9 @@ class _SonoAppState extends ConsumerState<SonoApp> with WidgetsBindingObserver {
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: LocaleService.supportedLocales,
               builder: (context, child) {
-                Widget wrapped = SonoStatusBarStyle(child: child!);
+                Widget wrapped = SonoStatusBarStyle(
+                  child: SonoWindowScope(child: child!),
+                );
                 if (kShots) {
                   const pad = EdgeInsets.only(
                     top: kShotsTopInset,
