@@ -366,9 +366,7 @@ class _SearchPageState extends State<SearchPage> {
             Center(
               child: Text(
                 l.searchNoResults,
-                style: TextStyle(
-                  fontFamily: SonoFonts.primary,
-                  fontSize: 14,
+                style: context.text.bodyMedium!.copyWith(
                   color: context.sono.textSecondary,
                 ),
               ),
@@ -658,9 +656,7 @@ class _SearchPageState extends State<SearchPage> {
                       children: [
                         Text(
                           l.searchRecentTitle,
-                          style: TextStyle(
-                            fontFamily: SonoFonts.heading,
-                            fontSize: 18,
+                          style: context.text.headlineSmall!.copyWith(
                             fontWeight: FontWeight.w600,
                             color: context.sono.textPrimary,
                           ),
@@ -671,9 +667,7 @@ class _SearchPageState extends State<SearchPage> {
                           behavior: HitTestBehavior.opaque,
                           child: Text(
                             l.searchRecentClear,
-                            style: TextStyle(
-                              fontFamily: SonoFonts.primary,
-                              fontSize: 13,
+                            style: context.text.bodySmall!.copyWith(
                               fontWeight: FontWeight.w500,
                               color: context.sono.primary,
                             ),
@@ -708,9 +702,7 @@ class _SearchPageState extends State<SearchPage> {
                       children: [
                         Text(
                           l.searchBrowseGenres,
-                          style: TextStyle(
-                            fontFamily: SonoFonts.heading,
-                            fontSize: 18,
+                          style: context.text.headlineSmall!.copyWith(
                             fontWeight: FontWeight.w600,
                             color: context.sono.textPrimary,
                           ),
@@ -722,9 +714,7 @@ class _SearchPageState extends State<SearchPage> {
                             behavior: HitTestBehavior.opaque,
                             child: Text(
                               l.commonSeeAll,
-                              style: TextStyle(
-                                fontFamily: SonoFonts.primary,
-                                fontSize: 13,
+                              style: context.text.bodySmall!.copyWith(
                                 fontWeight: FontWeight.w500,
                                 color: context.sono.primary,
                               ),

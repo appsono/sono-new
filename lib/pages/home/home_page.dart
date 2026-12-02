@@ -373,7 +373,7 @@ class _HomePageState extends State<HomePage> {
         children: [
           SonoSectionHeader(
             title: l.commonAlbums,
-            titleStyle: const TextStyle(fontSize: 20),
+            titleStyle: context.text.headlineMedium,
             onSeeAll: () => context.pushInTab(SonoRoutes.albums),
           ),
           const SizedBox(height: 12),
@@ -392,7 +392,7 @@ class _HomePageState extends State<HomePage> {
     } else if (fallback != null && fallback.isNotEmpty) {
       body = SonoSection(
         title: l.commonAlbums,
-        titleStyle: const TextStyle(fontSize: 20),
+        titleStyle: context.text.headlineMedium,
         onSeeAll: () => context.pushInTab(SonoRoutes.albums),
         itemExtent: 168,
         children: [
@@ -557,7 +557,7 @@ class _HomePageState extends State<HomePage> {
                 SliverToBoxAdapter(
                   child: SonoSection(
                     title: l.homeSectionRecentlyAdded,
-                    titleStyle: const TextStyle(fontSize: 20),
+                    titleStyle: context.text.headlineMedium,
                     onSeeAll: () => context.pushInTab(SonoRoutes.recentlyAdded),
                     itemExtent: _recentCardH,
                     children: [
@@ -590,7 +590,7 @@ class _HomePageState extends State<HomePage> {
                 SliverToBoxAdapter(
                   child: SonoSection(
                     title: l.commonArtists,
-                    titleStyle: const TextStyle(fontSize: 20),
+                    titleStyle: context.text.headlineMedium,
                     onSeeAll: () => context.pushInTab(SonoRoutes.artists),
                     itemExtent: 168,
                     children: _artists!.map((a) {
@@ -618,7 +618,7 @@ class _HomePageState extends State<HomePage> {
                 SliverToBoxAdapter(
                   child: SonoSection(
                     title: l.homeSectionRecentlyPlayed,
-                    titleStyle: const TextStyle(fontSize: 20),
+                    titleStyle: context.text.headlineMedium,
                     itemExtent: _playedExtent,
                     children: [
                       for (final s in _played!)
@@ -630,9 +630,9 @@ class _HomePageState extends State<HomePage> {
                               s.artistName ??
                               l.commonUnknown,
                           size: _playedSize,
-                          titleStyle: Theme.of(
-                            context,
-                          ).textTheme.headlineSmall?.copyWith(fontSize: 13),
+                          titleStyle: context.text.bodySmall!.copyWith(
+                            fontFamily: SonoFonts.heading,
+                          ),
                           onTap: () => _playSong(s),
                           onLongPress: () => _openSongSheet(s),
                           bordered: true,
@@ -791,9 +791,8 @@ class _CoverTile extends StatelessWidget {
                         title,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
+                        style: context.text.bodySmall!.copyWith(
                           fontFamily: SonoFonts.heading,
-                          fontSize: 13,
                           fontWeight: FontWeight.w700,
                           color: onScrim,
                         ),
@@ -802,9 +801,7 @@ class _CoverTile extends StatelessWidget {
                         subtitle,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontFamily: SonoFonts.primary,
-                          fontSize: 11,
+                        style: context.text.labelMedium!.copyWith(
                           color: onScrim.withValues(alpha: 0.8),
                         ),
                       ),
@@ -839,9 +836,7 @@ class _NewBadge extends StatelessWidget {
       ),
       child: Text(
         AppLocalizations.of(context).homeNewBadge,
-        style: TextStyle(
-          fontFamily: SonoFonts.primary,
-          fontSize: 10,
+        style: context.text.labelSmall!.copyWith(
           fontWeight: FontWeight.w700,
           letterSpacing: 0.5,
           color: c.textDark,

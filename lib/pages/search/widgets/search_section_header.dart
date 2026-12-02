@@ -11,11 +11,8 @@
 // GNU General Public License for more details.
 
 import 'package:flutter/material.dart';
-
 import 'package:sono/l10n/localizations.dart';
-
 import 'package:sono/theme/theme.dart';
-import 'package:sono/theme/tokens.dart';
 
 /// ==== search results section header ====
 class SearchSectionHeader extends StatelessWidget {
@@ -40,9 +37,7 @@ class SearchSectionHeader extends StatelessWidget {
         children: [
           Text(
             label,
-            style: TextStyle(
-              fontFamily: SonoFonts.heading,
-              fontSize: 18,
+            style: context.text.headlineSmall!.copyWith(
               fontWeight: FontWeight.w600,
               color: c.textPrimary,
             ),
@@ -50,11 +45,7 @@ class SearchSectionHeader extends StatelessWidget {
           const SizedBox(width: 8),
           Text(
             '$count',
-            style: TextStyle(
-              fontFamily: SonoFonts.primary,
-              fontSize: 14,
-              color: c.textTertiary,
-            ),
+            style: context.text.bodyMedium!.copyWith(color: c.textTertiary),
           ),
           const Spacer(),
           if (onSeeAll != null)
@@ -63,9 +54,7 @@ class SearchSectionHeader extends StatelessWidget {
               behavior: HitTestBehavior.opaque,
               child: Text(
                 l.commonSeeAll,
-                style: TextStyle(
-                  fontFamily: SonoFonts.primary,
-                  fontSize: 13,
+                style: context.text.bodySmall!.copyWith(
                   fontWeight: FontWeight.w500,
                   color: c.primary,
                 ),
