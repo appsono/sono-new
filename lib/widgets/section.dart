@@ -126,9 +126,7 @@ class SonoSeeAll extends StatelessWidget {
     final colors = context.sono;
     final l = AppLocalizations.of(context);
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final labelStyle = TextStyle(
-      fontFamily: SonoFonts.primary,
-      fontSize: 14,
+    final labelStyle = context.text.bodyMedium!.copyWith(
       fontWeight: FontWeight.w600,
       color: colors.textSecondary,
     );

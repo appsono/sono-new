@@ -18,7 +18,7 @@ import 'package:sono/l10n/localizations.dart';
 
 import 'package:sono/pages/player/player_colors.dart';
 import 'package:sono/theme/icons.dart';
-import 'package:sono/theme/tokens.dart';
+import 'package:sono/theme/theme.dart';
 import 'package:sono/widgets/bouncy_tap.dart';
 import 'package:sono/widgets/cover_art.dart';
 
@@ -676,9 +676,7 @@ class _Header extends StatelessWidget {
                   title,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontFamily: SonoFonts.heading,
-                    fontSize: 18,
+                  style: context.text.headlineSmall!.copyWith(
                     fontWeight: FontWeight.w700,
                     color: fg,
                     height: 1.2,
@@ -689,9 +687,7 @@ class _Header extends StatelessWidget {
                   subtitle,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontFamily: SonoFonts.primary,
-                    fontSize: 13,
+                  style: context.text.bodySmall!.copyWith(
                     fontWeight: FontWeight.w400,
                     color: fg.withValues(alpha: 0.55),
                   ),
@@ -729,9 +725,7 @@ class _OptionsBody extends StatelessWidget {
           padding: const EdgeInsets.all(32),
           child: Text(
             AppLocalizations.of(context).songSheetEmptyActions,
-            style: TextStyle(
-              fontFamily: SonoFonts.primary,
-              fontSize: 13,
+            style: context.text.bodySmall!.copyWith(
               color: onBackground.withValues(alpha: 0.5),
             ),
           ),
@@ -797,9 +791,7 @@ class _ActionCell extends StatelessWidget {
               textAlign: TextAlign.center,
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                fontFamily: SonoFonts.primary,
-                fontSize: 11,
+              style: context.text.labelMedium!.copyWith(
                 fontWeight: FontWeight.w500,
                 color: fg,
                 height: 1.2,
@@ -833,9 +825,7 @@ class _InfoBody extends StatelessWidget {
           padding: const EdgeInsets.all(32),
           child: Text(
             AppLocalizations.of(context).songSheetEmptyInfo,
-            style: TextStyle(
-              fontFamily: SonoFonts.primary,
-              fontSize: 13,
+            style: context.text.bodySmall!.copyWith(
               color: onBackground.withValues(alpha: 0.5),
             ),
           ),
@@ -881,9 +871,7 @@ class _InfoCell extends StatelessWidget {
         children: [
           Text(
             row.label.toUpperCase(),
-            style: TextStyle(
-              fontFamily: SonoFonts.primary,
-              fontSize: 10,
+            style: context.text.labelSmall!.copyWith(
               fontWeight: FontWeight.w600,
               color: onBackground.withValues(alpha: 0.5),
               letterSpacing: 0.8,
@@ -892,9 +880,7 @@ class _InfoCell extends StatelessWidget {
           const SizedBox(height: 4),
           Text(
             hasValue ? row.value! : unknown,
-            style: TextStyle(
-              fontFamily: SonoFonts.primary,
-              fontSize: 14,
+            style: context.text.bodyMedium!.copyWith(
               fontWeight: FontWeight.w500,
               fontStyle: hasValue ? FontStyle.normal : FontStyle.italic,
               color: onBackground.withValues(alpha: hasValue ? 1.0 : 0.4),
@@ -993,9 +979,7 @@ class _Segment extends StatelessWidget {
       ),
       child: Text(
         label,
-        style: TextStyle(
-          fontFamily: SonoFonts.primary,
-          fontSize: 14,
+        style: context.text.bodyMedium!.copyWith(
           fontWeight: FontWeight.w600,
           color: fg,
         ),

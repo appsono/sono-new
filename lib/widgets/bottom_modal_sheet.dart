@@ -309,9 +309,7 @@ class _BottomModalSheetState extends State<BottomModalSheet> {
                         padding: const EdgeInsets.symmetric(horizontal: 12),
                         child: Text(
                           widget.title!,
-                          style: TextStyle(
-                            fontFamily: SonoFonts.heading,
-                            fontSize: 18,
+                          style: context.text.headlineSmall!.copyWith(
                             fontWeight: FontWeight.w700,
                             color: widget.onBackground,
                           ),
@@ -346,9 +344,7 @@ class _BottomModalSheetState extends State<BottomModalSheet> {
         padding: const EdgeInsets.fromLTRB(16, 14, 16, 6),
         child: Text(
           item.text.toUpperCase(),
-          style: TextStyle(
-            fontFamily: SonoFonts.primary,
-            fontSize: 11,
+          style: context.text.labelMedium!.copyWith(
             fontWeight: FontWeight.w600,
             color: muted,
             letterSpacing: 0.8,
@@ -375,9 +371,7 @@ class _BottomModalSheetState extends State<BottomModalSheet> {
                   Expanded(
                     child: Text(
                       item.text,
-                      style: TextStyle(
-                        fontFamily: SonoFonts.primary,
-                        fontSize: 13,
+                      style: context.text.bodySmall!.copyWith(
                         height: 1.35,
                         color: widget.onBackground.withValues(alpha: 0.85),
                       ),
@@ -387,9 +381,7 @@ class _BottomModalSheetState extends State<BottomModalSheet> {
               )
             : Text(
                 item.text,
-                style: TextStyle(
-                  fontFamily: SonoFonts.primary,
-                  fontSize: 12,
+                style: context.text.labelLarge!.copyWith(
                   color: item.muted ? muted : widget.onBackground,
                 ),
               ),
@@ -516,9 +508,7 @@ class _Action extends StatelessWidget {
                   children: [
                     Text(
                       item.label,
-                      style: TextStyle(
-                        fontFamily: SonoFonts.primary,
-                        fontSize: 14,
+                      style: context.text.bodyMedium!.copyWith(
                         fontWeight: FontWeight.w500,
                         color: rowFg,
                       ),
@@ -527,9 +517,7 @@ class _Action extends StatelessWidget {
                       const SizedBox(height: 2),
                       Text(
                         item.subtitle!,
-                        style: TextStyle(
-                          fontFamily: SonoFonts.primary,
-                          fontSize: 11,
+                        style: context.text.labelMedium!.copyWith(
                           fontWeight: FontWeight.w400,
                           color: subtitleColor,
                         ),
@@ -595,9 +583,7 @@ class _Toggle extends StatelessWidget {
                   children: [
                     Text(
                       item.label,
-                      style: TextStyle(
-                        fontFamily: SonoFonts.primary,
-                        fontSize: 14,
+                      style: context.text.bodyMedium!.copyWith(
                         fontWeight: FontWeight.w500,
                         color: fg,
                       ),
@@ -606,9 +592,7 @@ class _Toggle extends StatelessWidget {
                       const SizedBox(height: 2),
                       Text(
                         item.subtitle!,
-                        style: TextStyle(
-                          fontFamily: SonoFonts.primary,
-                          fontSize: 11,
+                        style: context.text.labelMedium!.copyWith(
                           fontWeight: FontWeight.w400,
                           color: muted,
                         ),
@@ -683,9 +667,7 @@ class _SliderRow extends StatelessWidget {
                     children: [
                       Text(
                         item.label,
-                        style: TextStyle(
-                          fontFamily: SonoFonts.primary,
-                          fontSize: 14,
+                        style: context.text.bodyMedium!.copyWith(
                           fontWeight: FontWeight.w500,
                           color: fg,
                         ),
@@ -694,9 +676,7 @@ class _SliderRow extends StatelessWidget {
                         const SizedBox(height: 2),
                         Text(
                           item.subtitle!,
-                          style: TextStyle(
-                            fontFamily: SonoFonts.primary,
-                            fontSize: 11,
+                          style: context.text.labelMedium!.copyWith(
                             fontWeight: FontWeight.w400,
                             color: muted,
                           ),
@@ -707,9 +687,7 @@ class _SliderRow extends StatelessWidget {
                 ),
                 Text(
                   labelText,
-                  style: TextStyle(
-                    fontFamily: SonoFonts.primary,
-                    fontSize: 13,
+                  style: context.text.bodySmall!.copyWith(
                     fontWeight: FontWeight.w600,
                     color: accent,
                   ),
@@ -815,11 +793,12 @@ class _ContributorRow extends StatelessWidget {
                           item.avatarUrl!,
                           fit: BoxFit.cover,
                           errorBuilder: (_, _, _) =>
-                              _initial(initial, muted, fg),
-                          loadingBuilder: (_, child, p) =>
-                              p == null ? child : _initial(initial, muted, fg),
+                              _initial(context, initial, muted, fg),
+                          loadingBuilder: (_, child, p) => p == null
+                              ? child
+                              : _initial(context, initial, muted, fg),
                         )
-                      : _initial(initial, muted, fg),
+                      : _initial(context, initial, muted, fg),
                 ),
               ),
               const SizedBox(width: 12),
@@ -832,9 +811,7 @@ class _ContributorRow extends StatelessWidget {
                       item.name,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontFamily: SonoFonts.primary,
-                        fontSize: 14,
+                      style: context.text.bodyMedium!.copyWith(
                         fontWeight: FontWeight.w500,
                         color: fg,
                       ),
@@ -845,11 +822,7 @@ class _ContributorRow extends StatelessWidget {
                         item.subtitle!,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontFamily: SonoFonts.primary,
-                          fontSize: 11,
-                          color: muted,
-                        ),
+                        style: context.text.labelMedium!.copyWith(color: muted),
                       ),
                     ],
                   ],
@@ -862,15 +835,13 @@ class _ContributorRow extends StatelessWidget {
     );
   }
 
-  Widget _initial(String initial, Color muted, Color fg) {
+  Widget _initial(BuildContext context, String initial, Color muted, Color fg) {
     return Container(
       color: muted.withValues(alpha: 0.15),
       alignment: Alignment.center,
       child: Text(
         initial,
-        style: TextStyle(
-          fontFamily: SonoFonts.heading,
-          fontSize: 14,
+        style: context.text.titleSmall!.copyWith(
           fontWeight: FontWeight.w700,
           color: fg,
         ),
@@ -923,18 +894,10 @@ class _TextFieldRow extends StatelessWidget {
                   onAfterChange();
                 },
                 onSubmitted: (_) => item.onSubmitted?.call(),
-                style: TextStyle(
-                  fontFamily: SonoFonts.primary,
-                  fontSize: 15,
-                  color: fg,
-                ),
+                style: context.text.bodyLarge!.copyWith(color: fg),
                 decoration: InputDecoration(
                   hintText: item.label,
-                  hintStyle: TextStyle(
-                    fontFamily: SonoFonts.primary,
-                    fontSize: 15,
-                    color: muted,
-                  ),
+                  hintStyle: context.text.bodyLarge!.copyWith(color: muted),
                   border: InputBorder.none,
                   isDense: true,
                   counterText: '',

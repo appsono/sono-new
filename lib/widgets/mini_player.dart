@@ -149,6 +149,7 @@ class _MiniPlayerContentState extends State<_MiniPlayerContent> {
             bottomRight: Radius.circular(widget.innerRadius - 2),
           )
         : BorderRadius.circular(widget.borderRadius - 2);
+    final onCover = _coverLoaded && _coverBytes != null;
 
     return Container(
       height: 72,
@@ -167,8 +168,7 @@ class _MiniPlayerContentState extends State<_MiniPlayerContent> {
             fit: StackFit.expand,
             children: [
               //blurred cover bg
-              if (_coverLoaded && _coverBytes != null)
-                _BlurredCoverBg(coverBytes: _coverBytes!),
+              if (onCover) _BlurredCoverBg(coverBytes: _coverBytes!),
 
               //content row
               Padding(
@@ -203,22 +203,21 @@ class _MiniPlayerContentState extends State<_MiniPlayerContent> {
                                     'Unknown Artist';
                                 return SonoMarqueeText(
                                   title: widget.song.title,
-                                  titleStyle: TextStyle(
-                                    fontFamily: SonoFonts.heading,
-                                    fontSize: 14,
+                                  titleStyle: context.text.titleSmall!.copyWith(
                                     fontWeight: FontWeight.w600,
-                                    color: (_coverLoaded && _coverBytes != null)
+                                    color: onCover
                                         ? Colors.white
                                         : colors.textPrimary,
                                   ),
                                   subtitle: artistName,
-                                  subtitleStyle: TextStyle(
-                                    fontFamily: SonoFonts.primary,
-                                    fontSize: 12,
-                                    color: (_coverLoaded && _coverBytes != null)
-                                        ? Colors.white.withValues(alpha: 0.6)
-                                        : colors.textSecondary,
-                                  ),
+                                  subtitleStyle: context.text.labelLarge!
+                                      .copyWith(
+                                        color: onCover
+                                            ? Colors.white.withValues(
+                                                alpha: 0.6,
+                                              )
+                                            : colors.textSecondary,
+                                      ),
                                 );
                               },
                             ),
