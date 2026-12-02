@@ -12,11 +12,44 @@
 
 import 'package:flutter/material.dart';
 
-enum SonoLayout { mobile, tablet, desktop }
+const sonoMediumMinWidth = 600.0;
+const sonoExpandedMinWidth = 1024.0;
 
-SonoLayout layoutOf(BuildContext context) {
-  final width = MediaQuery.sizeOf(context).width;
-  if (width >= 1200) return SonoLayout.desktop;
-  if (width >= 600) return SonoLayout.tablet;
-  return SonoLayout.mobile;
+enum SonoWindowClass { compact, medium, expanded }
+
+SonoWindowClass windowClassForWidth(double width) {
+  if (width >= sonoExpandedMinWidth) return SonoWindowClass.expanded;
+  if (width >= sonoMediumMinWidth) return SonoWindowClass.medium;
+  return SonoWindowClass.compact;
+}
+
+class SonoWindowScope extends StatelessWidget {
+  final Widget child;
+
+  const SonoWindowScope({required this.child, super.key});
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, constraints) => SonoWindow(
+      windowClass: windowClassForWidth(constraints.maxWidth),
+      child: child,
+    ),
+  );
+}
+
+class SonoWindow extends InheritedWidget {
+  final SonoWindowClass windowClass;
+
+  const SonoWindow({
+    required this.windowClass,
+    required super.child,
+    super.key,
+  });
+
+  static SonoWindowClass of(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<SonoWindow>()!.windowClass;
+
+  @override
+  bool updateShouldNotify(SonoWindow oldWidget) =>
+      windowClass != oldWidget.windowClass;
 }

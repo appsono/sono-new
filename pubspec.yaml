@@ -11,7 +11,6 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-
   flutter_localizations:
     sdk: flutter
   intl: any
@@ -22,42 +21,52 @@ dependencies:
       url: https://github.com/appsono/sono_query.git
       ref: v0.8.7
 
-  # audio stuff
-  media_kit: ^1.2.6
-  media_kit_libs_audio: ^1.0.7
+  # audio
   audio_service: ^0.18.18
   audio_service_mpris: ^0.2.1 #linux MPRIS2 media session
-  smtc_windows: ^1.1.0 #windows system media transport controls
   audio_session: ^0.2.2
+  media_kit: ^1.2.6
+  media_kit_libs_audio: ^1.0.7
+  smtc_windows: ^1.1.0 #windows system media transport controls
 
-  # db stuff
+  # database
   drift: ^2.32.0
   #reading old wtf.sono.app db
   sqlite3: ^3.1.7
   sqlite3_flutter_libs: ^0.6.0+eol
-  path_provider: ^2.1.5
-  path: ^1.9.1
+
+  # state
+  flutter_riverpod: ^3.3.2
   rxdart: ^0.28.0
 
-  # image stuff
+  # navigation
+  go_router: ^17.5.0
+
+  # files & storage
+  file_picker: ^11.0.2
+  flutter_secure_storage: ^10.0.0
+  path: ^1.9.1
+  path_provider: ^2.1.5
+  permission_handler: ^12.0.1
+  share_plus: ^12.0.2
+
+  # images
+  flutter_svg: ^2.2.4
+  image: ^4.8.0
   image_picker: ^1.2.3
   image_picker_android: ^0.8.13+17
   image_picker_platform_interface: ^2.11.1
-
-  # other stuff
-  flutter_dotenv: ^6.0.0
-  flutter_inappwebview: ^6.1.5
-  flutter_svg: ^2.2.4
-  flutter_secure_storage: ^10.0.0
-  permission_handler: ^12.0.1
-  crypto: ^3.0.7
-  http: ^1.6.0
-  package_info_plus: ^9.0.1
-  url_launcher: ^6.3.2
   material_color_utilities: ^0.13.0
-  image: ^4.8.0
-  file_picker: ^11.0.2
-  share_plus: ^12.0.2
+
+  # network & web
+  flutter_inappwebview: ^6.1.5
+  http: ^1.6.0
+  url_launcher: ^6.3.2
+
+  # misc
+  crypto: ^3.0.7
+  flutter_dotenv: ^6.0.0
+  package_info_plus: ^9.0.1
 
 dev_dependencies:
   flutter_test:

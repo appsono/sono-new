@@ -11,6 +11,7 @@
 // GNU General Public License for more details.
 
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -22,10 +23,11 @@ import 'package:sono/theme/theme.dart';
 import 'package:sono/theme/tokens.dart';
 import 'package:sono/widgets/changelog_sheet.dart';
 
+import 'package:sono/router/routes.dart';
+
 import 'package:sono/pages/settings/widgets/settings_group.dart';
 import 'package:sono/pages/settings/widgets/settings_row.dart';
 import 'package:sono/pages/settings/widgets/settings_scaffold.dart';
-import 'package:sono/pages/settings/subpages/settings_contributors_page.dart';
 
 // ==== links ====
 const String _repoSlug = 'appsono/sono-new';
@@ -120,12 +122,8 @@ class _SettingsAboutPageState extends State<SettingsAboutPage> {
                       icon: IconsSheet.profileOutlined,
                       accent: c.accentBlue,
                       label: l.settingsAboutContributors,
-                      onTap: () => Navigator.of(context).push(
-                        MaterialPageRoute(
-                          builder: (_) =>
-                              SettingsContributorsPage(db: widget.db),
-                        ),
-                      ),
+                      onTap: () =>
+                          context.push(SonoRoutes.settingsContributors),
                     ),
                     SettingsRow(
                       icon: IconsSheet.shareOutlined,

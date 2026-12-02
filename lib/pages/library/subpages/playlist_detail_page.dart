@@ -21,14 +21,12 @@ import 'package:sono/theme/theme.dart';
 import 'package:sono/theme/tokens.dart';
 import 'package:sono/widgets/bouncy_tap.dart';
 import 'package:sono/widgets/list_row.dart';
-import 'package:sono/widgets/mini_player.dart';
 import 'package:sono/widgets/header.dart';
 import 'package:sono/widgets/playlist_cover.dart';
 import 'package:sono/pages/library/library_sheets.dart';
 import 'package:sono/pages/library/playlist_sheets.dart';
 import 'package:sono/utils/format_ms.dart';
 
-const double _bottomInset = SonoSizes.playerHeight + 22 + 16;
 const double _scrolledThreshold = 60;
 
 class PlaylistDetailPage extends StatefulWidget {
@@ -300,15 +298,10 @@ class _PlaylistDetailPageState extends State<PlaylistDetailPage> {
                   ),
                 ),
 
-              SliverToBoxAdapter(child: SizedBox(height: _bottomInset)),
+              SliverToBoxAdapter(
+                child: SizedBox(height: SonoSizes.shellBottomInset),
+              ),
             ],
-          ),
-
-          Positioned(
-            left: 12,
-            right: 12,
-            bottom: 22,
-            child: SonoMiniPlayer(db: widget.db, navBarVisible: false),
           ),
         ],
       ),

@@ -30,17 +30,14 @@ import 'package:sono/widgets/bouncy_tap.dart';
 import 'package:sono/widgets/cover_art.dart';
 import 'package:sono/widgets/list_row.dart';
 import 'package:sono/widgets/media_card.dart';
-import 'package:sono/widgets/mini_player.dart';
 import 'package:sono/widgets/playlist_cover.dart';
 import 'package:sono/widgets/section.dart';
 import 'package:sono/widgets/header.dart';
 
 import 'package:sono/pages/library/library_sheets.dart';
-import 'package:sono/pages/library/subpages/album_detail_page.dart';
-import 'package:sono/pages/library/subpages/artist_discography_page.dart';
-import 'package:sono/pages/library/subpages/playlist_detail_page.dart';
+import 'package:sono/router/routes.dart';
+import 'package:sono/router/tab_navigation.dart';
 
-const double _bottomInset = SonoSizes.playerHeight + 22 + 16;
 const double _scrolledThreshold = 60;
 const double _heroCover = 200;
 
@@ -310,33 +307,20 @@ class _ArtistDetailPageState extends State<ArtistDetailPage> {
   Future<void> _openDiscography() async {
     final artist = _artist;
     if (artist == null) return;
-    await Navigator.of(context).push(
-      MaterialPageRoute(
-        builder: (_) => ArtistDiscographyPage(db: widget.db, artist: artist),
-      ),
-    );
+    await context.pushInTab(SonoRoutes.discography(artist.id));
     if (!mounted) return;
     await _reloadAlbums();
   }
 
   void _openAlbum(int albumId) async {
-    await Navigator.of(context).push(
-      MaterialPageRoute(
-        builder: (_) => AlbumDetailPage(db: widget.db, albumId: albumId),
-      ),
-    );
+    await context.pushInTab(SonoRoutes.album(albumId));
 
     if (!mounted) return;
     await _reloadAlbums();
   }
 
-  void _openArtist(int artistId) async {
-    await Navigator.of(context).push(
-      MaterialPageRoute(
-        builder: (_) => ArtistDetailPage(db: widget.db, artistId: artistId),
-      ),
-    );
-  }
+  void _openArtist(int artistId) async =>
+      await context.pushInTab(SonoRoutes.artist(artistId));
 
   Future<void> _openRelatedSheet(Artist artist) => LibrarySheets.openForArtist(
     context: context,
@@ -345,12 +329,7 @@ class _ArtistDetailPageState extends State<ArtistDetailPage> {
   );
 
   Future<void> _openPlaylist(Playlist playlist) async {
-    await Navigator.of(context).push(
-      MaterialPageRoute(
-        builder: (_) =>
-            PlaylistDetailPage(db: widget.db, playlistId: playlist.id),
-      ),
-    );
+    await context.pushInTab(SonoRoutes.playlist(playlist.id));
     if (!mounted) return;
     await _loadRest();
   }
@@ -495,9 +474,9 @@ class _ArtistDetailPageState extends State<ArtistDetailPage> {
                           subtitle: l.artistRelatedShared(r.shared),
                           bordered: true,
                           shape: CoverShape.circle,
-                          titleStyle: Theme.of(
-                            context,
-                          ).textTheme.headlineSmall?.copyWith(fontSize: 13),
+                          titleStyle: context.text.bodySmall!.copyWith(
+                            fontFamily: SonoFonts.heading,
+                          ),
                           onTap: () => _openArtist(r.artist.id),
                           onLongPress: () => _openRelatedSheet(r.artist),
                         ),
@@ -530,15 +509,10 @@ class _ArtistDetailPageState extends State<ArtistDetailPage> {
                 ),
               ],
 
-              SliverToBoxAdapter(child: SizedBox(height: _bottomInset)),
+              SliverToBoxAdapter(
+                child: SizedBox(height: SonoSizes.shellBottomInset),
+              ),
             ],
-          ),
-
-          Positioned(
-            left: 12,
-            right: 12,
-            bottom: 22,
-            child: SonoMiniPlayer(db: widget.db, navBarVisible: false),
           ),
         ],
       ),

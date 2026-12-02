@@ -11,9 +11,10 @@
 // GNU General Public License for more details.
 
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:package_info_plus/package_info_plus.dart';
+import 'package:sono/router/routes.dart';
 import 'package:sono/theme/tokens.dart';
-import 'package:sono_query/sono_query.dart';
 
 import 'package:sono/l10n/localizations.dart';
 import 'package:sono/services/theme_service.dart';
@@ -34,18 +35,6 @@ import 'package:sono/pages/settings/widgets/settings_row.dart';
 import 'package:sono/pages/settings/widgets/settings_scaffold.dart';
 import 'package:sono/pages/settings/widgets/settings_update_sheet.dart';
 
-import 'package:sono/pages/settings/subpages/settings_profile_page.dart';
-import 'package:sono/pages/settings/subpages/settings_appearance_page.dart';
-import 'package:sono/pages/settings/subpages/settings_language_page.dart';
-import 'package:sono/pages/settings/subpages/settings_playback_page.dart';
-import 'package:sono/pages/settings/subpages/settings_equalizer_page.dart';
-import 'package:sono/pages/settings/subpages/settings_library_page.dart';
-import 'package:sono/pages/settings/subpages/settings_discord_page.dart';
-import 'package:sono/pages/settings/subpages/settings_scrobbling_page.dart';
-import 'package:sono/pages/settings/subpages/settings_backup_page.dart';
-import 'package:sono/pages/settings/subpages/settings_about_page.dart';
-import 'package:sono/pages/settings/subpages/settings_shots_page.dart';
-
 import 'package:sono/pages/settings/eq_labels.dart';
 import 'package:sono/pages/settings/settings_search.dart';
 
@@ -57,15 +46,8 @@ const _brandDestinations = {
 /// Settings root
 class SettingsPage extends StatefulWidget {
   final SonoDatabase db;
-  final Future<void> Function()? onRescan;
-  final ValueNotifier<ScanProgress?>? scanProgress;
 
-  const SettingsPage({
-    required this.db,
-    this.onRescan,
-    this.scanProgress,
-    super.key,
-  });
+  const SettingsPage({required this.db, super.key});
 
   @override
   State<SettingsPage> createState() => _SettingsPageState();
@@ -229,30 +211,8 @@ class _SettingsPageState extends State<SettingsPage> {
       return;
     }
 
-    final db = widget.db;
-    final Widget page = switch (d) {
-      SettingsDestination.profile => SettingsProfilePage(db: db),
-      SettingsDestination.appearance => SettingsAppearancePage(db: db),
-      SettingsDestination.language => SettingsLanguagePage(db: db),
-      SettingsDestination.playback => SettingsPlaybackPage(db: db),
-      SettingsDestination.equalizer => SettingsEqualizerPage(db: db),
-      SettingsDestination.library => SettingsLibraryPage(
-        db: db,
-        onRescan: widget.onRescan,
-        scanProgress: widget.scanProgress,
-      ),
-      SettingsDestination.discord => SettingsDiscordPage(db: db),
-      SettingsDestination.scrobbling => SettingsScrobblingPage(db: db),
-      SettingsDestination.backup => SettingsBackupPage(
-        db: db,
-        onRescan: widget.onRescan,
-      ),
-      SettingsDestination.about => SettingsAboutPage(db: db),
-      SettingsDestination.root => const SizedBox.shrink(),
-    };
-
     _searchFocus.unfocus();
-    await Navigator.of(context).push(MaterialPageRoute(builder: (_) => page));
+    await context.push(SonoRoutes.settingsSection(d));
     if (mounted) _loadMeta();
   }
 
@@ -292,10 +252,8 @@ class _SettingsPageState extends State<SettingsPage> {
               name: name,
               subtitle: l.settingsProfileSubtitle,
               avatar: profile?.avatar,
-              onTap: () => Navigator.of(context).push(
-                MaterialPageRoute(
-                  builder: (_) => SettingsProfilePage(db: widget.db),
-                ),
+              onTap: () => context.push(
+                SonoRoutes.settingsSection(SettingsDestination.profile),
               ),
             ),
           ],
@@ -321,10 +279,8 @@ class _SettingsPageState extends State<SettingsPage> {
               SonoThemeMode.light => l.settingsThemeLight,
               SonoThemeMode.dark => l.settingsThemeDark,
             },
-            onTap: () => Navigator.of(context).push(
-              MaterialPageRoute(
-                builder: (_) => SettingsAppearancePage(db: widget.db),
-              ),
+            onTap: () => context.push(
+              SonoRoutes.settingsSection(SettingsDestination.appearance),
             ),
           ),
         ),
@@ -337,10 +293,8 @@ class _SettingsPageState extends State<SettingsPage> {
             value: locale == null
                 ? l.settingsLanguageSystem
                 : LocaleService.nativeNameOf(locale),
-            onTap: () => Navigator.of(context).push(
-              MaterialPageRoute(
-                builder: (_) => SettingsLanguagePage(db: widget.db),
-              ),
+            onTap: () => context.push(
+              SonoRoutes.settingsSection(SettingsDestination.language),
             ),
           ),
         ),
@@ -360,10 +314,8 @@ class _SettingsPageState extends State<SettingsPage> {
           accent: c.accentGreen,
           label: l.settingsPlayback,
           onTap: () async {
-            await Navigator.of(context).push(
-              MaterialPageRoute(
-                builder: (_) => SettingsPlaybackPage(db: widget.db),
-              ),
+            await context.push(
+              SonoRoutes.settingsSection(SettingsDestination.playback),
             );
             if (mounted) setState(() {});
           },
@@ -375,10 +327,8 @@ class _SettingsPageState extends State<SettingsPage> {
           //read once per build (subpage owns real state)
           value: eqSummary(l),
           onTap: () async {
-            await Navigator.of(context).push(
-              MaterialPageRoute(
-                builder: (_) => SettingsEqualizerPage(db: widget.db),
-              ),
+            await context.push(
+              SonoRoutes.settingsSection(SettingsDestination.equalizer),
             );
             if (mounted) setState(() {});
           },
@@ -389,14 +339,8 @@ class _SettingsPageState extends State<SettingsPage> {
           label: l.settingsLibrary,
           value: count == null ? null : l.commonSongsCount(count),
           onTap: () async {
-            await Navigator.of(context).push(
-              MaterialPageRoute(
-                builder: (_) => SettingsLibraryPage(
-                  db: widget.db,
-                  onRescan: widget.onRescan,
-                  scanProgress: widget.scanProgress,
-                ),
-              ),
+            await context.push(
+              SonoRoutes.settingsSection(SettingsDestination.library),
             );
             if (mounted) _loadMeta();
           },
@@ -419,10 +363,8 @@ class _SettingsPageState extends State<SettingsPage> {
           label: l.settingsDiscord,
           value: user != null ? '@$user' : l.settingsDiscordDisconnected,
           onTap: () async {
-            await Navigator.of(context).push(
-              MaterialPageRoute(
-                builder: (_) => SettingsDiscordPage(db: widget.db),
-              ),
+            await context.push(
+              SonoRoutes.settingsSection(SettingsDestination.discord),
             );
             if (mounted) _loadMeta();
           },
@@ -431,10 +373,8 @@ class _SettingsPageState extends State<SettingsPage> {
           icon: SonoBrands.lastfm,
           accent: c.accentRed,
           label: l.settingsScrobbling,
-          onTap: () => Navigator.of(context).push(
-            MaterialPageRoute(
-              builder: (_) => SettingsScrobblingPage(db: widget.db),
-            ),
+          onTap: () => context.push(
+            SonoRoutes.settingsSection(SettingsDestination.scrobbling),
           ),
         ),
         SettingsRow(
@@ -442,13 +382,8 @@ class _SettingsPageState extends State<SettingsPage> {
           accent: c.accentOrange,
           label: l.settingsBackup,
           onTap: () async {
-            await Navigator.of(context).push(
-              MaterialPageRoute(
-                builder: (_) => SettingsBackupPage(
-                  db: widget.db,
-                  onRescan: widget.onRescan,
-                ),
-              ),
+            await context.push(
+              SonoRoutes.settingsSection(SettingsDestination.backup),
             );
             if (mounted) _loadMeta();
           },
@@ -483,8 +418,8 @@ class _SettingsPageState extends State<SettingsPage> {
           icon: IconsSheet.infoOutlined,
           accent: c.accentRed,
           label: l.settingsAbout,
-          onTap: () => Navigator.of(context).push(
-            MaterialPageRoute(builder: (_) => SettingsAboutPage(db: widget.db)),
+          onTap: () => context.push(
+            SonoRoutes.settingsSection(SettingsDestination.about),
           ),
         ),
         //screenshot mode: not translated on purpose
@@ -493,11 +428,7 @@ class _SettingsPageState extends State<SettingsPage> {
             icon: IconsSheet.downloadOutlined,
             accent: c.accentBlue,
             label: 'Screenshot mode',
-            onTap: () => Navigator.of(context).push(
-              MaterialPageRoute(
-                builder: (_) => SettingsShotsPage(db: widget.db),
-              ),
-            ),
+            onTap: () => context.push(SonoRoutes.settingsShots),
           ),
       ],
     );

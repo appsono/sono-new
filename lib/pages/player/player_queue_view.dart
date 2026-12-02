@@ -13,12 +13,11 @@
 import 'dart:async';
 import 'dart:math';
 import 'package:flutter/material.dart';
+import 'package:sono/pages/player/player_navigation.dart';
 import 'package:sono_query/sono_query.dart' hide Song;
 import 'package:sono/main.dart';
 
 import 'package:sono/l10n/localizations.dart';
-import 'package:sono/pages/library/subpages/album_detail_page.dart';
-import 'package:sono/pages/library/subpages/artist_detail_page.dart';
 import 'package:sono/utils/queue_origin_label.dart';
 
 import 'package:sono/db/database.dart';
@@ -33,6 +32,7 @@ import 'package:sono/widgets/cover_art.dart';
 import 'package:sono/widgets/bouncy_tap.dart';
 import 'package:sono/widgets/song_sheet.dart';
 import 'package:sono/utils/format_ms.dart';
+import 'package:sono/router/routes.dart';
 
 /// ==== Queue View ====
 ///
@@ -383,37 +383,18 @@ class _PlayerQueueViewState extends State<PlayerQueueView> {
           SongSheetAction(
             icon: IconsSheet.albumOutlined,
             label: l.commonGoToAlbum,
-            onTap: () {
-              final navigator = Navigator.of(context);
-              Future.microtask(() {
-                if (!context.mounted) return;
-                navigator.push(
-                  MaterialPageRoute(
-                    builder: (_) =>
-                        AlbumDetailPage(db: widget.db, albumId: album.id),
-                  ),
-                );
-              });
-            },
+            onTap: () =>
+                closePlayerAndOpen(context, SonoRoutes.album(album.id)),
           ),
         SongSheetAction(
           icon: IconsSheet.artistOutlined,
           label: l.commonGoToArtist,
           onTap: song.artistId == null
               ? () {}
-              : () {
-                  final navigator = Navigator.of(context);
-                  final artistId = song.artistId!;
-                  Future.microtask(() {
-                    if (!navigator.mounted) return;
-                    navigator.push(
-                      MaterialPageRoute(
-                        builder: (_) =>
-                            ArtistDetailPage(db: widget.db, artistId: artistId),
-                      ),
-                    );
-                  });
-                },
+              : () => closePlayerAndOpen(
+                  context,
+                  SonoRoutes.artist(song.artistId!),
+                ),
         ),
         if (!isCurrent)
           SongSheetAction(

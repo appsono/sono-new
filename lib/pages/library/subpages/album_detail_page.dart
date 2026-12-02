@@ -15,7 +15,6 @@ import 'package:flutter/material.dart';
 import 'package:sono/l10n/localizations.dart';
 
 import 'package:sono/db/database.dart';
-import 'package:sono/pages/library/subpages/artist_detail_page.dart';
 import 'package:sono/services/audio/audio_service.dart';
 import 'package:sono/theme/icons.dart';
 import 'package:sono/theme/theme.dart';
@@ -23,12 +22,12 @@ import 'package:sono/theme/tokens.dart';
 import 'package:sono/widgets/bouncy_tap.dart';
 import 'package:sono/widgets/cover_art.dart';
 import 'package:sono/widgets/list_row.dart';
-import 'package:sono/widgets/mini_player.dart';
 import 'package:sono/widgets/header.dart';
 import 'package:sono/pages/library/library_sheets.dart';
 import 'package:sono/utils/format_ms.dart';
+import 'package:sono/router/routes.dart';
+import 'package:sono/router/tab_navigation.dart';
 
-const double _bottomInset = SonoSizes.playerHeight + 22 + 16;
 const double _scrolledThreshold = 60;
 
 class AlbumDetailPage extends StatefulWidget {
@@ -168,11 +167,7 @@ class _AlbumDetailPageState extends State<AlbumDetailPage> {
   void _openArtist() {
     final artist = _artist;
     if (artist == null) return;
-    Navigator.of(context).push(
-      MaterialPageRoute(
-        builder: (_) => ArtistDetailPage(db: widget.db, artistId: artist.id),
-      ),
-    );
+    context.pushInTab(SonoRoutes.artist(artist.id));
   }
 
   // ==== build ====
@@ -276,15 +271,10 @@ class _AlbumDetailPageState extends State<AlbumDetailPage> {
                   ),
                 ),
 
-              SliverToBoxAdapter(child: SizedBox(height: _bottomInset)),
+              SliverToBoxAdapter(
+                child: SizedBox(height: SonoSizes.shellBottomInset),
+              ),
             ],
-          ),
-
-          Positioned(
-            left: 12,
-            right: 12,
-            bottom: 22,
-            child: SonoMiniPlayer(db: widget.db, navBarVisible: false),
           ),
         ],
       ),

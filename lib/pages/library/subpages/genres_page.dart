@@ -15,30 +15,17 @@ import 'package:flutter/material.dart';
 import 'package:sono/l10n/localizations.dart';
 
 import 'package:sono/db/database.dart';
+import 'package:sono/router/routes.dart';
+import 'package:sono/router/tab_navigation.dart';
 import 'package:sono/theme/tokens.dart';
 import 'package:sono/widgets/header.dart';
 import 'package:sono/widgets/list_row.dart';
-import 'package:sono/widgets/mini_player.dart';
 import 'package:sono/widgets/card_stack_cover.dart';
-import 'package:sono/pages/library/subpages/genre_detail_page.dart';
-
-enum GenresListSource { all, search }
-
-const double _bottomInset = SonoSizes.playerHeight + 22 + 16;
 
 class GenresPage extends StatefulWidget {
   final SonoDatabase db;
-  final GenresListSource source;
-  final String? query;
-  final String? title;
 
-  const GenresPage({
-    required this.db,
-    this.source = GenresListSource.all,
-    this.query,
-    this.title,
-    super.key,
-  });
+  const GenresPage({required this.db, super.key});
 
   @override
   State<GenresPage> createState() => _GenresPageState();
@@ -54,31 +41,12 @@ class _GenresPageState extends State<GenresPage> {
   }
 
   Future<void> _load() async {
-    final genres = switch (widget.source) {
-      GenresListSource.all => await widget.db.getAllGenresWithCounts(),
-      GenresListSource.search => await widget.db.searchGenres(
-        widget.query ?? '',
-      ),
-    };
+    final genres = await widget.db.getAllGenresWithCounts();
     if (!mounted) return;
     setState(() => _genres = genres);
   }
 
-  String _title(AppLocalizations l) {
-    if (widget.title != null) widget.title!;
-    return switch (widget.source) {
-      GenresListSource.all => l.libraryCardGenres,
-      GenresListSource.search => widget.query ?? l.libraryCardGenres,
-    };
-  }
-
-  void _openGenre(String genre) {
-    Navigator.of(context).push(
-      MaterialPageRoute(
-        builder: (_) => GenreDetailPage(db: widget.db, genre: genre),
-      ),
-    );
-  }
+  void _openGenre(String genre) => context.pushInTab(SonoRoutes.genre(genre));
 
   @override
   Widget build(BuildContext context) {
@@ -93,7 +61,7 @@ class _GenresPageState extends State<GenresPage> {
               SonoStickyHeader(
                 child: SonoHeader(
                   backButton: true,
-                  pageTitle: _title(l),
+                  pageTitle: l.libraryCardGenres,
                   onBackTap: () => Navigator.of(context).pop(),
                   actions: const [],
                 ),
@@ -131,14 +99,10 @@ class _GenresPageState extends State<GenresPage> {
                   ),
                 ),
 
-              SliverToBoxAdapter(child: SizedBox(height: _bottomInset)),
+              SliverToBoxAdapter(
+                child: SizedBox(height: SonoSizes.shellBottomInset),
+              ),
             ],
-          ),
-          Positioned(
-            left: 12,
-            right: 12,
-            bottom: 22,
-            child: SonoMiniPlayer(db: widget.db, navBarVisible: false),
           ),
         ],
       ),

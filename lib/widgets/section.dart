@@ -93,10 +93,7 @@ class SonoSectionHeader extends StatelessWidget {
       padding: padding,
       child: Row(
         children: [
-          Text(
-            title,
-            style: Theme.of(context).textTheme.titleLarge?.merge(titleStyle),
-          ),
+          Text(title, style: context.text.displaySmall!.merge(titleStyle)),
           const Spacer(),
           if (onSeeAll != null) SonoSeeAll(onTap: onSeeAll!),
         ],
@@ -129,9 +126,7 @@ class SonoSeeAll extends StatelessWidget {
     final colors = context.sono;
     final l = AppLocalizations.of(context);
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final labelStyle = TextStyle(
-      fontFamily: SonoFonts.primary,
-      fontSize: 14,
+    final labelStyle = context.text.bodyMedium!.copyWith(
       fontWeight: FontWeight.w600,
       color: colors.textSecondary,
     );
