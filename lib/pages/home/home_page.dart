@@ -18,10 +18,6 @@ import 'package:sono/l10n/localizations.dart';
 import 'package:sono/db/database.dart';
 
 import 'package:sono/main.dart' show kShots;
-import 'package:sono/pages/home/home_actions.dart';
-import 'package:sono/pages/library/playlist_sheets.dart';
-import 'package:sono/pages/player/player_colors.dart';
-import 'package:sono/pages/settings/subpages/settings_shots_page.dart';
 import 'package:sono/router/routes.dart';
 import 'package:sono/router/tab_navigation.dart';
 
@@ -35,7 +31,11 @@ import 'package:sono/theme/icons.dart';
 import 'package:sono/theme/tokens.dart';
 import 'package:sono/theme/theme.dart';
 
+import 'package:sono/pages/home/home_actions.dart';
 import 'package:sono/pages/library/library_sheets.dart';
+import 'package:sono/pages/library/playlist_sheets.dart';
+import 'package:sono/pages/player/player_colors.dart';
+import 'package:sono/pages/settings/subpages/settings_shots_page.dart';
 
 import 'package:sono/widgets/changelog_sheet.dart';
 import 'package:sono/widgets/header.dart';
@@ -402,9 +402,9 @@ class _HomePageState extends State<HomePage> {
               title: a.title,
               subtitle: a.artistName ?? l.commonUnknownArtist,
               bordered: true,
-              titleStyle: Theme.of(
-                context,
-              ).textTheme.headlineSmall?.copyWith(fontSize: 13),
+              titleStyle: context.text.bodySmall!.copyWith(
+                fontFamily: SonoFonts.heading,
+              ),
               onTap: () => context.pushInTab(SonoRoutes.album(a.id)),
               onLongPress: () => _openAlbumSheet(a),
             ),
@@ -601,9 +601,9 @@ class _HomePageState extends State<HomePage> {
                         subtitle: l.commonSongsCount(count),
                         bordered: true,
                         shape: CoverShape.circle,
-                        titleStyle: Theme.of(
-                          context,
-                        ).textTheme.headlineSmall?.copyWith(fontSize: 13),
+                        titleStyle: context.text.bodySmall!.copyWith(
+                          fontFamily: SonoFonts.heading,
+                        ),
                         onTap: () => context.pushInTab(SonoRoutes.artist(a.id)),
                         onLongPress: () => _openArtistSheet(a),
                       );

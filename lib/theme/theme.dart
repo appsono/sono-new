@@ -16,6 +16,7 @@ import 'package:sono/theme/tokens.dart';
 
 extension SonoThemeExtension on BuildContext {
   SonoColors get sono => Theme.of(this).extension<SonoThemeData>()!.colors;
+  TextTheme get text => Theme.of(this).textTheme;
 }
 
 class SonoThemeData extends ThemeExtension<SonoThemeData> {
@@ -37,6 +38,7 @@ class SonoThemeData extends ThemeExtension<SonoThemeData> {
 
 ThemeData buildSonoTheme(SonoColors colors, {double scale = 1}) {
   final isLight = colors.bgPrimary.computeLuminance() > 0.5;
+  final text = _sonoTextTheme(colors, scale);
   return ThemeData(
     brightness: isLight ? Brightness.light : Brightness.dark,
     fontFamily: SonoFonts.primary,
@@ -58,6 +60,7 @@ ThemeData buildSonoTheme(SonoColors colors, {double scale = 1}) {
       elevation: 0,
       scrolledUnderElevation: 0,
       toolbarHeight: SonoSizes.headerHeight,
+      titleTextStyle: text.displaySmall,
     ),
     pageTransitionsTheme: PageTransitionsTheme(
       builders: {
@@ -76,11 +79,7 @@ ThemeData buildSonoTheme(SonoColors colors, {double scale = 1}) {
       backgroundColor: colors.bgContainer,
       indicatorColor: colors.bgSurfaceHover,
       labelTextStyle: WidgetStatePropertyAll(
-        TextStyle(
-          fontFamily: SonoFonts.primary,
-          fontSize: 12,
-          color: colors.textSecondary,
-        ),
+        text.labelLarge!.copyWith(color: colors.textSecondary),
       ),
     ),
     cardTheme: CardThemeData(
@@ -92,16 +91,8 @@ ThemeData buildSonoTheme(SonoColors colors, {double scale = 1}) {
     chipTheme: ChipThemeData(
       backgroundColor: colors.bgSurface,
       selectedColor: colors.primary,
-      labelStyle: TextStyle(
-        fontFamily: SonoFonts.primary,
-        fontSize: 12,
-        color: colors.textPrimary,
-      ),
-      secondaryLabelStyle: TextStyle(
-        fontFamily: SonoFonts.primary,
-        fontSize: 12,
-        color: colors.textLight,
-      ),
+      labelStyle: text.labelLarge,
+      secondaryLabelStyle: text.labelLarge!.copyWith(color: colors.textLight),
       side: BorderSide(color: colors.borderLight10),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadiusGeometry.circular(SonoSizes.borderRadiusSm),
@@ -136,61 +127,36 @@ ThemeData buildSonoTheme(SonoColors colors, {double scale = 1}) {
       materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
     ),
     iconTheme: IconThemeData(color: colors.textSecondary),
-    textTheme: TextTheme(
-      //titles
-      titleLarge: TextStyle(
-        fontFamily: SonoFonts.heading,
-        fontSize: 25,
-        color: colors.textPrimary,
-      ),
-      //headings
-      headlineLarge: TextStyle(
-        fontFamily: SonoFonts.heading,
-        fontSize: 28,
-        color: colors.textPrimary,
-      ),
-      headlineMedium: TextStyle(
-        fontFamily: SonoFonts.heading,
-        fontSize: 22,
-        color: colors.textPrimary,
-      ),
-      headlineSmall: TextStyle(
-        fontFamily: SonoFonts.heading,
-        fontSize: 18,
-        color: colors.textPrimary,
-      ),
-      //body
-      bodyLarge: TextStyle(
-        fontFamily: SonoFonts.primary,
-        fontSize: 16,
-        color: colors.textPrimary,
-      ),
-      bodyMedium: TextStyle(
-        fontFamily: SonoFonts.primary,
-        fontSize: 14,
-        color: colors.textPrimary,
-      ),
-      bodySmall: TextStyle(
-        fontFamily: SonoFonts.primary,
-        fontSize: 12,
-        color: colors.textSecondary,
-      ),
-      //labels
-      labelLarge: TextStyle(
-        fontFamily: SonoFonts.primary,
-        fontSize: 14,
-        fontWeight: FontWeight.w600,
-        color: colors.textPrimary,
-      ),
-      labelSmall: TextStyle(
-        fontFamily: SonoFonts.primary,
-        fontSize: 11,
-        color: colors.textTertiary,
-      ),
-    ),
+    textTheme: text,
     extensions: [
       SonoThemeData(colors: colors),
       SonoSizing(scale: scale),
     ],
+  );
+}
+
+TextTheme _sonoTextTheme(SonoColors colors, double scale) {
+  TextStyle role(String family, double size) => TextStyle(
+    fontFamily: family,
+    fontSize: size * scale,
+    color: colors.textPrimary,
+  );
+
+  return TextTheme(
+    displayLarge: role(SonoFonts.heading, 38),
+    displayMedium: role(SonoFonts.heading, 28),
+    displaySmall: role(SonoFonts.heading, 25),
+    headlineLarge: role(SonoFonts.heading, 22),
+    headlineMedium: role(SonoFonts.heading, 20),
+    headlineSmall: role(SonoFonts.heading, 18),
+    titleLarge: role(SonoFonts.heading, 16),
+    titleMedium: role(SonoFonts.heading, 15),
+    titleSmall: role(SonoFonts.heading, 14),
+    bodyLarge: role(SonoFonts.primary, 15),
+    bodyMedium: role(SonoFonts.primary, 14),
+    bodySmall: role(SonoFonts.primary, 13),
+    labelLarge: role(SonoFonts.primary, 12),
+    labelMedium: role(SonoFonts.primary, 11),
+    labelSmall: role(SonoFonts.primary, 10),
   );
 }

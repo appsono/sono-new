@@ -474,9 +474,9 @@ class _ArtistDetailPageState extends State<ArtistDetailPage> {
                           subtitle: l.artistRelatedShared(r.shared),
                           bordered: true,
                           shape: CoverShape.circle,
-                          titleStyle: Theme.of(
-                            context,
-                          ).textTheme.headlineSmall?.copyWith(fontSize: 13),
+                          titleStyle: context.text.bodySmall!.copyWith(
+                            fontFamily: SonoFonts.heading,
+                          ),
                           onTap: () => _openArtist(r.artist.id),
                           onLongPress: () => _openRelatedSheet(r.artist),
                         ),

@@ -93,10 +93,7 @@ class SonoSectionHeader extends StatelessWidget {
       padding: padding,
       child: Row(
         children: [
-          Text(
-            title,
-            style: Theme.of(context).textTheme.titleLarge?.merge(titleStyle),
-          ),
+          Text(title, style: context.text.displaySmall!.merge(titleStyle)),
           const Spacer(),
           if (onSeeAll != null) SonoSeeAll(onTap: onSeeAll!),
         ],
