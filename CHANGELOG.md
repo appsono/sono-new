@@ -14,7 +14,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- Fixed the privacy policy claiming the Discord token never leaves the  device,
+- Fixed artist names being split inside words, e.g. "Brandy" into "Br" and "y"
+- Fixed the privacy policy claiming the Discord token never leaves the device,
   when it is sent to Discord to set the presence
 
 ### Internal

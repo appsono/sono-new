@@ -1152,11 +1152,11 @@ packages:
     dependency: "direct main"
     description:
       path: "."
-      ref: "v0.8.7"
-      resolved-ref: f615fe98fb82687b8753c9cf4ed6d2d2673973c4
+      ref: "v0.8.8"
+      resolved-ref: "34fa0f281081368f4d63f4618001164bebd5400a"
       url: "https://github.com/appsono/sono_query.git"
     source: git
-    version: "0.8.7"
+    version: "0.8.8"
   source_gen:
     dependency: transitive
     description:

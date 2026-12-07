@@ -45,7 +45,7 @@ class SonoDatabase extends _$SonoDatabase {
   SonoDatabase.forTesting(super.e);
 
   @override
-  int get schemaVersion => 22;
+  int get schemaVersion => 23;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -170,8 +170,16 @@ class SonoDatabase extends _$SonoDatabase {
       if (from < 22) {
         await m.createTable(discordCovers);
       }
+      if (from < 23) {
+        await customStatement(
+          'INSERT OR REPLACE INTO settings (setting_key, value) '
+          "SELECT '$forceRescanKey', '1' WHERE EXISTS ("
+          "SELECT 1 FROM settings WHERE setting_key = 'scan.artistParserOn' "
+          "AND value = 'true')",
+        );
+      }
       //future migrations go here:
-      // if (from < 23) { .. }
+      // if (from < 24) { .. }
     },
     beforeOpen: (details) async {
       await customStatement('PRAGMA foreign_keys = ON');

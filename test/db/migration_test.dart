@@ -48,6 +48,27 @@ void main() {
     await expectCurrentSchema();
   });
 
+  Future<String?> forceRescanAfterUpgradeFrom22({
+    required bool parserOn,
+  }) async {
+    final old = SonoDatabase.forTesting(NativeDatabase(file));
+    await old.setSetting('scan.artistParserOn', parserOn.toString());
+    await old.customStatement('PRAGMA user_version = 22');
+    await old.close();
+
+    final db = SonoDatabase.forTesting(NativeDatabase(file));
+    addTearDown(db.close);
+    return db.getSetting(SonoDatabase.forceRescanKey);
+  }
+
+  test('forces a rescan from 22 when artist parsing is on', () async {
+    expect(await forceRescanAfterUpgradeFrom22(parserOn: true), '1');
+  });
+
+  test('skips a rescan from 22 when artist parsing is off', () async {
+    expect(await forceRescanAfterUpgradeFrom22(parserOn: false), isNull);
+  });
+
   //0.13.0 left these behind when the upgrade failed
   test('upgrades a half migrated 0.12.x database', () async {
     await downgradeTo18(keep: {'plays', 'song_artists'});
