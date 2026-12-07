@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+Nothing yet.
+
+## [0.13.1+17] - 2026-12-07
+
 ### Changed
 
 - Updated the privacy policy for scrobbling, play history, the contributors
@@ -1311,7 +1315,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Prevent double-advance on track completion with repeat-all
 - Clean up the previous cover temp file on song change
 
-[unreleased]: https://github.com/appsono/sono-new/compare/v0.13.1+17...HEAD
+[unreleased]: https://github.com/appsono/sono-new/compare/v0.13.2+18...HEAD
+[0.13.2+18]: https://github.com/appsono/sono-new/compare/v0.13.1+17...v0.13.2+18
 [0.13.1+17]: https://github.com/appsono/sono-new/compare/v0.13.0+16...v0.13.1+17
 [0.13.0+16]: https://github.com/appsono/sono-new/compare/v0.12.1+15...v0.13.0+16
 [0.12.1+15]: https://github.com/appsono/sono-new/compare/v0.12.0+14...v0.12.1+15
