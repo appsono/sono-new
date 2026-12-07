@@ -280,7 +280,7 @@
     "@libraryEmptyFavoriteAlbums": {
         "description": "Empty state on the Favorite Albums list page when the user has not favorited any albums."
     },
-    "homeGreetingEarlyBird": "Вау ранняя птичка",
+    "homeGreetingEarlyBird": "Вау, ранняя пташка",
     "@homeGreetingEarlyBird": {
         "description": "Greeting shown roughly 04:00–06:00"
     },
@@ -304,7 +304,7 @@
     "@homeGreetingNight": {
         "description": "Greeting shown roughly 20:00–24:00"
     },
-    "homeGreetingLate": "Эииии иди спи",
+    "homeGreetingLate": "Ээээй, иди спи",
     "@homeGreetingLate": {
         "description": "Greeting shown roughly 00:00–04:00"
     },
