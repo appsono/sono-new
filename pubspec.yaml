@@ -70,10 +70,6 @@ dev_dependencies:
   fake_async: ^1.3.3
 
 dependency_overrides:
-  audio_metadata_reader:
-    git:
-      url: https://github.com/mathiiiiiis/audio_metadata_reader.git
-      ref: fix/flac-block-header
   flutter_rust_bridge: 2.11.1
   media_kit:
     git:

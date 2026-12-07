@@ -22,6 +22,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Merged duplicate translation strings and removed unused ones, existing
   translations were kept
+- Switched audio_metadata_reader from a fork back to upstream 1.8.1
 
 ## [0.13.1+17] - 2026-10-02
 
