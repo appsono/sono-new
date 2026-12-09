@@ -115,9 +115,7 @@ class _SonoScanPillState extends State<SonoScanPill> {
                 determinate
                     ? '${p.completed} / ${p.total}'
                     : l.settingsLibraryRescanRunning,
-                style: TextStyle(
-                  fontFamily: SonoFonts.primary,
-                  fontSize: 12,
+                style: context.text.labelLarge!.copyWith(
                   fontWeight: FontWeight.w600,
                   color: colors.textSecondary,
                 ),

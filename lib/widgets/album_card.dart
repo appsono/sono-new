@@ -69,9 +69,7 @@ class SonoAlbumCard extends StatelessWidget {
                 shownTitle,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  fontFamily: SonoFonts.heading,
-                  fontSize: 14,
+                style: context.text.titleSmall!.copyWith(
                   fontWeight: FontWeight.w600,
                   color: c.textPrimary,
                   height: 1.2,
@@ -93,9 +91,7 @@ class SonoAlbumCard extends StatelessWidget {
                       metaParts.join(' • '),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontFamily: SonoFonts.primary,
-                        fontSize: 12,
+                      style: context.text.labelLarge!.copyWith(
                         color: c.textSecondary,
                       ),
                     ),

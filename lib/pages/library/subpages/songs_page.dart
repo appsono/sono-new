@@ -19,24 +19,17 @@ import 'package:sono/services/audio/audio_service.dart';
 import 'package:sono/theme/tokens.dart';
 import 'package:sono/widgets/header.dart';
 import 'package:sono/widgets/list_row.dart';
-import 'package:sono/widgets/mini_player.dart';
 import 'package:sono/pages/library/library_sheets.dart';
 
-enum SongListSource { all, recentlyAdded, search }
-
-const double _bottomInset = SonoSizes.playerHeight + 22 + 16;
+enum SongListSource { all, recentlyAdded }
 
 class SongsPage extends StatefulWidget {
   final SonoDatabase db;
   final SongListSource source;
-  final String? query;
-  final String? title;
 
   const SongsPage({
     required this.db,
     this.source = SongListSource.all,
-    this.query,
-    this.title,
     super.key,
   });
 
@@ -61,18 +54,15 @@ class _SongsPageState extends State<SongsPage> {
       SongListSource.recentlyAdded =>
         (await widget.db.getAllSongsWithArtists())
           ..sort((a, b) => b.id.compareTo(a.id)),
-      SongListSource.search => await widget.db.searchSongs(widget.query ?? ''),
     };
     if (!mounted) return;
     setState(() => _songs = songs);
   }
 
   String _title(AppLocalizations l) {
-    if (widget.title != null) widget.title!;
     return switch (widget.source) {
       SongListSource.all => l.libraryCardSongs,
       SongListSource.recentlyAdded => l.homeSectionRecentlyAdded,
-      SongListSource.search => widget.query ?? l.libraryCardSongs,
     };
   }
 
@@ -152,14 +142,10 @@ class _SongsPageState extends State<SongsPage> {
                 ),
 
               // ==== bottom clearance ====
-              SliverToBoxAdapter(child: SizedBox(height: _bottomInset)),
+              SliverToBoxAdapter(
+                child: SizedBox(height: SonoSizes.shellBottomInset),
+              ),
             ],
-          ),
-          Positioned(
-            left: 12,
-            right: 12,
-            bottom: 22,
-            child: SonoMiniPlayer(db: widget.db, navBarVisible: false),
           ),
         ],
       ),

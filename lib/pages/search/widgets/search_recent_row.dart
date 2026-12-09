@@ -16,7 +16,6 @@ import 'package:sono/l10n/localizations.dart';
 
 import 'package:sono/theme/icons.dart';
 import 'package:sono/theme/theme.dart';
-import 'package:sono/theme/tokens.dart';
 
 /// ==== Recent row ====
 class SearchRecentRow extends StatelessWidget {
@@ -54,11 +53,7 @@ class SearchRecentRow extends StatelessWidget {
                 term,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  fontFamily: SonoFonts.primary,
-                  fontSize: 15,
-                  color: c.textPrimary,
-                ),
+                style: context.text.bodyLarge!.copyWith(color: c.textPrimary),
               ),
             ),
             GestureDetector(

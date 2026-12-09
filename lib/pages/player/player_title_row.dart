@@ -17,7 +17,7 @@ import 'package:sono/db/database.dart';
 import 'package:sono/pages/player/player_colors.dart';
 import 'package:sono/services/audio/audio_service.dart' as player;
 import 'package:sono/theme/icons.dart';
-import 'package:sono/theme/tokens.dart';
+import 'package:sono/theme/theme.dart';
 import 'package:sono/widgets/marquee_text.dart';
 
 /// ==== Title Row ====
@@ -71,16 +71,12 @@ class _TitleRowState extends State<TitleRow> {
         Expanded(
           child: SonoMarqueeText(
             title: title,
-            titleStyle: TextStyle(
-              fontFamily: SonoFonts.heading,
-              fontSize: 24,
+            titleStyle: context.text.displaySmall!.copyWith(
               fontWeight: FontWeight.w700,
               color: c.onBackground,
             ),
             subtitle: artist,
-            subtitleStyle: TextStyle(
-              fontFamily: SonoFonts.primary,
-              fontSize: 16,
+            subtitleStyle: context.text.titleLarge!.copyWith(
               fontWeight: FontWeight.w400,
               color: muted,
             ),

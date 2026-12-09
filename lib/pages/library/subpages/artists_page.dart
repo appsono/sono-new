@@ -19,27 +19,14 @@ import 'package:sono/theme/tokens.dart';
 import 'package:sono/widgets/cover_art.dart';
 import 'package:sono/widgets/header.dart';
 import 'package:sono/widgets/list_row.dart';
-import 'package:sono/widgets/mini_player.dart';
 import 'package:sono/pages/library/library_sheets.dart';
-import 'package:sono/pages/library/subpages/artist_detail_page.dart';
-
-enum ArtistListSource { all, search }
-
-const double _bottomInset = SonoSizes.playerHeight + 22 + 16;
+import 'package:sono/router/routes.dart';
+import 'package:sono/router/tab_navigation.dart';
 
 class ArtistsPage extends StatefulWidget {
   final SonoDatabase db;
-  final ArtistListSource source;
-  final String? query;
-  final String? title;
 
-  const ArtistsPage({
-    required this.db,
-    this.source = ArtistListSource.all,
-    this.query,
-    this.title,
-    super.key,
-  });
+  const ArtistsPage({required this.db, super.key});
 
   @override
   State<ArtistsPage> createState() => _ArtistsPageState();
@@ -57,12 +44,7 @@ class _ArtistsPageState extends State<ArtistsPage> {
   }
 
   Future<void> _load() async {
-    final artists = switch (widget.source) {
-      ArtistListSource.all => await widget.db.getAllArtists(),
-      ArtistListSource.search => await widget.db.searchArtists(
-        widget.query ?? '',
-      ),
-    };
+    final artists = await widget.db.getAllArtists();
     artists.sort(
       (a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()),
     );
@@ -83,21 +65,8 @@ class _ArtistsPageState extends State<ArtistsPage> {
     });
   }
 
-  String _title(AppLocalizations l) {
-    if (widget.title != null) widget.title!;
-    return switch (widget.source) {
-      ArtistListSource.all => l.commonArtists,
-      ArtistListSource.search => widget.query ?? l.commonArtists,
-    };
-  }
-
-  void _openArtist(int artistId) {
-    Navigator.of(context).push(
-      MaterialPageRoute(
-        builder: (_) => ArtistDetailPage(db: widget.db, artistId: artistId),
-      ),
-    );
-  }
+  void _openArtist(int artistId) =>
+      context.pushInTab(SonoRoutes.artist(artistId));
 
   Future<void> _openSheet(Artist artist) => LibrarySheets.openForArtist(
     context: context,
@@ -119,7 +88,7 @@ class _ArtistsPageState extends State<ArtistsPage> {
               SonoStickyHeader(
                 child: SonoHeader(
                   backButton: true,
-                  pageTitle: _title(l),
+                  pageTitle: l.commonArtists,
                   onBackTap: () => Navigator.of(context).pop(),
                   actions: const [],
                 ),
@@ -158,14 +127,10 @@ class _ArtistsPageState extends State<ArtistsPage> {
                 ),
 
               // ==== bottom clearance ====
-              SliverToBoxAdapter(child: SizedBox(height: _bottomInset)),
+              SliverToBoxAdapter(
+                child: SizedBox(height: SonoSizes.shellBottomInset),
+              ),
             ],
-          ),
-          Positioned(
-            left: 12,
-            right: 12,
-            bottom: 22,
-            child: SonoMiniPlayer(db: widget.db, navBarVisible: false),
           ),
         ],
       ),

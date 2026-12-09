@@ -15,23 +15,14 @@ import 'package:sono/l10n/localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:sono/db/database.dart';
 import 'package:sono/pages/library/library_cards.dart';
+import 'package:sono/router/routes.dart';
+import 'package:sono/router/tab_navigation.dart';
 import 'package:sono/theme/icons.dart';
 import 'package:sono/theme/tokens.dart';
 import 'package:sono/theme/theme.dart';
 import 'package:sono/services/update_service.dart';
 import 'package:sono/widgets/header.dart';
 import 'package:sono/widgets/changelog_sheet.dart';
-
-import 'package:sono/pages/library/subpages/playlists_page.dart';
-import 'package:sono/pages/library/subpages/liked_songs_page.dart';
-import 'package:sono/pages/library/subpages/albums_page.dart';
-import 'package:sono/pages/library/subpages/favorite_albums_page.dart';
-import 'package:sono/pages/library/subpages/artists_page.dart';
-import 'package:sono/pages/library/subpages/favorite_artists_page.dart';
-import 'package:sono/pages/library/subpages/songs_page.dart';
-import 'package:sono/pages/library/subpages/genres_page.dart';
-
-const double _bottomInset = SonoSizes.playerHeight * 2 + 22 + 16;
 
 class _CardData {
   final String title;
@@ -53,10 +44,6 @@ class LibraryPage extends StatefulWidget {
 }
 
 class _LibraryPageState extends State<LibraryPage> {
-  void _push(Widget page) {
-    Navigator.of(context).push(MaterialPageRoute(builder: (_) => page));
-  }
-
   List<_Row> _cardRows(AppLocalizations l) {
     final c = context.sono;
 
@@ -66,13 +53,13 @@ class _LibraryPageState extends State<LibraryPage> {
           l.libraryCardPlaylists,
           IconsSheet.playlistFilled,
           c.accentBlue,
-          () => _push(PlaylistsPage(db: widget.db)),
+          () => context.pushInTab(SonoRoutes.playlists),
         ),
         long: _CardData(
           l.libraryCardLikedSongs,
           IconsSheet.heartFilled,
           c.primary,
-          () => _push(LikedSongsPage(db: widget.db)),
+          () => context.pushInTab(SonoRoutes.likedSongs),
         ),
         shortFirst: true,
       ),
@@ -81,13 +68,13 @@ class _LibraryPageState extends State<LibraryPage> {
           l.commonAlbums,
           IconsSheet.albumFilled,
           c.accentOrange,
-          () => _push(AlbumsPage(db: widget.db)),
+          () => context.pushInTab(SonoRoutes.albums),
         ),
         long: _CardData(
           l.libraryCardFavoriteAlbums,
           IconsSheet.favoriteAlbumFilled,
           c.accentPurple,
-          () => _push(FavoriteAlbumsPage(db: widget.db)),
+          () => context.pushInTab(SonoRoutes.favoriteAlbums),
         ),
         shortFirst: false,
       ),
@@ -96,13 +83,13 @@ class _LibraryPageState extends State<LibraryPage> {
           l.commonArtists,
           IconsSheet.artistFilled,
           c.accentTeal,
-          () => _push(ArtistsPage(db: widget.db)),
+          () => context.pushInTab(SonoRoutes.artists),
         ),
         long: _CardData(
           l.libraryCardFavoriteArtists,
           IconsSheet.favoriteArtistFilled,
           c.accentRed,
-          () => _push(FavoriteArtistsPage(db: widget.db)),
+          () => context.pushInTab(SonoRoutes.favoriteArtists),
         ),
         shortFirst: true,
       ),
@@ -111,13 +98,13 @@ class _LibraryPageState extends State<LibraryPage> {
           l.libraryCardGenres,
           IconsSheet.genreFilled,
           c.accentAmber,
-          () => _push(GenresPage(db: widget.db)),
+          () => context.pushInTab(SonoRoutes.genres),
         ),
         long: _CardData(
           l.libraryCardSongs,
           IconsSheet.songFilled,
           c.accentGreen,
-          () => _push(SongsPage(db: widget.db)),
+          () => context.pushInTab(SonoRoutes.songs),
         ),
         shortFirst: false,
       ),
@@ -210,7 +197,9 @@ class _LibraryPageState extends State<LibraryPage> {
           ),
 
           // ==== bottom clearance ====
-          SliverToBoxAdapter(child: SizedBox(height: _bottomInset)),
+          SliverToBoxAdapter(
+            child: SizedBox(height: SonoSizes.shellBottomInset),
+          ),
         ],
       ),
     );

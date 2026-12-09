@@ -76,9 +76,7 @@ class _SettingsProfileRowState extends State<SettingsProfileRow> {
                     widget.name,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontFamily: SonoFonts.heading,
-                      fontSize: 16.5,
+                    style: context.text.titleLarge!.copyWith(
                       fontWeight: FontWeight.w600,
                       height: 1.25,
                       color: c.textPrimary,
@@ -89,9 +87,7 @@ class _SettingsProfileRowState extends State<SettingsProfileRow> {
                     widget.subtitle,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontFamily: SonoFonts.primary,
-                      fontSize: 12.5,
+                    style: context.text.labelLarge!.copyWith(
                       height: 1.3,
                       color: c.textSecondary,
                     ),

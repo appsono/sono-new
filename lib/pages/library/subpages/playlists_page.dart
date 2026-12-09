@@ -15,34 +15,21 @@ import 'package:flutter/material.dart';
 import 'package:sono/l10n/localizations.dart';
 
 import 'package:sono/db/database.dart';
+import 'package:sono/router/routes.dart';
+import 'package:sono/router/tab_navigation.dart';
 import 'package:sono/theme/icons.dart';
 import 'package:sono/theme/theme.dart';
 import 'package:sono/theme/tokens.dart';
 import 'package:sono/widgets/bouncy_tap.dart';
 import 'package:sono/widgets/header.dart';
 import 'package:sono/widgets/list_row.dart';
-import 'package:sono/widgets/mini_player.dart';
 import 'package:sono/widgets/playlist_cover.dart';
 import 'package:sono/pages/library/playlist_sheets.dart';
-import 'package:sono/pages/library/subpages/playlist_detail_page.dart';
-
-enum PlaylistListSource { all, search }
-
-const double _bottomInset = SonoSizes.playerHeight + 22 + 16;
 
 class PlaylistsPage extends StatefulWidget {
   final SonoDatabase db;
-  final PlaylistListSource source;
-  final String? query;
-  final String? title;
 
-  const PlaylistsPage({
-    required this.db,
-    this.source = PlaylistListSource.all,
-    this.query,
-    this.title,
-    super.key,
-  });
+  const PlaylistsPage({required this.db, super.key});
 
   @override
   State<PlaylistsPage> createState() => _PlaylistsPageState();
@@ -60,12 +47,7 @@ class _PlaylistsPageState extends State<PlaylistsPage> {
   }
 
   Future<void> _load() async {
-    final playlists = switch (widget.source) {
-      PlaylistListSource.all => await widget.db.getAllPlaylists(),
-      PlaylistListSource.search => await widget.db.searchPlaylists(
-        widget.query ?? '',
-      ),
-    };
+    final playlists = await widget.db.getAllPlaylists();
 
     final songCounts = <int, int>{};
     final coverPaths = <int, List<String>>{};
@@ -82,26 +64,13 @@ class _PlaylistsPageState extends State<PlaylistsPage> {
     });
   }
 
-  String _title(AppLocalizations l) {
-    if (widget.title != null) widget.title!;
-    return switch (widget.source) {
-      PlaylistListSource.all => l.libraryCardPlaylists,
-      PlaylistListSource.search => widget.query ?? l.libraryCardPlaylists,
-    };
-  }
-
   Future<void> _openCeate() async {
     await PlaylistSheets.openCreate(context: context, db: widget.db);
     if (mounted) _load();
   }
 
   void _openPlaylist(int playlistId) async {
-    await Navigator.of(context).push(
-      MaterialPageRoute(
-        builder: (_) =>
-            PlaylistDetailPage(db: widget.db, playlistId: playlistId),
-      ),
-    );
+    await context.pushInTab(SonoRoutes.playlist(playlistId));
     if (mounted) _load();
   }
 
@@ -130,7 +99,7 @@ class _PlaylistsPageState extends State<PlaylistsPage> {
               SonoStickyHeader(
                 child: SonoHeader(
                   backButton: true,
-                  pageTitle: _title(l),
+                  pageTitle: l.libraryCardPlaylists,
                   onBackTap: () => Navigator.of(context).pop(),
                   actions: [
                     SonoHeaderAction(
@@ -176,14 +145,10 @@ class _PlaylistsPageState extends State<PlaylistsPage> {
                 ),
 
               // ==== bottom clearance ====
-              SliverToBoxAdapter(child: SizedBox(height: _bottomInset)),
+              SliverToBoxAdapter(
+                child: SizedBox(height: SonoSizes.shellBottomInset),
+              ),
             ],
-          ),
-          Positioned(
-            left: 12,
-            right: 12,
-            bottom: 22,
-            child: SonoMiniPlayer(db: widget.db, navBarVisible: false),
           ),
         ],
       ),
@@ -240,9 +205,7 @@ class _PlaylistRow extends StatelessWidget {
                   playlist.name,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontFamily: SonoFonts.heading,
-                    fontSize: 15,
+                  style: context.text.titleMedium!.copyWith(
                     fontWeight: FontWeight.w600,
                     color: c.textPrimary,
                   ),
@@ -252,9 +215,7 @@ class _PlaylistRow extends StatelessWidget {
                   l.commonSongsCount(songCount),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontFamily: SonoFonts.primary,
-                    fontSize: 13,
+                  style: context.text.bodySmall!.copyWith(
                     color: c.textSecondary,
                   ),
                 ),
@@ -298,11 +259,7 @@ class _EmptyState extends StatelessWidget {
         children: [
           Text(
             l.libraryEmptyPlaylists,
-            style: TextStyle(
-              fontFamily: SonoFonts.primary,
-              fontSize: 14,
-              color: c.textSecondary,
-            ),
+            style: context.text.bodyMedium!.copyWith(color: c.textSecondary),
           ),
           const SizedBox(height: 16),
           BouncyTap(
@@ -324,9 +281,7 @@ class _EmptyState extends StatelessWidget {
                   const SizedBox(width: 8),
                   Text(
                     l.commonCreatePlaylist,
-                    style: TextStyle(
-                      fontFamily: SonoFonts.heading,
-                      fontSize: 14,
+                    style: context.text.titleSmall!.copyWith(
                       fontWeight: FontWeight.w600,
                       color: fgColor,
                     ),

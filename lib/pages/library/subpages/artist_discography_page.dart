@@ -21,24 +21,22 @@ import 'package:sono/theme/tokens.dart';
 import 'package:sono/widgets/album_card.dart';
 import 'package:sono/widgets/chip.dart';
 import 'package:sono/widgets/header.dart';
-import 'package:sono/widgets/mini_player.dart';
 
 import 'package:sono/pages/library/library_sheets.dart';
-import 'package:sono/pages/library/subpages/album_detail_page.dart';
 import 'package:sono/widgets/section.dart';
-
-const double _bottomInset = SonoSizes.playerHeight + 22 + 16;
+import 'package:sono/router/routes.dart';
+import 'package:sono/router/tab_navigation.dart';
 
 /// nothing selected => everything is shown
 enum DiscographyFilter { albums, singleEps, featured }
 
 class ArtistDiscographyPage extends StatefulWidget {
   final SonoDatabase db;
-  final Artist artist;
+  final int artistId;
 
   const ArtistDiscographyPage({
     required this.db,
-    required this.artist,
+    required this.artistId,
     super.key,
   });
 
@@ -60,7 +58,7 @@ class _ArtistDiscographyPageState extends State<ArtistDiscographyPage> {
   /// Their own albums, collabs and features (deduped)
   Future<void> _load() async {
     final db = widget.db;
-    final id = widget.artist.id;
+    final id = widget.artistId;
     try {
       final own = await db.getArtistAlbumsWithMetadata(id);
       final featured = (await db.getArtistFeaturedAlbumIds(id)).toSet();
@@ -147,11 +145,7 @@ class _ArtistDiscographyPageState extends State<ArtistDiscographyPage> {
   }
 
   void _openAlbum(int albumId) async {
-    await Navigator.of(context).push(
-      MaterialPageRoute(
-        builder: (_) => AlbumDetailPage(db: widget.db, albumId: albumId),
-      ),
-    );
+    await context.pushInTab(SonoRoutes.album(albumId));
     if (!mounted) return;
     await _refreshAlbum(albumId);
   }
@@ -213,9 +207,7 @@ class _ArtistDiscographyPageState extends State<ArtistDiscographyPage> {
                             ? l.artistDiscographyEmpty
                             : l.artistDiscographyNoMatches,
                         textAlign: TextAlign.center,
-                        style: TextStyle(
-                          fontFamily: SonoFonts.primary,
-                          fontSize: 13,
+                        style: context.text.bodySmall!.copyWith(
                           color: context.sono.textTertiary,
                         ),
                       ),
@@ -229,7 +221,7 @@ class _ArtistDiscographyPageState extends State<ArtistDiscographyPage> {
                     padding: const EdgeInsets.fromLTRB(0, 26, 0, 14),
                     child: SonoSectionHeader(
                       title: _filterLabel(l, section.filter),
-                      titleStyle: const TextStyle(fontSize: 20),
+                      titleStyle: context.text.headlineMedium,
                     ),
                   ),
                 ),
@@ -262,15 +254,10 @@ class _ArtistDiscographyPageState extends State<ArtistDiscographyPage> {
                 ),
               ],
 
-              SliverToBoxAdapter(child: SizedBox(height: _bottomInset)),
+              SliverToBoxAdapter(
+                child: SizedBox(height: SonoSizes.shellBottomInset),
+              ),
             ],
-          ),
-
-          Positioned(
-            left: 12,
-            right: 12,
-            bottom: 22,
-            child: SonoMiniPlayer(db: widget.db, navBarVisible: false),
           ),
         ],
       ),

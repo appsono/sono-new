@@ -18,27 +18,14 @@ import 'package:sono/db/database.dart';
 import 'package:sono/theme/tokens.dart';
 import 'package:sono/widgets/header.dart';
 import 'package:sono/widgets/list_row.dart';
-import 'package:sono/widgets/mini_player.dart';
 import 'package:sono/pages/library/library_sheets.dart';
-import 'package:sono/pages/library/subpages/album_detail_page.dart';
-
-enum AlbumListSource { all, search }
-
-const double _bottomInset = SonoSizes.playerHeight + 22 + 16;
+import 'package:sono/router/routes.dart';
+import 'package:sono/router/tab_navigation.dart';
 
 class AlbumsPage extends StatefulWidget {
   final SonoDatabase db;
-  final AlbumListSource source;
-  final String? query;
-  final String? title;
 
-  const AlbumsPage({
-    required this.db,
-    this.source = AlbumListSource.all,
-    this.query,
-    this.title,
-    super.key,
-  });
+  const AlbumsPage({required this.db, super.key});
 
   @override
   State<AlbumsPage> createState() => _AlbumsPageState();
@@ -55,12 +42,7 @@ class _AlbumsPageState extends State<AlbumsPage> {
   }
 
   Future<void> _load() async {
-    final albums = switch (widget.source) {
-      AlbumListSource.all => await widget.db.getAllAlbumsWithArtists(),
-      AlbumListSource.search => await widget.db.searchAlbums(
-        widget.query ?? '',
-      ),
-    };
+    final albums = await widget.db.getAllAlbumsWithArtists();
     albums.sort(
       (a, b) => a.title.toLowerCase().compareTo(b.title.toLowerCase()),
     );
@@ -77,14 +59,6 @@ class _AlbumsPageState extends State<AlbumsPage> {
       _albums = albums;
       _coverPaths = coverPaths;
     });
-  }
-
-  String _title(AppLocalizations l) {
-    if (widget.title != null) widget.title!;
-    return switch (widget.source) {
-      AlbumListSource.all => l.commonAlbums,
-      AlbumListSource.search => widget.query ?? l.commonAlbums,
-    };
   }
 
   Future<void> _openSheet(AlbumWithArtistViewData album) =>
@@ -104,7 +78,7 @@ class _AlbumsPageState extends State<AlbumsPage> {
               SonoStickyHeader(
                 child: SonoHeader(
                   backButton: true,
-                  pageTitle: _title(l),
+                  pageTitle: l.commonAlbums,
                   onBackTap: () => Navigator.of(context).pop(),
                   actions: const [],
                 ),
@@ -133,12 +107,7 @@ class _AlbumsPageState extends State<AlbumsPage> {
                         coverPath: _coverPaths?[a.id] ?? '',
                         title: a.title,
                         subtitle: a.artistName ?? l.commonUnknownArtist,
-                        onTap: () => Navigator.of(context).push(
-                          MaterialPageRoute(
-                            builder: (_) =>
-                                AlbumDetailPage(db: widget.db, albumId: a.id),
-                          ),
-                        ),
+                        onTap: () => context.pushInTab(SonoRoutes.album(a.id)),
                         onLongPress: () => _openSheet(a),
                         onMore: () => _openSheet(a),
                       );
@@ -146,14 +115,10 @@ class _AlbumsPageState extends State<AlbumsPage> {
                   ),
                 ),
               // ==== bottom clearance ====
-              SliverToBoxAdapter(child: SizedBox(height: _bottomInset)),
+              SliverToBoxAdapter(
+                child: SizedBox(height: SonoSizes.shellBottomInset),
+              ),
             ],
-          ),
-          Positioned(
-            left: 12,
-            right: 12,
-            bottom: 22,
-            child: SonoMiniPlayer(db: widget.db, navBarVisible: false),
           ),
         ],
       ),

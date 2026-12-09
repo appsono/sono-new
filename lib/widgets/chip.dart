@@ -53,9 +53,7 @@ class SonoChip extends StatelessWidget {
       child: AnimatedDefaultTextStyle(
         duration: SonoDurations.fast,
         curve: Curves.easeOut,
-        style: TextStyle(
-          fontFamily: SonoFonts.primary,
-          fontSize: 13,
+        style: context.text.bodySmall!.copyWith(
           fontWeight: FontWeight.w500,
           color: selected ? c.textLight : c.textSecondary,
         ),

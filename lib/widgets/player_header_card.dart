@@ -14,7 +14,7 @@ import 'package:flutter/material.dart';
 
 import 'package:sono/db/database.dart';
 import 'package:sono/pages/player/player_colors.dart';
-import 'package:sono/theme/tokens.dart';
+import 'package:sono/theme/theme.dart';
 import 'package:sono/widgets/cover_art.dart';
 import 'package:sono/widgets/marquee_text.dart';
 
@@ -68,16 +68,12 @@ class _HeaderCardState extends State<HeaderCard> {
           Expanded(
             child: SonoMarqueeText(
               title: title,
-              titleStyle: TextStyle(
-                fontFamily: SonoFonts.heading,
-                fontSize: 16,
+              titleStyle: context.text.titleLarge!.copyWith(
                 fontWeight: FontWeight.w700,
                 color: c.onBackground,
               ),
               subtitle: artist,
-              subtitleStyle: TextStyle(
-                fontFamily: SonoFonts.primary,
-                fontSize: 13,
+              subtitleStyle: context.text.bodySmall!.copyWith(
                 fontWeight: FontWeight.w400,
                 color: muted,
               ),

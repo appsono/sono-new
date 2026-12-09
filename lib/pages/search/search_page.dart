@@ -16,6 +16,8 @@ import 'package:flutter/material.dart';
 
 import 'package:sono/l10n/localizations.dart';
 import 'package:sono/db/database.dart';
+import 'package:sono/router/routes.dart';
+import 'package:sono/router/tab_navigation.dart';
 
 //services
 import 'package:sono/services/audio/audio_service.dart';
@@ -29,11 +31,6 @@ import 'package:sono/theme/tokens.dart';
 //library stuff
 import 'package:sono/pages/library/library_sheets.dart';
 import 'package:sono/pages/library/playlist_sheets.dart';
-import 'package:sono/pages/library/subpages/album_detail_page.dart';
-import 'package:sono/pages/library/subpages/artist_detail_page.dart';
-import 'package:sono/pages/library/subpages/playlist_detail_page.dart';
-import 'package:sono/pages/library/subpages/genre_detail_page.dart';
-import 'package:sono/pages/library/subpages/genres_page.dart';
 
 //widgets
 import 'package:sono/widgets/header.dart';
@@ -49,7 +46,6 @@ import 'package:sono/pages/search/widgets/search_album_rail_card.dart';
 import 'package:sono/pages/search/widgets/search_recent_row.dart';
 import 'package:sono/pages/search/widgets/search_genre_tile.dart';
 
-const double _bottomInset = SonoSizes.playerHeight * 2 + 22 + 16;
 const int _kSectionCap = 4;
 const String _kRecentKey = 'search.recent';
 const int _kRecentMax = 4;
@@ -274,9 +270,6 @@ class _SearchPageState extends State<SearchPage> {
         onChanged: () {},
       );
 
-  void _push(Widget page) =>
-      Navigator.of(context).push(MaterialPageRoute(builder: (_) => page));
-
   void _onFilter(SearchFilter f) {
     if (f == _filter) return;
     setState(() => _filter = f);
@@ -373,9 +366,7 @@ class _SearchPageState extends State<SearchPage> {
             Center(
               child: Text(
                 l.searchNoResults,
-                style: TextStyle(
-                  fontFamily: SonoFonts.primary,
-                  fontSize: 14,
+                style: context.text.bodyMedium!.copyWith(
                   color: context.sono.textSecondary,
                 ),
               ),
@@ -506,9 +497,8 @@ class _SearchPageState extends State<SearchPage> {
                             return SearchAlbumRailCard(
                               album: a,
                               coverPath: _albumCovers[a.id] ?? '',
-                              onTap: () => _push(
-                                AlbumDetailPage(db: widget.db, albumId: a.id),
-                              ),
+                              onTap: () =>
+                                  context.pushInTab(SonoRoutes.album(a.id)),
                               onLongPress: () => _openAlbumSheet(a),
                             );
                           },
@@ -528,9 +518,8 @@ class _SearchPageState extends State<SearchPage> {
                             coverPath: _albumCovers[a.id] ?? '',
                             title: a.title,
                             subtitle: a.artistName ?? l.commonUnknownArtist,
-                            onTap: () => _push(
-                              AlbumDetailPage(db: widget.db, albumId: a.id),
-                            ),
+                            onTap: () =>
+                                context.pushInTab(SonoRoutes.album(a.id)),
                             onLongPress: () => _openAlbumSheet(a),
                             onMore: () => _openAlbumSheet(a),
                           );
@@ -566,9 +555,8 @@ class _SearchPageState extends State<SearchPage> {
                           subtitle: l.commonSongsCount(
                             _artistsCounts[a.id] ?? 0,
                           ),
-                          onTap: () => _push(
-                            ArtistDetailPage(db: widget.db, artistId: a.id),
-                          ),
+                          onTap: () =>
+                              context.pushInTab(SonoRoutes.artist(a.id)),
                           onLongPress: () => _openArtistSheet(a),
                           onMore: () => _openArtistSheet(a),
                         );
@@ -609,9 +597,8 @@ class _SearchPageState extends State<SearchPage> {
                           subtitle: l.commonSongsCount(
                             _playlistCounts[p.id] ?? 0,
                           ),
-                          onTap: () => _push(
-                            PlaylistDetailPage(db: widget.db, playlistId: p.id),
-                          ),
+                          onTap: () =>
+                              context.pushInTab(SonoRoutes.playlist(p.id)),
                           onLongPress: () => _openPlaylistSheet(p),
                           onMore: () => _openPlaylistSheet(p),
                         );
@@ -648,9 +635,8 @@ class _SearchPageState extends State<SearchPage> {
                           ),
                           title: g.genre,
                           subtitle: l.commonSongsCount(g.count),
-                          onTap: () => _push(
-                            GenreDetailPage(db: widget.db, genre: g.genre),
-                          ),
+                          onTap: () =>
+                              context.pushInTab(SonoRoutes.genre(g.genre)),
                         );
                       },
                     ),
@@ -670,9 +656,7 @@ class _SearchPageState extends State<SearchPage> {
                       children: [
                         Text(
                           l.searchRecentTitle,
-                          style: TextStyle(
-                            fontFamily: SonoFonts.heading,
-                            fontSize: 18,
+                          style: context.text.headlineSmall!.copyWith(
                             fontWeight: FontWeight.w600,
                             color: context.sono.textPrimary,
                           ),
@@ -683,9 +667,7 @@ class _SearchPageState extends State<SearchPage> {
                           behavior: HitTestBehavior.opaque,
                           child: Text(
                             l.searchRecentClear,
-                            style: TextStyle(
-                              fontFamily: SonoFonts.primary,
-                              fontSize: 13,
+                            style: context.text.bodySmall!.copyWith(
                               fontWeight: FontWeight.w500,
                               color: context.sono.primary,
                             ),
@@ -720,9 +702,7 @@ class _SearchPageState extends State<SearchPage> {
                       children: [
                         Text(
                           l.searchBrowseGenres,
-                          style: TextStyle(
-                            fontFamily: SonoFonts.heading,
-                            fontSize: 18,
+                          style: context.text.headlineSmall!.copyWith(
                             fontWeight: FontWeight.w600,
                             color: context.sono.textPrimary,
                           ),
@@ -730,13 +710,11 @@ class _SearchPageState extends State<SearchPage> {
                         const Spacer(),
                         if (_allGenres.length > _kGenreBrowseCap)
                           GestureDetector(
-                            onTap: () => _push(GenresPage(db: widget.db)),
+                            onTap: () => context.pushInTab(SonoRoutes.genres),
                             behavior: HitTestBehavior.opaque,
                             child: Text(
                               l.commonSeeAll,
-                              style: TextStyle(
-                                fontFamily: SonoFonts.primary,
-                                fontSize: 13,
+                              style: context.text.bodySmall!.copyWith(
                                 fontWeight: FontWeight.w500,
                                 color: context.sono.primary,
                               ),
@@ -765,9 +743,8 @@ class _SearchPageState extends State<SearchPage> {
                             genre: g.genre,
                             count: g.count,
                             accent: _accentForIndex(context, i),
-                            onTap: () => _push(
-                              GenreDetailPage(db: widget.db, genre: g.genre),
-                            ),
+                            onTap: () =>
+                                context.pushInTab(SonoRoutes.genre(g.genre)),
                           );
                         }, childCount: shown.length),
                       );
@@ -777,7 +754,9 @@ class _SearchPageState extends State<SearchPage> {
               ],
 
               // ==== bottom clearance ====
-              SliverToBoxAdapter(child: SizedBox(height: _bottomInset)),
+              SliverToBoxAdapter(
+                child: SizedBox(height: SonoSizes.shellBottomInset),
+              ),
             ],
           ),
         ],

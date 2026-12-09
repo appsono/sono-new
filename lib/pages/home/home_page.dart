@@ -18,11 +18,8 @@ import 'package:sono/l10n/localizations.dart';
 import 'package:sono/db/database.dart';
 
 import 'package:sono/main.dart' show kShots;
-import 'package:sono/pages/home/home_actions.dart';
-import 'package:sono/pages/library/playlist_sheets.dart';
-import 'package:sono/pages/library/subpages/playlist_detail_page.dart';
-import 'package:sono/pages/player/player_colors.dart';
-import 'package:sono/pages/settings/subpages/settings_shots_page.dart';
+import 'package:sono/router/routes.dart';
+import 'package:sono/router/tab_navigation.dart';
 
 import 'package:sono/services/appearance_service.dart';
 import 'package:sono/services/audio/audio_service.dart';
@@ -34,12 +31,11 @@ import 'package:sono/theme/icons.dart';
 import 'package:sono/theme/tokens.dart';
 import 'package:sono/theme/theme.dart';
 
-import 'package:sono/pages/library/subpages/songs_page.dart';
-import 'package:sono/pages/library/subpages/albums_page.dart';
-import 'package:sono/pages/library/subpages/album_detail_page.dart';
-import 'package:sono/pages/library/subpages/artists_page.dart';
-import 'package:sono/pages/library/subpages/artist_detail_page.dart';
+import 'package:sono/pages/home/home_actions.dart';
 import 'package:sono/pages/library/library_sheets.dart';
+import 'package:sono/pages/library/playlist_sheets.dart';
+import 'package:sono/pages/player/player_colors.dart';
+import 'package:sono/pages/settings/subpages/settings_shots_page.dart';
 
 import 'package:sono/widgets/changelog_sheet.dart';
 import 'package:sono/widgets/header.dart';
@@ -49,8 +45,6 @@ import 'package:sono/widgets/bouncy_tap.dart';
 import 'package:sono/widgets/media_card.dart';
 
 import 'package:sono/utils/status_bar_style.dart';
-
-const double _bottomInset = SonoSizes.playerHeight * 2 + 22 + 16;
 
 const double _gradientReach = 155;
 
@@ -323,10 +317,6 @@ class _HomePageState extends State<HomePage> {
     setState(() => _tintColors = null);
   }
 
-  void _push(Widget page) {
-    Navigator.of(context).push(MaterialPageRoute(builder: (_) => page));
-  }
-
   // ==== long press sheets ====
   Future<void> _openSongSheet(SongWithArtistViewData song) =>
       LibrarySheets.openForSong(context: context, db: widget.db, song: song);
@@ -383,8 +373,8 @@ class _HomePageState extends State<HomePage> {
         children: [
           SonoSectionHeader(
             title: l.commonAlbums,
-            titleStyle: const TextStyle(fontSize: 20),
-            onSeeAll: () => _push(AlbumsPage(db: widget.db)),
+            titleStyle: context.text.headlineMedium,
+            onSeeAll: () => context.pushInTab(SonoRoutes.albums),
           ),
           const SizedBox(height: 12),
           Padding(
@@ -393,8 +383,7 @@ class _HomePageState extends State<HomePage> {
               albums: bento,
               coverPaths: covers,
               unknownArtist: l.commonUnknownArtist,
-              onOpen: (a) =>
-                  _push(AlbumDetailPage(db: widget.db, albumId: a.id)),
+              onOpen: (a) => context.pushInTab(SonoRoutes.album(a.id)),
               onSheet: _openAlbumSheet,
             ),
           ),
@@ -403,8 +392,8 @@ class _HomePageState extends State<HomePage> {
     } else if (fallback != null && fallback.isNotEmpty) {
       body = SonoSection(
         title: l.commonAlbums,
-        titleStyle: const TextStyle(fontSize: 20),
-        onSeeAll: () => _push(AlbumsPage(db: widget.db)),
+        titleStyle: context.text.headlineMedium,
+        onSeeAll: () => context.pushInTab(SonoRoutes.albums),
         itemExtent: 168,
         children: [
           for (final a in fallback)
@@ -413,10 +402,10 @@ class _HomePageState extends State<HomePage> {
               title: a.title,
               subtitle: a.artistName ?? l.commonUnknownArtist,
               bordered: true,
-              titleStyle: Theme.of(
-                context,
-              ).textTheme.headlineSmall?.copyWith(fontSize: 13),
-              onTap: () => _push(AlbumDetailPage(db: widget.db, albumId: a.id)),
+              titleStyle: context.text.bodySmall!.copyWith(
+                fontFamily: SonoFonts.heading,
+              ),
+              onTap: () => context.pushInTab(SonoRoutes.album(a.id)),
               onLongPress: () => _openAlbumSheet(a),
             ),
         ],
@@ -557,9 +546,7 @@ class _HomePageState extends State<HomePage> {
                       );
                       if (newId == null || !context.mounted) return;
                       //jump into new playlist after creation
-                      _push(
-                        PlaylistDetailPage(db: widget.db, playlistId: newId),
-                      );
+                      context.pushInTab(SonoRoutes.playlist(newId));
                     },
                   ),
                 ),
@@ -570,13 +557,8 @@ class _HomePageState extends State<HomePage> {
                 SliverToBoxAdapter(
                   child: SonoSection(
                     title: l.homeSectionRecentlyAdded,
-                    titleStyle: const TextStyle(fontSize: 20),
-                    onSeeAll: () => _push(
-                      SongsPage(
-                        db: widget.db,
-                        source: SongListSource.recentlyAdded,
-                      ),
-                    ),
+                    titleStyle: context.text.headlineMedium,
+                    onSeeAll: () => context.pushInTab(SonoRoutes.recentlyAdded),
                     itemExtent: _recentCardH,
                     children: [
                       for (final (i, s) in _recent!.indexed)
@@ -608,8 +590,8 @@ class _HomePageState extends State<HomePage> {
                 SliverToBoxAdapter(
                   child: SonoSection(
                     title: l.commonArtists,
-                    titleStyle: const TextStyle(fontSize: 20),
-                    onSeeAll: () => _push(ArtistsPage(db: widget.db)),
+                    titleStyle: context.text.headlineMedium,
+                    onSeeAll: () => context.pushInTab(SonoRoutes.artists),
                     itemExtent: 168,
                     children: _artists!.map((a) {
                       final count = _artistSongCounts?[a.id] ?? 0;
@@ -619,12 +601,10 @@ class _HomePageState extends State<HomePage> {
                         subtitle: l.commonSongsCount(count),
                         bordered: true,
                         shape: CoverShape.circle,
-                        titleStyle: Theme.of(
-                          context,
-                        ).textTheme.headlineSmall?.copyWith(fontSize: 13),
-                        onTap: () => _push(
-                          ArtistDetailPage(db: widget.db, artistId: a.id),
+                        titleStyle: context.text.bodySmall!.copyWith(
+                          fontFamily: SonoFonts.heading,
                         ),
+                        onTap: () => context.pushInTab(SonoRoutes.artist(a.id)),
                         onLongPress: () => _openArtistSheet(a),
                       );
                     }).toList(),
@@ -638,7 +618,7 @@ class _HomePageState extends State<HomePage> {
                 SliverToBoxAdapter(
                   child: SonoSection(
                     title: l.homeSectionRecentlyPlayed,
-                    titleStyle: const TextStyle(fontSize: 20),
+                    titleStyle: context.text.headlineMedium,
                     itemExtent: _playedExtent,
                     children: [
                       for (final s in _played!)
@@ -650,9 +630,9 @@ class _HomePageState extends State<HomePage> {
                               s.artistName ??
                               l.commonUnknown,
                           size: _playedSize,
-                          titleStyle: Theme.of(
-                            context,
-                          ).textTheme.headlineSmall?.copyWith(fontSize: 13),
+                          titleStyle: context.text.bodySmall!.copyWith(
+                            fontFamily: SonoFonts.heading,
+                          ),
                           onTap: () => _playSong(s),
                           onLongPress: () => _openSongSheet(s),
                           bordered: true,
@@ -663,7 +643,9 @@ class _HomePageState extends State<HomePage> {
               ],
 
               // ==== bottom clearance ====
-              const SliverToBoxAdapter(child: SizedBox(height: _bottomInset)),
+              const SliverToBoxAdapter(
+                child: SizedBox(height: SonoSizes.shellBottomInset),
+              ),
             ],
           ),
         ],
@@ -809,9 +791,8 @@ class _CoverTile extends StatelessWidget {
                         title,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
+                        style: context.text.bodySmall!.copyWith(
                           fontFamily: SonoFonts.heading,
-                          fontSize: 13,
                           fontWeight: FontWeight.w700,
                           color: onScrim,
                         ),
@@ -820,9 +801,7 @@ class _CoverTile extends StatelessWidget {
                         subtitle,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontFamily: SonoFonts.primary,
-                          fontSize: 11,
+                        style: context.text.labelMedium!.copyWith(
                           color: onScrim.withValues(alpha: 0.8),
                         ),
                       ),
@@ -857,9 +836,7 @@ class _NewBadge extends StatelessWidget {
       ),
       child: Text(
         AppLocalizations.of(context).homeNewBadge,
-        style: TextStyle(
-          fontFamily: SonoFonts.primary,
-          fontSize: 10,
+        style: context.text.labelSmall!.copyWith(
           fontWeight: FontWeight.w700,
           letterSpacing: 0.5,
           color: c.textDark,

@@ -22,8 +22,8 @@ import 'package:sono/pages/player/player_colors.dart';
 import 'package:sono/services/audio/audio_service.dart' as player;
 import 'package:sono/services/lyrics/lrclib_service.dart';
 import 'package:sono/services/lyrics/models.dart';
-import 'package:sono/theme/tokens.dart';
 import 'package:sono/theme/icons.dart';
+import 'package:sono/theme/theme.dart';
 import 'package:sono/widgets/player_header_card.dart';
 import 'package:sono/widgets/bouncy_tap.dart';
 import 'package:sono/widgets/bottom_modal_sheet.dart';
@@ -829,9 +829,7 @@ class _VersionSwitcher extends StatelessWidget {
       alignment: Alignment.center,
       child: Text(
         label,
-        style: TextStyle(
-          fontFamily: SonoFonts.heading,
-          fontSize: 16,
+        style: context.text.titleLarge!.copyWith(
           fontWeight: FontWeight.w600,
           color: enabled ? c.onBackground : muted,
         ),
@@ -914,9 +912,7 @@ class _LyricsRow extends StatelessWidget {
       key: const ValueKey('text'),
       duration: const Duration(milliseconds: 250),
       curve: Curves.easeOutCubic,
-      style: TextStyle(
-        fontFamily: SonoFonts.heading,
-        fontSize: 22,
+      style: context.text.headlineLarge!.copyWith(
         fontWeight: isCurrent ? FontWeight.w600 : FontWeight.w500,
         color: isCurrent ? c.onBackground : muted,
         height: 1.25,
@@ -987,9 +983,7 @@ class _PlainLyricsView extends StatelessWidget {
           Text(
             text,
             textAlign: TextAlign.left,
-            style: TextStyle(
-              fontFamily: SonoFonts.heading,
-              fontSize: 18,
+            style: context.text.headlineSmall!.copyWith(
               fontWeight: FontWeight.w600,
               color: c.onBackground.withValues(alpha: 0.7),
               height: 1.6,
@@ -1013,9 +1007,7 @@ class _CenteredMessage extends StatelessWidget {
     return Center(
       child: Text(
         text,
-        style: TextStyle(
-          fontFamily: SonoFonts.primary,
-          fontSize: 14,
+        style: context.text.bodyMedium!.copyWith(
           fontWeight: FontWeight.w500,
           color: c.onBackground.withValues(alpha: 0.5),
         ),
@@ -1037,9 +1029,7 @@ class _ProviderCredit extends StatelessWidget {
       child: Text(
         AppLocalizations.of(context).lyricsProviderCredit,
         textAlign: TextAlign.center,
-        style: TextStyle(
-          fontFamily: SonoFonts.primary,
-          fontSize: 11,
+        style: context.text.labelMedium!.copyWith(
           fontWeight: FontWeight.w400,
           color: c.onBackground.withValues(alpha: 0.4),
         ),
@@ -1325,9 +1315,7 @@ class _CompactProgressBarState extends State<_CompactProgressBar> {
     final muted = c.onBackground.withValues(alpha: 0.55);
     final inactive = c.onBackground.withValues(alpha: 0.18);
 
-    final timeStyle = TextStyle(
-      fontFamily: SonoFonts.primary,
-      fontSize: 11,
+    final timeStyle = context.text.labelMedium!.copyWith(
       fontWeight: FontWeight.w500,
       color: muted,
     );
@@ -1620,9 +1608,7 @@ class _PillSegment extends StatelessWidget {
       ),
       child: Text(
         label,
-        style: TextStyle(
-          fontFamily: SonoFonts.primary,
-          fontSize: 13,
+        style: context.text.bodySmall!.copyWith(
           fontWeight: FontWeight.w600,
           color: fg,
         ),
@@ -1731,9 +1717,7 @@ class _SyncBumpButton extends StatelessWidget {
               )
             : Text(
                 label!,
-                style: TextStyle(
-                  fontFamily: SonoFonts.primary,
-                  fontSize: 12,
+                style: context.text.labelLarge!.copyWith(
                   fontWeight: FontWeight.w600,
                   color: c.onBackground.withValues(alpha: 0.85),
                 ),
@@ -1774,9 +1758,7 @@ class _SyncDisplay extends StatelessWidget {
           children: [
             Text(
               dirty ? formatted : 'Sync: 0.0s',
-              style: TextStyle(
-                fontFamily: SonoFonts.heading,
-                fontSize: 15,
+              style: context.text.titleMedium!.copyWith(
                 fontWeight: FontWeight.w700,
                 color: color,
               ),
