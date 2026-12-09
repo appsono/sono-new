@@ -262,13 +262,10 @@ class _BlurredCoverBg extends StatelessWidget {
             sigmaY: 25,
             tileMode: TileMode.mirror,
           ),
-          child: Transform.scale(
-            scale: 0.8,
-            child: Image.memory(
-              coverBytes,
-              fit: BoxFit.cover,
-              errorBuilder: (_, _, _) => const SizedBox.shrink(),
-            ),
+          child: Image.memory(
+            coverBytes,
+            fit: BoxFit.cover,
+            errorBuilder: (_, _, _) => const SizedBox.shrink(),
           ),
         ),
 
