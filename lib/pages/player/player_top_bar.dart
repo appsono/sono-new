@@ -14,11 +14,11 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 
 import 'package:sono/l10n/localizations.dart';
+import 'package:sono/theme/theme.dart';
 import 'package:sono/utils/queue_origin_label.dart';
 import 'package:sono/pages/player/player_colors.dart';
 import 'package:sono/services/audio/audio_service.dart' as player;
 import 'package:sono/theme/icons.dart';
-import 'package:sono/theme/tokens.dart';
 
 /// ==== Top Bar ====
 class TopBar extends StatefulWidget {
@@ -60,9 +60,7 @@ class _TopBarState extends State<TopBar> {
         const SizedBox(width: 4),
         Text(
           l.playerNowPlaying,
-          style: TextStyle(
-            fontFamily: SonoFonts.heading,
-            fontSize: 16,
+          style: context.text.titleLarge!.copyWith(
             fontWeight: FontWeight.w700,
             color: widget.c.onBackground,
           ),
@@ -70,9 +68,7 @@ class _TopBarState extends State<TopBar> {
         const SizedBox(width: 8),
         Text(
           '•',
-          style: TextStyle(
-            fontFamily: SonoFonts.heading,
-            fontSize: 16,
+          style: context.text.titleLarge!.copyWith(
             color: widget.c.onBackground,
           ),
         ),
@@ -90,9 +86,7 @@ class _TopBarState extends State<TopBar> {
                 label,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  fontFamily: SonoFonts.heading,
-                  fontSize: 16,
+                style: context.text.titleLarge!.copyWith(
                   fontWeight: FontWeight.w500,
                   color: muted,
                 ),
