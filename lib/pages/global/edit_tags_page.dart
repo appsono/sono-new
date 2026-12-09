@@ -358,9 +358,7 @@ class _FieldLabel extends StatelessWidget {
     final c = context.sono;
     return Text(
       text.toUpperCase(),
-      style: TextStyle(
-        fontFamily: SonoFonts.primary,
-        fontSize: 10,
+      style: context.text.labelSmall!.copyWith(
         fontWeight: FontWeight.w600,
         color: c.textSecondary,
         letterSpacing: 0.8,
@@ -401,19 +399,13 @@ class _Field extends StatelessWidget {
           enabled: enabled,
           keyboardType: keyboardType,
           inputFormatters: inputFormatters,
-          style: TextStyle(
-            fontFamily: SonoFonts.primary,
-            fontSize: 15,
-            color: c.textPrimary,
-          ),
+          style: context.text.bodyLarge!.copyWith(color: c.textPrimary),
           decoration: InputDecoration(
             border: InputBorder.none,
             isCollapsed: true,
             contentPadding: const EdgeInsets.symmetric(vertical: 14),
             hintText: hint,
-            hintStyle: TextStyle(
-              fontFamily: SonoFonts.primary,
-              fontSize: 14,
+            hintStyle: context.text.bodyMedium!.copyWith(
               color: c.textSecondary.withValues(alpha: 0.5),
             ),
           ),

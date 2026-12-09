@@ -20,7 +20,6 @@ import 'package:sono/l10n/localizations.dart';
 import 'package:sono/db/database.dart';
 import 'package:sono/theme/icons.dart';
 import 'package:sono/theme/theme.dart';
-import 'package:sono/theme/tokens.dart';
 import 'package:sono/widgets/changelog_sheet.dart';
 
 import 'package:sono/router/routes.dart';
@@ -199,21 +198,13 @@ class _SettingsAboutPageState extends State<SettingsAboutPage> {
           const SizedBox(height: 14),
           Text(
             'Sono',
-            style: TextStyle(
-              fontFamily: SonoFonts.heading,
-              fontSize: 22,
-              color: c.textPrimary,
-            ),
+            style: context.text.headlineLarge!.copyWith(color: c.textPrimary),
           ),
           if (version != null && build != null) ...[
             const SizedBox(height: 3),
             Text(
               l.settingsAboutVersion(version, build),
-              style: TextStyle(
-                fontFamily: SonoFonts.primary,
-                fontSize: 12.5,
-                color: c.textTertiary,
-              ),
+              style: context.text.labelLarge!.copyWith(color: c.textTertiary),
             ),
           ],
         ],

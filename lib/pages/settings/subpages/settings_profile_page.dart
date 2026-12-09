@@ -22,7 +22,6 @@ import 'package:sono/l10n/localizations.dart';
 import 'package:sono/db/database.dart';
 import 'package:sono/theme/icons.dart';
 import 'package:sono/theme/theme.dart';
-import 'package:sono/theme/tokens.dart';
 
 import 'package:sono/widgets/bottom_modal_sheet.dart';
 import 'package:sono/widgets/bouncy_tap.dart';
@@ -220,11 +219,7 @@ class _SettingsProfilePageState extends State<SettingsProfilePage> {
           const SizedBox(height: 12),
           Text(
             l.settingsProfilePhotoHint,
-            style: TextStyle(
-              fontFamily: SonoFonts.primary,
-              fontSize: 12.5,
-              color: c.textTertiary,
-            ),
+            style: context.text.labelLarge!.copyWith(color: c.textTertiary),
           ),
         ],
       ),

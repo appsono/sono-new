@@ -128,11 +128,7 @@ class _SettingsShotsPageState extends State<SettingsShotsPage> {
                 'Pick up to $kShotsBentoSlots albums in order. '
                 'Leave empty for random.\n\n'
                 'Selected ${_picked.length}/$kShotsBentoSlots',
-                style: TextStyle(
-                  fontFamily: SonoFonts.primary,
-                  fontSize: 13,
-                  color: c.textSecondary,
-                ),
+                style: context.text.bodySmall!.copyWith(color: c.textSecondary),
               ),
             ),
           ),
@@ -165,9 +161,7 @@ class _SettingsShotsPageState extends State<SettingsShotsPage> {
                       a.title,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontFamily: SonoFonts.primary,
-                        fontSize: 14,
+                      style: context.text.bodyMedium!.copyWith(
                         color: c.textPrimary,
                       ),
                     ),
@@ -175,9 +169,7 @@ class _SettingsShotsPageState extends State<SettingsShotsPage> {
                       a.artistName ?? '',
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontFamily: SonoFonts.primary,
-                        fontSize: 12,
+                      style: context.text.labelLarge!.copyWith(
                         color: c.textSecondary,
                       ),
                     ),
@@ -188,9 +180,7 @@ class _SettingsShotsPageState extends State<SettingsShotsPage> {
                             backgroundColor: c.primary,
                             child: Text(
                               '${slot + 1}',
-                              style: TextStyle(
-                                fontFamily: SonoFonts.primary,
-                                fontSize: 12,
+                              style: context.text.labelLarge!.copyWith(
                                 fontWeight: FontWeight.w700,
                                 color: c.textLight,
                               ),
