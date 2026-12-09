@@ -83,9 +83,7 @@ class SettingsRow extends StatelessWidget {
                 label,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  fontFamily: SonoFonts.heading,
-                  fontSize: 15,
+                style: context.text.titleMedium!.copyWith(
                   fontWeight: FontWeight.w600,
                   height: 1.3,
                   color: c.textPrimary,
@@ -95,9 +93,7 @@ class SettingsRow extends StatelessWidget {
                 const SizedBox(height: 2),
                 Text(
                   subtitle!,
-                  style: TextStyle(
-                    fontFamily: SonoFonts.primary,
-                    fontSize: 12.5,
+                  style: context.text.labelLarge!.copyWith(
                     height: 1.4,
                     color: c.textSecondary,
                   ),
@@ -147,11 +143,7 @@ class SettingsRow extends StatelessWidget {
             value!,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: TextStyle(
-              fontFamily: SonoFonts.primary,
-              fontSize: 13.5,
-              color: c.textTertiary,
-            ),
+            style: context.text.bodySmall!.copyWith(color: c.textTertiary),
           ),
         ),
       ]);
@@ -237,9 +229,7 @@ class SettingsCheckRow extends StatelessWidget {
                     label,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontFamily: SonoFonts.heading,
-                      fontSize: 15,
+                    style: context.text.titleMedium!.copyWith(
                       fontWeight: FontWeight.w600,
                       height: 1.3,
                       color: c.textPrimary,
@@ -249,9 +239,7 @@ class SettingsCheckRow extends StatelessWidget {
                     const SizedBox(height: 2),
                     Text(
                       subtitle!,
-                      style: TextStyle(
-                        fontFamily: SonoFonts.primary,
-                        fontSize: 12.5,
+                      style: context.text.labelLarge!.copyWith(
                         height: 1.4,
                         color: c.textSecondary,
                       ),
@@ -319,9 +307,7 @@ class SettingsSliderRow extends StatelessWidget {
                   label,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontFamily: SonoFonts.heading,
-                    fontSize: 14.5,
+                  style: context.text.titleSmall!.copyWith(
                     fontWeight: FontWeight.w600,
                     color: c.textPrimary,
                   ),
@@ -330,9 +316,7 @@ class SettingsSliderRow extends StatelessWidget {
               const SizedBox(width: 10),
               Text(
                 value,
-                style: TextStyle(
-                  fontFamily: SonoFonts.primary,
-                  fontSize: 12.5,
+                style: context.text.labelLarge!.copyWith(
                   color: c.textTertiary,
                   //stop row twitching while dragging
                   fontFeatures: const [FontFeature.tabularFigures()],
@@ -386,9 +370,7 @@ class SettingsActionRow extends StatelessWidget {
       child: Text(
         label,
         textAlign: TextAlign.center,
-        style: TextStyle(
-          fontFamily: SonoFonts.heading,
-          fontSize: 15,
+        style: context.text.titleMedium!.copyWith(
           fontWeight: FontWeight.w600,
           color: destructive ? c.errorText : c.primary,
         ),
@@ -472,9 +454,7 @@ class SettingsPlannedBadge extends StatelessWidget {
       ),
       child: Text(
         l.settingsPlannedBadge,
-        style: TextStyle(
-          fontFamily: SonoFonts.primary,
-          fontSize: 11,
+        style: context.text.labelMedium!.copyWith(
           fontWeight: FontWeight.w500,
           color: c.textTertiary,
         ),

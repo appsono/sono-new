@@ -13,11 +13,10 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:package_info_plus/package_info_plus.dart';
-import 'package:sono/router/routes.dart';
-import 'package:sono/theme/tokens.dart';
 
 import 'package:sono/l10n/localizations.dart';
 import 'package:sono/services/theme_service.dart';
+import 'package:sono/router/routes.dart';
 
 import 'package:sono/main.dart' show kShots;
 import 'package:sono/db/database.dart';
@@ -175,11 +174,7 @@ class _SettingsPageState extends State<SettingsPage> {
         child: Text(
           l.settingsSearchNoResults,
           textAlign: TextAlign.center,
-          style: TextStyle(
-            fontFamily: SonoFonts.primary,
-            fontSize: 13,
-            color: c.textTertiary,
-          ),
+          style: context.text.bodySmall!.copyWith(color: c.textTertiary),
         ),
       );
     }

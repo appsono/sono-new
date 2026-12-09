@@ -32,9 +32,7 @@ class SettingsGroupLabel extends StatelessWidget {
       padding: const EdgeInsets.only(left: 4, bottom: 8),
       child: Text(
         text,
-        style: TextStyle(
-          fontFamily: SonoFonts.primary,
-          fontSize: 12,
+        style: context.text.labelLarge!.copyWith(
           fontWeight: FontWeight.w500,
           letterSpacing: 0.3,
           color: c.textTertiary,
@@ -97,9 +95,7 @@ class SettingsGroup extends StatelessWidget {
               padding: const EdgeInsets.fromLTRB(4, 10, 4, 0),
               child: Text(
                 note!,
-                style: TextStyle(
-                  fontFamily: SonoFonts.primary,
-                  fontSize: 12,
+                style: context.text.labelLarge!.copyWith(
                   height: 1.6,
                   color: c.textTertiary,
                 ),
