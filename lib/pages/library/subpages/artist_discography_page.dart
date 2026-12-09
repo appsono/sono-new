@@ -207,9 +207,7 @@ class _ArtistDiscographyPageState extends State<ArtistDiscographyPage> {
                             ? l.artistDiscographyEmpty
                             : l.artistDiscographyNoMatches,
                         textAlign: TextAlign.center,
-                        style: TextStyle(
-                          fontFamily: SonoFonts.primary,
-                          fontSize: 13,
+                        style: context.text.bodySmall!.copyWith(
                           color: context.sono.textTertiary,
                         ),
                       ),
@@ -223,7 +221,7 @@ class _ArtistDiscographyPageState extends State<ArtistDiscographyPage> {
                     padding: const EdgeInsets.fromLTRB(0, 26, 0, 14),
                     child: SonoSectionHeader(
                       title: _filterLabel(l, section.filter),
-                      titleStyle: const TextStyle(fontSize: 20),
+                      titleStyle: context.text.headlineMedium,
                     ),
                   ),
                 ),

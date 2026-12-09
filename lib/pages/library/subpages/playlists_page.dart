@@ -205,9 +205,7 @@ class _PlaylistRow extends StatelessWidget {
                   playlist.name,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontFamily: SonoFonts.heading,
-                    fontSize: 15,
+                  style: context.text.titleMedium!.copyWith(
                     fontWeight: FontWeight.w600,
                     color: c.textPrimary,
                   ),
@@ -217,9 +215,7 @@ class _PlaylistRow extends StatelessWidget {
                   l.commonSongsCount(songCount),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontFamily: SonoFonts.primary,
-                    fontSize: 13,
+                  style: context.text.bodySmall!.copyWith(
                     color: c.textSecondary,
                   ),
                 ),
@@ -263,11 +259,7 @@ class _EmptyState extends StatelessWidget {
         children: [
           Text(
             l.libraryEmptyPlaylists,
-            style: TextStyle(
-              fontFamily: SonoFonts.primary,
-              fontSize: 14,
-              color: c.textSecondary,
-            ),
+            style: context.text.bodyMedium!.copyWith(color: c.textSecondary),
           ),
           const SizedBox(height: 16),
           BouncyTap(
@@ -289,9 +281,7 @@ class _EmptyState extends StatelessWidget {
                   const SizedBox(width: 8),
                   Text(
                     l.commonCreatePlaylist,
-                    style: TextStyle(
-                      fontFamily: SonoFonts.heading,
-                      fontSize: 14,
+                    style: context.text.titleSmall!.copyWith(
                       fontWeight: FontWeight.w600,
                       color: fgColor,
                     ),

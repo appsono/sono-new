@@ -364,9 +364,7 @@ class _Hero extends StatelessWidget {
           const SizedBox(height: 18),
           Text(
             playlist.name,
-            style: TextStyle(
-              fontFamily: SonoFonts.heading,
-              fontSize: 28,
+            style: context.text.displayMedium!.copyWith(
               fontWeight: FontWeight.w700,
               color: c.textPrimary,
               height: 1.15,
@@ -377,21 +375,13 @@ class _Hero extends StatelessWidget {
             const SizedBox(height: 6),
             Text(
               playlist.description!,
-              style: TextStyle(
-                fontFamily: SonoFonts.primary,
-                fontSize: 13,
-                color: c.textSecondary,
-              ),
+              style: context.text.bodySmall!.copyWith(color: c.textSecondary),
             ),
           ],
           const SizedBox(height: 8),
           Text(
             '${l.commonSongsCount(songCount)} • ${fmtMsCompact(totalDurationMs, l)}',
-            style: TextStyle(
-              fontFamily: SonoFonts.primary,
-              fontSize: 13,
-              color: c.textSecondary,
-            ),
+            style: context.text.bodySmall!.copyWith(color: c.textSecondary),
           ),
           const SizedBox(height: 14),
           _ActionRow(

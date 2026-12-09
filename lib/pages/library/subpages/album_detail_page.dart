@@ -354,9 +354,7 @@ class _Hero extends StatelessWidget {
           const SizedBox(height: 18),
           Text(
             shownTitle,
-            style: TextStyle(
-              fontFamily: SonoFonts.heading,
-              fontSize: 28,
+            style: context.text.displayMedium!.copyWith(
               fontWeight: FontWeight.w700,
               color: c.textPrimary,
               height: 1.15,
@@ -368,9 +366,7 @@ class _Hero extends StatelessWidget {
               onTap: onArtistTap ?? () {},
               child: Text(
                 artist!.name,
-                style: TextStyle(
-                  fontFamily: SonoFonts.primary,
-                  fontSize: 15,
+                style: context.text.bodyLarge!.copyWith(
                   fontWeight: FontWeight.w500,
                   color: c.textSecondary,
                 ),
@@ -380,11 +376,7 @@ class _Hero extends StatelessWidget {
           const SizedBox(height: 8),
           Text(
             parts.join(' • '),
-            style: TextStyle(
-              fontFamily: SonoFonts.primary,
-              fontSize: 13,
-              color: c.textSecondary,
-            ),
+            style: context.text.bodySmall!.copyWith(color: c.textSecondary),
           ),
           const SizedBox(height: 14),
           Row(

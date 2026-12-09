@@ -72,9 +72,7 @@ class SonoLibraryCards extends StatelessWidget {
               const SizedBox(height: 2),
               Text(
                 subtitle!,
-                style: TextStyle(
-                  fontFamily: SonoFonts.primary,
-                  fontSize: 12,
+                style: context.text.labelLarge!.copyWith(
                   fontWeight: FontWeight.w500,
                   color: c.textSecondary,
                 ),
