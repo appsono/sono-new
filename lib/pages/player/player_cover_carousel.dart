@@ -11,6 +11,7 @@
 // GNU General Public License for more details.
 
 import 'dart:async';
+import 'dart:math' show min;
 import 'dart:ui' show lerpDouble;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -27,6 +28,10 @@ class CoverCarousel extends StatefulWidget {
   final PlayerColors c;
   const CoverCarousel({required this.c, super.key});
 
+  static double coverSizeFor(double width) =>
+      width * _CoverCarouselState._viewportFraction -
+      _CoverCarouselState._cardPadding * 2;
+
   @override
   State<CoverCarousel> createState() => _CoverCarouselState();
 }
@@ -36,7 +41,7 @@ class _CoverCarouselState extends State<CoverCarousel> {
   static const _cardPadding = 6.5; //gap between covers = 2x this
   static int get _cacheRadius => DeviceProfile.carouselRadius;
 
-  late final PageController _controller;
+  late PageController _controller;
   StreamSubscription<Song?>? _songSub;
   StreamSubscription<List<Song>>? _queueSub;
 
@@ -186,6 +191,19 @@ class _CoverCarouselState extends State<CoverCarousel> {
     return true;
   }
 
+  //viewportFraction is final on PageController
+  PageController _controllerFor(double fraction) {
+    if ((_controller.viewportFraction - fraction).abs() > 0.001) {
+      final old = _controller;
+      _controller = PageController(
+        initialPage: _currentIndex,
+        viewportFraction: fraction,
+      );
+      WidgetsBinding.instance.addPostFrameCallback((_) => old.dispose());
+    }
+    return _controller;
+  }
+
   @override
   Widget build(BuildContext context) {
     if (_queue.isEmpty) return const SizedBox.shrink();
@@ -193,15 +211,19 @@ class _CoverCarouselState extends State<CoverCarousel> {
     return LayoutBuilder(
       builder: (_, constraints) {
         final available = constraints.maxWidth;
-        final pageWidth = available * _viewportFraction;
-        final coverSize = pageWidth - _cardPadding * 2;
+        final coverSize = min(
+          CoverCarousel.coverSizeFor(available),
+          constraints.maxHeight,
+        );
+        final pageWidth = coverSize + _cardPadding * 2;
+        final fraction = pageWidth / available;
         //shift left so current sits flush-left and prev is off-screen
-        final shift = available * (1 - _viewportFraction) / 1.71;
+        final shift = available * (1 - fraction) / 2 + _cardPadding;
 
         return SizedBox(
           height: coverSize,
           child: PageView.builder(
-            controller: _controller,
+            controller: _controllerFor(fraction),
             itemCount: _queue.length,
             onPageChanged: _onPageChanged,
             physics: const BouncingScrollPhysics(),
