@@ -24,8 +24,6 @@ import 'package:sono/pages/library/subpages/genre_detail_page.dart';
 
 enum GenresListSource { all, search }
 
-const double _bottomInset = SonoSizes.playerHeight + 22 + 16;
-
 class GenresPage extends StatefulWidget {
   final SonoDatabase db;
   final GenresListSource source;
@@ -131,13 +129,15 @@ class _GenresPageState extends State<GenresPage> {
                   ),
                 ),
 
-              SliverToBoxAdapter(child: SizedBox(height: _bottomInset)),
+              SliverToBoxAdapter(
+                child: SizedBox(height: SonoSizes.listBottomInset(context)),
+              ),
             ],
           ),
           Positioned(
             left: 12,
             right: 12,
-            bottom: 22,
+            bottom: SonoSizes.floatingBarBottom(context),
             child: SonoMiniPlayer(db: widget.db, navBarVisible: false),
           ),
         ],

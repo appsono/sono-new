@@ -40,7 +40,6 @@ import 'package:sono/pages/library/subpages/album_detail_page.dart';
 import 'package:sono/pages/library/subpages/artist_discography_page.dart';
 import 'package:sono/pages/library/subpages/playlist_detail_page.dart';
 
-const double _bottomInset = SonoSizes.playerHeight + 22 + 16;
 const double _scrolledThreshold = 60;
 const double _heroCover = 200;
 
@@ -530,14 +529,16 @@ class _ArtistDetailPageState extends State<ArtistDetailPage> {
                 ),
               ],
 
-              SliverToBoxAdapter(child: SizedBox(height: _bottomInset)),
+              SliverToBoxAdapter(
+                child: SizedBox(height: SonoSizes.listBottomInset(context)),
+              ),
             ],
           ),
 
           Positioned(
             left: 12,
             right: 12,
-            bottom: 22,
+            bottom: SonoSizes.floatingBarBottom(context),
             child: SonoMiniPlayer(db: widget.db, navBarVisible: false),
           ),
         ],

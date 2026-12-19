@@ -28,7 +28,6 @@ import 'package:sono/widgets/header.dart';
 import 'package:sono/pages/library/library_sheets.dart';
 import 'package:sono/utils/format_ms.dart';
 
-const double _bottomInset = SonoSizes.playerHeight + 22 + 16;
 const double _scrolledThreshold = 60;
 
 class AlbumDetailPage extends StatefulWidget {
@@ -276,14 +275,16 @@ class _AlbumDetailPageState extends State<AlbumDetailPage> {
                   ),
                 ),
 
-              SliverToBoxAdapter(child: SizedBox(height: _bottomInset)),
+              SliverToBoxAdapter(
+                child: SizedBox(height: SonoSizes.listBottomInset(context)),
+              ),
             ],
           ),
 
           Positioned(
             left: 12,
             right: 12,
-            bottom: 22,
+            bottom: SonoSizes.floatingBarBottom(context),
             child: SonoMiniPlayer(db: widget.db, navBarVisible: false),
           ),
         ],

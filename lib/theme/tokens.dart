@@ -241,6 +241,15 @@ abstract final class SonoSizes {
   static const double iconSm = 18;
   static const double iconMd = 24;
   static const double iconLg = 32;
+
+  static double floatingBarBottom(BuildContext context) {
+    final systemNav = MediaQuery.viewPaddingOf(context).bottom;
+    final hasButtonNav = systemNav > 40;
+    return hasButtonNav ? systemNav + 8 : 22;
+  }
+
+  static double listBottomInset(BuildContext context, {int bars = 1}) =>
+      floatingBarBottom(context) + playerHeight * bars + 16;
 }
 
 /// ===========================

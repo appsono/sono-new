@@ -12,6 +12,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fixed the blurred cover behind the mini player leaving empty edges on wide
   screens
 - Fixed the fullscreen player getting cramped or cut off on short screens
+- Fixed taps getting lost and the navigation bar flickering on phones with
+  three-button navigation
 
 ## [0.13.2+18] - 2026-12-07
 

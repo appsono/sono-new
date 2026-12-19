@@ -28,8 +28,6 @@ import 'package:sono/pages/library/subpages/playlist_detail_page.dart';
 
 enum PlaylistListSource { all, search }
 
-const double _bottomInset = SonoSizes.playerHeight + 22 + 16;
-
 class PlaylistsPage extends StatefulWidget {
   final SonoDatabase db;
   final PlaylistListSource source;
@@ -176,13 +174,15 @@ class _PlaylistsPageState extends State<PlaylistsPage> {
                 ),
 
               // ==== bottom clearance ====
-              SliverToBoxAdapter(child: SizedBox(height: _bottomInset)),
+              SliverToBoxAdapter(
+                child: SizedBox(height: SonoSizes.listBottomInset(context)),
+              ),
             ],
           ),
           Positioned(
             left: 12,
             right: 12,
-            bottom: 22,
+            bottom: SonoSizes.floatingBarBottom(context),
             child: SonoMiniPlayer(db: widget.db, navBarVisible: false),
           ),
         ],

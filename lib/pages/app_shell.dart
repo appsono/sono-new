@@ -11,17 +11,15 @@
 // GNU General Public License for more details.
 
 import 'dart:io';
+
 import 'package:flutter/services.dart';
 import 'package:flutter/material.dart';
 import 'package:drift/drift.dart' show Value;
 import 'package:permission_handler/permission_handler.dart';
-import 'package:sono/l10n/localizations.dart';
-import 'package:sono/main.dart';
-import 'package:sono/services/migration/legacy_migration_service.dart';
-import 'package:sono/widgets/legacy_migration_sheet.dart';
 import 'package:sono_query/sono_query.dart' hide Song;
 
 import 'package:sono/db/database.dart';
+import 'package:sono/l10n/localizations.dart';
 
 import 'package:sono/pages/home/home_page.dart';
 import 'package:sono/pages/search/search_page.dart';
@@ -29,13 +27,17 @@ import 'package:sono/pages/library/library_page.dart';
 import 'package:sono/pages/settings/settings_page.dart';
 
 import 'package:sono/services/audio/audio_service.dart';
+import 'package:sono/services/migration/legacy_migration_service.dart';
 import 'package:sono/services/scanner/scan_service.dart';
 import 'package:sono/services/update_service.dart';
 import 'package:sono/services/scanner/scan_settings.dart';
 
+import 'package:sono/widgets/legacy_migration_sheet.dart';
 import 'package:sono/widgets/mini_player.dart';
 import 'package:sono/widgets/bottom_nav.dart';
 import 'package:sono/widgets/scan_pill.dart';
+
+import 'package:sono/theme/tokens.dart';
 
 import 'package:sono/utils/toast.dart';
 
@@ -67,39 +69,11 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
     _deleteBrokenGenre();
     _checkPermissionAndScan();
     _checkForUpdates();
-    if (Platform.isAndroid && !kShots) {
-      WidgetsBinding.instance.addPostFrameCallback(
-        (_) => _maybeHideAndroidNavBar(),
-      );
-    }
-  }
-
-  //hide androids three-button nav bar to keep it from covering ui
-  void _maybeHideAndroidNavBar() {
-    final view = WidgetsBinding.instance.platformDispatcher.views.first;
-    final bottomDp = view.viewPadding.bottom / view.devicePixelRatio;
-    if (bottomDp <= 40) return; //gesture nav: nothing to do
-
-    SystemChrome.setEnabledSystemUIMode(
-      SystemUiMode.manual,
-      overlays: [SystemUiOverlay.top], //keep status bar, hide nav bar
-    );
-    SystemChrome.setSystemUIChangeCallback((visible) async {
-      if (!visible || !mounted) return;
-      await Future.delayed(const Duration(seconds: 3));
-      if (mounted) {
-        SystemChrome.setEnabledSystemUIMode(
-          SystemUiMode.manual,
-          overlays: [SystemUiOverlay.top],
-        );
-      }
-    });
   }
 
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
-    SystemChrome.setSystemUIChangeCallback(null);
     _scanProgress.dispose();
     super.dispose();
   }
@@ -263,7 +237,7 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
           Positioned(
             left: 12,
             right: 12,
-            bottom: 22,
+            bottom: SonoSizes.floatingBarBottom(context),
             child: StreamBuilder<Song?>(
               stream: AudioService.instance.currentSongStream,
               builder: (context, snap) {

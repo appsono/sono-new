@@ -17,8 +17,6 @@ import 'package:sono/theme/tokens.dart';
 import 'package:sono/widgets/header.dart';
 import 'package:sono/widgets/mini_player.dart';
 
-const double settingsBottomInset = SonoSizes.playerHeight + 22 + 16;
-
 /// Shared settings page shell
 ///
 /// Renders header, optional action, and [slivers]
@@ -53,15 +51,17 @@ class SettingsScaffold extends StatelessWidget {
                 ),
               ),
               ...slivers,
-              const SliverToBoxAdapter(
-                child: SizedBox(child: SizedBox(height: settingsBottomInset)),
+              SliverToBoxAdapter(
+                child: SizedBox(
+                  child: SizedBox(height: SonoSizes.listBottomInset(context)),
+                ),
               ),
             ],
           ),
           Positioned(
             left: 12,
             right: 12,
-            bottom: 22,
+            bottom: SonoSizes.floatingBarBottom(context),
             child: SonoMiniPlayer(db: db, navBarVisible: false),
           ),
         ],

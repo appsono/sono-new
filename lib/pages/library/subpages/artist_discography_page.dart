@@ -27,8 +27,6 @@ import 'package:sono/pages/library/library_sheets.dart';
 import 'package:sono/pages/library/subpages/album_detail_page.dart';
 import 'package:sono/widgets/section.dart';
 
-const double _bottomInset = SonoSizes.playerHeight + 22 + 16;
-
 /// nothing selected => everything is shown
 enum DiscographyFilter { albums, singleEps, featured }
 
@@ -262,14 +260,16 @@ class _ArtistDiscographyPageState extends State<ArtistDiscographyPage> {
                 ),
               ],
 
-              SliverToBoxAdapter(child: SizedBox(height: _bottomInset)),
+              SliverToBoxAdapter(
+                child: SizedBox(height: SonoSizes.listBottomInset(context)),
+              ),
             ],
           ),
 
           Positioned(
             left: 12,
             right: 12,
-            bottom: 22,
+            bottom: SonoSizes.floatingBarBottom(context),
             child: SonoMiniPlayer(db: widget.db, navBarVisible: false),
           ),
         ],
