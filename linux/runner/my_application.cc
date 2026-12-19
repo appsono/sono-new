@@ -44,8 +44,8 @@ static void my_application_activate(GApplication* application) {
 #endif
   gtk_window_set_decorated(window, FALSE);
 
-  gtk_window_set_default_size(window, 465, 950);
-  gtk_window_set_resizable(window, FALSE);
+  // gtk_window_set_default_size(window, 465, 950);
+  // gtk_window_set_resizable(window, FALSE);
 
   // Map the running window to its themed icon (the .desktop file and the
   // hicolor icon installed by the .deb / AppImage both use APPLICATION_ID),

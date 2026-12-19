@@ -116,7 +116,9 @@ class _AlbumsPageState extends State<AlbumsPage> {
                 ),
               // ==== bottom clearance ====
               SliverToBoxAdapter(
-                child: SizedBox(height: SonoSizes.shellBottomInset),
+                child: SizedBox(
+                  height: SonoSizes.listBottomInset(context, bars: 2),
+                ),
               ),
             ],
           ),

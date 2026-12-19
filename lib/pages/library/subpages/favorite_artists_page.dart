@@ -125,7 +125,9 @@ class _FavoriteArtistsPageState extends State<FavoriteArtistsPage> {
 
               // ==== bottom clearance ====
               SliverToBoxAdapter(
-                child: SizedBox(height: SonoSizes.shellBottomInset),
+                child: SizedBox(
+                  height: SonoSizes.listBottomInset(context, bars: 2),
+                ),
               ),
             ],
           ),

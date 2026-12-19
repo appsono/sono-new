@@ -11,19 +11,14 @@
 // GNU General Public License for more details.
 
 import 'dart:async';
-import 'dart:io';
 
-import 'package:flutter/services.dart';
 import 'package:flutter/material.dart';
 import 'package:drift/drift.dart' show Value;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:sono/l10n/localizations.dart';
-import 'package:sono/main.dart';
 import 'package:sono/providers/core_providers.dart';
-
-import 'package:sono/widgets/legacy_migration_sheet.dart';
 
 import 'package:sono/db/database.dart';
 
@@ -32,9 +27,12 @@ import 'package:sono/services/migration/legacy_migration_service.dart';
 import 'package:sono/services/scanner/library_scanner.dart';
 import 'package:sono/services/update_service.dart';
 
+import 'package:sono/widgets/legacy_migration_sheet.dart';
 import 'package:sono/widgets/mini_player.dart';
 import 'package:sono/widgets/bottom_nav.dart';
 import 'package:sono/widgets/scan_pill.dart';
+
+import 'package:sono/theme/tokens.dart';
 
 import 'package:sono/utils/toast.dart';
 
@@ -64,39 +62,11 @@ class _AppShellState extends ConsumerState<AppShell>
     _scanDone = _scanner.completed.listen((_) => _offerLegacyMigration());
     _scanner.scan();
     _checkForUpdates();
-    if (Platform.isAndroid && !kShots) {
-      WidgetsBinding.instance.addPostFrameCallback(
-        (_) => _maybeHideAndroidNavBar(),
-      );
-    }
-  }
-
-  //hide androids three-button nav bar to keep it from covering ui
-  void _maybeHideAndroidNavBar() {
-    final view = WidgetsBinding.instance.platformDispatcher.views.first;
-    final bottomDp = view.viewPadding.bottom / view.devicePixelRatio;
-    if (bottomDp <= 40) return; //gesture nav: nothing to do
-
-    SystemChrome.setEnabledSystemUIMode(
-      SystemUiMode.manual,
-      overlays: [SystemUiOverlay.top], //keep status bar, hide nav bar
-    );
-    SystemChrome.setSystemUIChangeCallback((visible) async {
-      if (!visible || !mounted) return;
-      await Future.delayed(const Duration(seconds: 3));
-      if (mounted) {
-        SystemChrome.setEnabledSystemUIMode(
-          SystemUiMode.manual,
-          overlays: [SystemUiOverlay.top],
-        );
-      }
-    });
   }
 
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
-    SystemChrome.setSystemUIChangeCallback(null);
     _scanDone.cancel();
     super.dispose();
   }
@@ -189,7 +159,7 @@ class _AppShellState extends ConsumerState<AppShell>
           Positioned(
             left: 12,
             right: 12,
-            bottom: 22,
+            bottom: SonoSizes.floatingBarBottom(context),
             child: StreamBuilder<Song?>(
               stream: AudioService.instance.currentSongStream,
               builder: (context, snap) {

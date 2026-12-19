@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Fixed the blurred cover behind the mini player leaving empty edges on wide
+  screens
+- Fixed the fullscreen player getting cramped or cut off on short screens
+- Fixed taps getting lost and the navigation bar flickering on phones with
+  three-button navigation
+
+## [0.13.2+18] - 2026-12-07
+
 ### Changed
 
 - Updated the privacy policy for scrobbling, play history, the contributors
@@ -14,13 +24,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- Fixed the privacy policy claiming the Discord token never leaves the  device,
+- Fixed artist names being split inside words, e.g. "Brandy" into "Br" and "y"
+- Fixed the privacy policy claiming the Discord token never leaves the device,
   when it is sent to Discord to set the presence
 
 ### Internal
 
 - Merged duplicate translation strings and removed unused ones, existing
   translations were kept
+- Switched audio_metadata_reader from a fork back to upstream 1.8.1
 
 ## [0.13.1+17] - 2026-10-02
 
@@ -1309,7 +1321,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Prevent double-advance on track completion with repeat-all
 - Clean up the previous cover temp file on song change
 
-[unreleased]: https://github.com/appsono/sono-new/compare/v0.13.1+17...HEAD
+[unreleased]: https://github.com/appsono/sono-new/compare/v0.13.2+18...HEAD
+[0.13.2+18]: https://github.com/appsono/sono-new/compare/v0.13.1+17...v0.13.2+18
 [0.13.1+17]: https://github.com/appsono/sono-new/compare/v0.13.0+16...v0.13.1+17
 [0.13.0+16]: https://github.com/appsono/sono-new/compare/v0.12.1+15...v0.13.0+16
 [0.12.1+15]: https://github.com/appsono/sono-new/compare/v0.12.0+14...v0.12.1+15

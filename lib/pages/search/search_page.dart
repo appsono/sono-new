@@ -755,7 +755,9 @@ class _SearchPageState extends State<SearchPage> {
 
               // ==== bottom clearance ====
               SliverToBoxAdapter(
-                child: SizedBox(height: SonoSizes.shellBottomInset),
+                child: SizedBox(
+                  height: SonoSizes.listBottomInset(context, bars: 2),
+                ),
               ),
             ],
           ),

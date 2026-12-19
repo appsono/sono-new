@@ -387,6 +387,12 @@ class _FullscreenPlayerState extends State<FullscreenPlayer>
     _sheetController = null; //sheet dismissed
   }
 
+  //flex = height, so all parts shrink evenly
+  Widget _shrinkableGap(double height) => Flexible(
+    flex: height.round(),
+    child: SizedBox(height: height),
+  );
+
   @override
   Widget build(BuildContext context) {
     return TweenAnimationBuilder<PlayerColors>(
@@ -409,35 +415,35 @@ class _FullscreenPlayerState extends State<FullscreenPlayer>
                   SafeArea(
                     child: Padding(
                       padding: const EdgeInsets.all(24),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.center,
-                        children: [
-                          TopBar(
-                            c: c,
-                            onCollapse: () => Navigator.maybePop(context),
-                            onMore: _openTopBarMenu,
-                          ),
-                          const SizedBox(height: 42),
-                          CoverCarousel(c: c),
-                          const SizedBox(height: 42),
-                          TitleRow(
-                            c: c,
-                            liked: _liked,
-                            onToggleLike: _toggleLiked,
-                          ),
-                          const SizedBox(height: 34),
-                          ProgressBar(c: c),
-                          const SizedBox(height: 24),
-                          MainControls(c: c),
-                          const SizedBox(height: 60),
-                          SecondaryControls(
-                            c: c,
-                            onOpenQueue: _openQueue,
-                            onOpenLyrics: _openLyrics,
-                          ),
-
-                          const Spacer(),
-                        ],
+                      child: LayoutBuilder(
+                        builder: (context, constraints) => Column(
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: [
+                            TopBar(
+                              c: c,
+                              onCollapse: () => Navigator.maybePop(context),
+                              onMore: _openTopBarMenu,
+                            ),
+                            _shrinkableGap(42),
+                            CoverCarousel(c: c),
+                            _shrinkableGap(42),
+                            TitleRow(
+                              c: c,
+                              liked: _liked,
+                              onToggleLike: _toggleLiked,
+                            ),
+                            _shrinkableGap(34),
+                            ProgressBar(c: c),
+                            _shrinkableGap(24),
+                            MainControls(c: c),
+                            _shrinkableGap(60),
+                            SecondaryControls(
+                              c: c,
+                              onOpenQueue: _openQueue,
+                              onOpenLyrics: _openLyrics,
+                            ),
+                          ],
+                        ),
                       ),
                     ),
                   ),

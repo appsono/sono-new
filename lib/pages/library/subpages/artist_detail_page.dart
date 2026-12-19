@@ -510,7 +510,9 @@ class _ArtistDetailPageState extends State<ArtistDetailPage> {
               ],
 
               SliverToBoxAdapter(
-                child: SizedBox(height: SonoSizes.shellBottomInset),
+                child: SizedBox(
+                  height: SonoSizes.listBottomInset(context, bars: 2),
+                ),
               ),
             ],
           ),

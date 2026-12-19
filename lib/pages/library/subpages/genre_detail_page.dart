@@ -116,7 +116,9 @@ class _GenreDetailPageState extends State<GenreDetailPage> {
 
               // ==== bottom clearance ====
               SliverToBoxAdapter(
-                child: SizedBox(height: SonoSizes.shellBottomInset),
+                child: SizedBox(
+                  height: SonoSizes.listBottomInset(context, bars: 2),
+                ),
               ),
             ],
           ),

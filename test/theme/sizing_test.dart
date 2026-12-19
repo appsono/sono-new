@@ -12,7 +12,7 @@ void main() {
     expect(s.headerHeight, SonoSizes.headerHeight);
     expect(s.navBarRadius, SonoSizes.navBarRadius);
     expect(s.borderWidth, SonoSizes.borderWidth);
-    expect(s.shellBottomInset, SonoSizes.shellBottomInset);
+    expect(s.shellBottomInset, SonoSizes.playerHeight * 2 + 22 + 16);
     expect(s.radius.r8, SonoSizes.borderRadiusSm);
     expect(s.radius.r12, SonoSizes.borderRadius);
     expect(s.radius.r16, SonoSizes.borderRadiusLg);

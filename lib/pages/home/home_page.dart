@@ -643,8 +643,10 @@ class _HomePageState extends State<HomePage> {
               ],
 
               // ==== bottom clearance ====
-              const SliverToBoxAdapter(
-                child: SizedBox(height: SonoSizes.shellBottomInset),
+              SliverToBoxAdapter(
+                child: SizedBox(
+                  height: SonoSizes.listBottomInset(context, bars: 2),
+                ),
               ),
             ],
           ),
