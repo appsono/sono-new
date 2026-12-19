@@ -84,9 +84,8 @@ class SearchAlbumRailCard extends StatelessWidget {
               album.title,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: TextStyle(
+              style: context.text.bodySmall!.copyWith(
                 fontFamily: SonoFonts.heading,
-                fontSize: 13,
                 fontWeight: FontWeight.w600,
                 color: c.textPrimary,
               ),
@@ -96,11 +95,7 @@ class SearchAlbumRailCard extends StatelessWidget {
               album.artistName ?? l.commonUnknownArtist,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                fontFamily: SonoFonts.primary,
-                fontSize: 12,
-                color: c.textSecondary,
-              ),
+              style: context.text.labelLarge!.copyWith(color: c.textSecondary),
             ),
           ],
         ),

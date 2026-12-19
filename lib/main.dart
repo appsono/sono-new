@@ -13,6 +13,7 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/gestures.dart';
@@ -25,16 +26,20 @@ import 'package:image_picker_platform_interface/image_picker_platform_interface.
 
 import 'package:sono/l10n/localizations.dart';
 import 'package:sono/pages/startup_error_page.dart';
+import 'package:sono/providers/core_providers.dart';
+import 'package:sono/router/router.dart';
+
+import 'package:sono/theme/theme.dart';
+import 'package:sono/theme/breakpoints.dart';
+
+import 'package:sono/db/database.dart';
+import 'package:sono/services/audio/audio_handler.dart';
+import 'package:sono/services/audio/audio_service.dart' as sono;
+import 'package:sono/services/audio/audio_effects_service.dart';
 import 'package:sono/services/audio/sleep_timer_service.dart';
 import 'package:sono/services/covers/cover_memory_pressure.dart';
 import 'package:sono/services/device_profile.dart';
 import 'package:sono/services/locale_service.dart';
-
-import 'package:sono/db/database.dart';
-import 'package:sono/pages/app_shell.dart';
-import 'package:sono/services/audio/audio_handler.dart';
-import 'package:sono/services/audio/audio_service.dart' as sono;
-import 'package:sono/services/audio/audio_effects_service.dart';
 import 'package:sono/services/discord_rpc/discord_rpc_service.dart';
 import 'package:sono/services/scrobble/audio_binder.dart';
 import 'package:sono/services/scrobble/scrobble_service.dart';
@@ -44,7 +49,6 @@ import 'package:sono/services/theme_service.dart';
 import 'package:sono/services/appearance_service.dart';
 
 import 'package:sono/utils/status_bar_style.dart';
-import 'package:sono/theme/theme.dart';
 
 const kShots = bool.fromEnvironment('SONO_SHOTS');
 
@@ -85,7 +89,12 @@ void main() async {
     picker.useAndroidPhotoPicker = true;
   }
 
-  runApp(SonoApp(db: db));
+  runApp(
+    ProviderScope(
+      overrides: [databaseProvider.overrideWithValue(db)],
+      child: const SonoApp(),
+    ),
+  );
 
   //everything below does not affect first paint
   //keystore reads (discord) are slow on android
@@ -161,17 +170,16 @@ Future<SonoDatabase> _startup() async {
   return db;
 }
 
-class SonoApp extends StatefulWidget {
-  final SonoDatabase db;
-  const SonoApp({required this.db, super.key});
+class SonoApp extends ConsumerStatefulWidget {
+  const SonoApp({super.key});
 
   static final messengerKey = GlobalKey<ScaffoldMessengerState>();
 
   @override
-  State<SonoApp> createState() => _SonoAppState();
+  ConsumerState<SonoApp> createState() => _SonoAppState();
 }
 
-class _SonoAppState extends State<SonoApp> with WidgetsBindingObserver {
+class _SonoAppState extends ConsumerState<SonoApp> with WidgetsBindingObserver {
   @override
   void initState() {
     super.initState();
@@ -199,7 +207,8 @@ class _SonoAppState extends State<SonoApp> with WidgetsBindingObserver {
         return ValueListenableBuilder<Locale?>(
           valueListenable: LocaleService.notifier,
           builder: (_, locale, _) {
-            return MaterialApp(
+            return MaterialApp.router(
+              routerConfig: ref.watch(routerProvider),
               scaffoldMessengerKey: SonoApp.messengerKey,
               debugShowCheckedModeBanner: !kShots,
               theme: buildSonoTheme(colors),
@@ -207,7 +216,9 @@ class _SonoAppState extends State<SonoApp> with WidgetsBindingObserver {
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: LocaleService.supportedLocales,
               builder: (context, child) {
-                Widget wrapped = SonoStatusBarStyle(child: child!);
+                Widget wrapped = SonoStatusBarStyle(
+                  child: SonoWindowScope(child: child!),
+                );
                 if (kShots) {
                   const pad = EdgeInsets.only(
                     top: kShotsTopInset,
@@ -224,7 +235,6 @@ class _SonoAppState extends State<SonoApp> with WidgetsBindingObserver {
                 }
                 return wrapped;
               },
-              home: AppShell(db: widget.db),
             );
           },
         );

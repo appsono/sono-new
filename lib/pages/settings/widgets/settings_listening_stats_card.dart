@@ -132,20 +132,12 @@ class _ListeningStatsCardState extends State<ListeningStatsCard> {
       children: [
         Text(
           l.settingsProfileStats,
-          style: TextStyle(
-            fontFamily: SonoFonts.heading,
-            fontSize: 19,
-            color: c.textPrimary,
-          ),
+          style: context.text.headlineMedium!.copyWith(color: c.textPrimary),
         ),
         const SizedBox(height: 2),
         Text(
           l.settingsProfileStatsWindow,
-          style: TextStyle(
-            fontFamily: SonoFonts.primary,
-            fontSize: 12.5,
-            color: c.textTertiary,
-          ),
+          style: context.text.labelLarge!.copyWith(color: c.textTertiary),
         ),
       ],
     );
@@ -159,9 +151,7 @@ class _ListeningStatsCardState extends State<ListeningStatsCard> {
       padding: const EdgeInsets.only(bottom: 4),
       child: Text(
         l.settingsProfileStatsEmpty,
-        style: TextStyle(
-          fontFamily: SonoFonts.primary,
-          fontSize: 13,
+        style: context.text.bodySmall!.copyWith(
           height: 1.5,
           color: c.textTertiary,
         ),
@@ -178,9 +168,7 @@ class _ListeningStatsCardState extends State<ListeningStatsCard> {
       children: [
         Text(
           _duration(context, stats.totalMs),
-          style: TextStyle(
-            fontFamily: SonoFonts.heading,
-            fontSize: 38,
+          style: context.text.displayLarge!.copyWith(
             height: 1.1,
             color: c.textPrimary,
           ),
@@ -239,20 +227,14 @@ class _ListeningStatsCardState extends State<ListeningStatsCard> {
       children: [
         Text(
           label,
-          style: TextStyle(
-            fontFamily: SonoFonts.primary,
-            fontSize: 12.5,
-            color: c.textTertiary,
-          ),
+          style: context.text.labelLarge!.copyWith(color: c.textTertiary),
         ),
         const SizedBox(height: 3),
         Text(
           value,
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
-          style: TextStyle(
-            fontFamily: SonoFonts.heading,
-            fontSize: 20,
+          style: context.text.headlineMedium!.copyWith(
             color: muted ? c.textTertiary : c.textPrimary,
           ),
         ),
@@ -262,11 +244,7 @@ class _ListeningStatsCardState extends State<ListeningStatsCard> {
             footnote,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: TextStyle(
-              fontFamily: SonoFonts.primary,
-              fontSize: 12,
-              color: c.textTertiary,
-            ),
+            style: context.text.labelLarge!.copyWith(color: c.textTertiary),
           ),
         ],
       ],
@@ -302,11 +280,7 @@ class _ListeningStatsCardState extends State<ListeningStatsCard> {
             height: 20,
             child: Text(
               readout,
-              style: TextStyle(
-                fontFamily: SonoFonts.primary,
-                fontSize: 13,
-                color: c.textSecondary,
-              ),
+              style: context.text.bodySmall!.copyWith(color: c.textSecondary),
             ),
           ),
           const SizedBox(height: 6),
@@ -386,9 +360,7 @@ class _ListeningStatsCardState extends State<ListeningStatsCard> {
               label,
               maxLines: 1,
               overflow: TextOverflow.clip,
-              style: TextStyle(
-                fontFamily: SonoFonts.primary,
-                fontSize: 11,
+              style: context.text.labelMedium!.copyWith(
                 fontWeight: isToday ? FontWeight.w600 : FontWeight.w400,
                 color: isActive
                     ? c.textPrimary

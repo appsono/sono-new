@@ -15,7 +15,6 @@ import 'package:flutter/material.dart';
 import 'package:sono/l10n/localizations.dart';
 
 import 'package:sono/db/database.dart';
-import 'package:sono/pages/library/subpages/artist_detail_page.dart';
 import 'package:sono/services/audio/audio_service.dart';
 import 'package:sono/theme/icons.dart';
 import 'package:sono/theme/theme.dart';
@@ -23,10 +22,11 @@ import 'package:sono/theme/tokens.dart';
 import 'package:sono/widgets/bouncy_tap.dart';
 import 'package:sono/widgets/cover_art.dart';
 import 'package:sono/widgets/list_row.dart';
-import 'package:sono/widgets/mini_player.dart';
 import 'package:sono/widgets/header.dart';
 import 'package:sono/pages/library/library_sheets.dart';
 import 'package:sono/utils/format_ms.dart';
+import 'package:sono/router/routes.dart';
+import 'package:sono/router/tab_navigation.dart';
 
 const double _scrolledThreshold = 60;
 
@@ -167,11 +167,7 @@ class _AlbumDetailPageState extends State<AlbumDetailPage> {
   void _openArtist() {
     final artist = _artist;
     if (artist == null) return;
-    Navigator.of(context).push(
-      MaterialPageRoute(
-        builder: (_) => ArtistDetailPage(db: widget.db, artistId: artist.id),
-      ),
-    );
+    context.pushInTab(SonoRoutes.artist(artist.id));
   }
 
   // ==== build ====
@@ -276,16 +272,11 @@ class _AlbumDetailPageState extends State<AlbumDetailPage> {
                 ),
 
               SliverToBoxAdapter(
-                child: SizedBox(height: SonoSizes.listBottomInset(context)),
+                child: SizedBox(
+                  height: SonoSizes.listBottomInset(context, bars: 2),
+                ),
               ),
             ],
-          ),
-
-          Positioned(
-            left: 12,
-            right: 12,
-            bottom: SonoSizes.floatingBarBottom(context),
-            child: SonoMiniPlayer(db: widget.db, navBarVisible: false),
           ),
         ],
       ),
@@ -365,9 +356,7 @@ class _Hero extends StatelessWidget {
           const SizedBox(height: 18),
           Text(
             shownTitle,
-            style: TextStyle(
-              fontFamily: SonoFonts.heading,
-              fontSize: 28,
+            style: context.text.displayMedium!.copyWith(
               fontWeight: FontWeight.w700,
               color: c.textPrimary,
               height: 1.15,
@@ -379,9 +368,7 @@ class _Hero extends StatelessWidget {
               onTap: onArtistTap ?? () {},
               child: Text(
                 artist!.name,
-                style: TextStyle(
-                  fontFamily: SonoFonts.primary,
-                  fontSize: 15,
+                style: context.text.bodyLarge!.copyWith(
                   fontWeight: FontWeight.w500,
                   color: c.textSecondary,
                 ),
@@ -391,11 +378,7 @@ class _Hero extends StatelessWidget {
           const SizedBox(height: 8),
           Text(
             parts.join(' • '),
-            style: TextStyle(
-              fontFamily: SonoFonts.primary,
-              fontSize: 13,
-              color: c.textSecondary,
-            ),
+            style: context.text.bodySmall!.copyWith(color: c.textSecondary),
           ),
           const SizedBox(height: 14),
           Row(

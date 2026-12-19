@@ -151,9 +151,7 @@ class _NavBarItem extends StatelessWidget {
                   maxLines: 1,
                   softWrap: false,
                   textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontFamily: SonoFonts.primary,
-                    fontSize: 11,
+                  style: context.text.labelMedium!.copyWith(
                     fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
                     color: color,
                   ),

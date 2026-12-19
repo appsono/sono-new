@@ -30,15 +30,13 @@ import 'package:sono/widgets/bouncy_tap.dart';
 import 'package:sono/widgets/cover_art.dart';
 import 'package:sono/widgets/list_row.dart';
 import 'package:sono/widgets/media_card.dart';
-import 'package:sono/widgets/mini_player.dart';
 import 'package:sono/widgets/playlist_cover.dart';
 import 'package:sono/widgets/section.dart';
 import 'package:sono/widgets/header.dart';
 
 import 'package:sono/pages/library/library_sheets.dart';
-import 'package:sono/pages/library/subpages/album_detail_page.dart';
-import 'package:sono/pages/library/subpages/artist_discography_page.dart';
-import 'package:sono/pages/library/subpages/playlist_detail_page.dart';
+import 'package:sono/router/routes.dart';
+import 'package:sono/router/tab_navigation.dart';
 
 const double _scrolledThreshold = 60;
 const double _heroCover = 200;
@@ -309,33 +307,20 @@ class _ArtistDetailPageState extends State<ArtistDetailPage> {
   Future<void> _openDiscography() async {
     final artist = _artist;
     if (artist == null) return;
-    await Navigator.of(context).push(
-      MaterialPageRoute(
-        builder: (_) => ArtistDiscographyPage(db: widget.db, artist: artist),
-      ),
-    );
+    await context.pushInTab(SonoRoutes.discography(artist.id));
     if (!mounted) return;
     await _reloadAlbums();
   }
 
   void _openAlbum(int albumId) async {
-    await Navigator.of(context).push(
-      MaterialPageRoute(
-        builder: (_) => AlbumDetailPage(db: widget.db, albumId: albumId),
-      ),
-    );
+    await context.pushInTab(SonoRoutes.album(albumId));
 
     if (!mounted) return;
     await _reloadAlbums();
   }
 
-  void _openArtist(int artistId) async {
-    await Navigator.of(context).push(
-      MaterialPageRoute(
-        builder: (_) => ArtistDetailPage(db: widget.db, artistId: artistId),
-      ),
-    );
-  }
+  void _openArtist(int artistId) async =>
+      await context.pushInTab(SonoRoutes.artist(artistId));
 
   Future<void> _openRelatedSheet(Artist artist) => LibrarySheets.openForArtist(
     context: context,
@@ -344,12 +329,7 @@ class _ArtistDetailPageState extends State<ArtistDetailPage> {
   );
 
   Future<void> _openPlaylist(Playlist playlist) async {
-    await Navigator.of(context).push(
-      MaterialPageRoute(
-        builder: (_) =>
-            PlaylistDetailPage(db: widget.db, playlistId: playlist.id),
-      ),
-    );
+    await context.pushInTab(SonoRoutes.playlist(playlist.id));
     if (!mounted) return;
     await _loadRest();
   }
@@ -425,7 +405,7 @@ class _ArtistDetailPageState extends State<ArtistDetailPage> {
                 SliverToBoxAdapter(
                   child: SonoSection(
                     title: l.commonAlbums,
-                    titleStyle: const TextStyle(fontSize: 20),
+                    titleStyle: context.text.headlineMedium,
                     itemExtent: _albumExtent,
                     onSeeAll: _openDiscography,
                     children: [
@@ -456,7 +436,7 @@ class _ArtistDetailPageState extends State<ArtistDetailPage> {
                 SliverToBoxAdapter(
                   child: SonoSection(
                     title: l.artistAppearsOn,
-                    titleStyle: const TextStyle(fontSize: 20),
+                    titleStyle: context.text.headlineMedium,
                     itemExtent: _albumExtent,
                     children: [
                       for (final a in _featured!)
@@ -484,7 +464,7 @@ class _ArtistDetailPageState extends State<ArtistDetailPage> {
                 SliverToBoxAdapter(
                   child: SonoSection(
                     title: l.artistRelated,
-                    titleStyle: const TextStyle(fontSize: 20),
+                    titleStyle: context.text.headlineMedium,
                     itemExtent: 168,
                     children: [
                       for (final r in _related!)
@@ -494,9 +474,9 @@ class _ArtistDetailPageState extends State<ArtistDetailPage> {
                           subtitle: l.artistRelatedShared(r.shared),
                           bordered: true,
                           shape: CoverShape.circle,
-                          titleStyle: Theme.of(
-                            context,
-                          ).textTheme.headlineSmall?.copyWith(fontSize: 13),
+                          titleStyle: context.text.bodySmall!.copyWith(
+                            fontFamily: SonoFonts.heading,
+                          ),
                           onTap: () => _openArtist(r.artist.id),
                           onLongPress: () => _openRelatedSheet(r.artist),
                         ),
@@ -511,7 +491,7 @@ class _ArtistDetailPageState extends State<ArtistDetailPage> {
                 SliverToBoxAdapter(
                   child: SonoSection(
                     title: l.artistInPlaylists,
-                    titleStyle: const TextStyle(fontSize: 20),
+                    titleStyle: context.text.headlineMedium,
                     itemExtent: _albumExtent,
                     children: [
                       for (final p in _playlists!)
@@ -530,16 +510,11 @@ class _ArtistDetailPageState extends State<ArtistDetailPage> {
               ],
 
               SliverToBoxAdapter(
-                child: SizedBox(height: SonoSizes.listBottomInset(context)),
+                child: SizedBox(
+                  height: SonoSizes.listBottomInset(context, bars: 2),
+                ),
               ),
             ],
-          ),
-
-          Positioned(
-            left: 12,
-            right: 12,
-            bottom: SonoSizes.floatingBarBottom(context),
-            child: SonoMiniPlayer(db: widget.db, navBarVisible: false),
           ),
         ],
       ),
@@ -604,9 +579,7 @@ class _Hero extends StatelessWidget {
           const SizedBox(height: 18),
           Text(
             artist.name,
-            style: TextStyle(
-              fontFamily: SonoFonts.heading,
-              fontSize: 28,
+            style: context.text.displayMedium!.copyWith(
               fontWeight: FontWeight.w700,
               color: c.textPrimary,
               height: 1.15,
@@ -615,11 +588,7 @@ class _Hero extends StatelessWidget {
           const SizedBox(height: 8),
           Text(
             parts.join(' • '),
-            style: TextStyle(
-              fontFamily: SonoFonts.primary,
-              fontSize: 13,
-              color: c.textSecondary,
-            ),
+            style: context.text.bodySmall!.copyWith(color: c.textSecondary),
           ),
           const SizedBox(height: 14),
           Row(
@@ -737,9 +706,7 @@ class _PlaylistCard extends StatelessWidget {
             playlist.name,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: TextStyle(
-              fontFamily: SonoFonts.heading,
-              fontSize: 14,
+            style: context.text.titleSmall!.copyWith(
               fontWeight: FontWeight.w600,
               color: c.textPrimary,
               height: 1.2,
@@ -750,11 +717,7 @@ class _PlaylistCard extends StatelessWidget {
             l.commonSongsCount(songCount),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: TextStyle(
-              fontFamily: SonoFonts.primary,
-              fontSize: 12,
-              color: c.textSecondary,
-            ),
+            style: context.text.labelLarge!.copyWith(color: c.textSecondary),
           ),
         ],
       ),
@@ -789,11 +752,7 @@ class _TopSongs extends StatelessWidget {
         children: [
           Text(
             l.artistTopSongs,
-            style: TextStyle(
-              fontFamily: SonoFonts.heading,
-              fontSize: 20,
-              color: c.textPrimary,
-            ),
+            style: context.text.headlineMedium!.copyWith(color: c.textPrimary),
           ),
           const SizedBox(height: 10),
           for (var i = 0; i < songs.length; i++) ...[
@@ -805,9 +764,7 @@ class _TopSongs extends StatelessWidget {
                   child: Text(
                     '${i + 1}',
                     textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontFamily: SonoFonts.heading,
-                      fontSize: 15,
+                    style: context.text.titleMedium!.copyWith(
                       color: c.textTertiary,
                     ),
                   ),
@@ -820,9 +777,7 @@ class _TopSongs extends StatelessWidget {
                     subtitle: songs[i].song.displayArtist,
                     trailing: Text(
                       l.artistTopSongsPlays(songs[i].plays),
-                      style: TextStyle(
-                        fontFamily: SonoFonts.primary,
-                        fontSize: 12.5,
+                      style: context.text.labelLarge!.copyWith(
                         color: c.textTertiary,
                       ),
                     ),
@@ -893,22 +848,14 @@ class _ListeningStat extends StatelessWidget {
         children: [
           Text(
             label,
-            style: TextStyle(
-              fontFamily: SonoFonts.primary,
-              fontSize: 11.5,
-              color: c.textTertiary,
-            ),
+            style: context.text.labelMedium!.copyWith(color: c.textTertiary),
           ),
           const SizedBox(height: 3),
           Text(
             value,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: TextStyle(
-              fontFamily: SonoFonts.heading,
-              fontSize: 16,
-              color: c.textPrimary,
-            ),
+            style: context.text.titleLarge!.copyWith(color: c.textPrimary),
           ),
         ],
       ),

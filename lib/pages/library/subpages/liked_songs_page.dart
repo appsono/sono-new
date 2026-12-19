@@ -19,7 +19,6 @@ import 'package:sono/services/audio/audio_service.dart';
 import 'package:sono/theme/tokens.dart';
 import 'package:sono/widgets/header.dart';
 import 'package:sono/widgets/list_row.dart';
-import 'package:sono/widgets/mini_player.dart';
 import 'package:sono/pages/library/library_sheets.dart';
 
 class LikedSongsPage extends StatefulWidget {
@@ -112,15 +111,11 @@ class _LikedSongsPageState extends State<LikedSongsPage> {
 
               // ==== bottom clearance ====
               SliverToBoxAdapter(
-                child: SizedBox(height: SonoSizes.listBottomInset(context)),
+                child: SizedBox(
+                  height: SonoSizes.listBottomInset(context, bars: 2),
+                ),
               ),
             ],
-          ),
-          Positioned(
-            left: 12,
-            right: 12,
-            bottom: SonoSizes.floatingBarBottom(context),
-            child: SonoMiniPlayer(db: widget.db, navBarVisible: false),
           ),
         ],
       ),

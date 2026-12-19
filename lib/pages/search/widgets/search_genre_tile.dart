@@ -65,9 +65,7 @@ class SearchGenreTile extends StatelessWidget {
                     genre,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontFamily: SonoFonts.heading,
-                      fontSize: 15,
+                    style: context.text.titleMedium!.copyWith(
                       fontWeight: FontWeight.w600,
                       color: c.textPrimary,
                     ),
@@ -77,9 +75,7 @@ class SearchGenreTile extends StatelessWidget {
                     l.commonSongsCount(count),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontFamily: SonoFonts.primary,
-                      fontSize: 12,
+                    style: context.text.labelLarge!.copyWith(
                       color: c.textSecondary,
                     ),
                   ),

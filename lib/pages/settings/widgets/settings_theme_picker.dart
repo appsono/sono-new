@@ -149,9 +149,7 @@ class _ThemeCard extends StatelessWidget {
           Text(
             label,
             textAlign: TextAlign.center,
-            style: TextStyle(
-              fontFamily: SonoFonts.primary,
-              fontSize: 12.5,
+            style: context.text.labelLarge!.copyWith(
               color: selected ? c.textPrimary : c.textSecondary,
             ),
           ),

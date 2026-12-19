@@ -19,9 +19,9 @@ import 'package:sono/theme/tokens.dart';
 import 'package:sono/widgets/cover_art.dart';
 import 'package:sono/widgets/header.dart';
 import 'package:sono/widgets/list_row.dart';
-import 'package:sono/widgets/mini_player.dart';
 import 'package:sono/pages/library/library_sheets.dart';
-import 'package:sono/pages/library/subpages/artist_detail_page.dart';
+import 'package:sono/router/routes.dart';
+import 'package:sono/router/tab_navigation.dart';
 
 class FavoriteArtistsPage extends StatefulWidget {
   final SonoDatabase db;
@@ -62,13 +62,8 @@ class _FavoriteArtistsPageState extends State<FavoriteArtistsPage> {
     });
   }
 
-  void _openArtist(int artistId) {
-    Navigator.of(context).push(
-      MaterialPageRoute(
-        builder: (_) => ArtistDetailPage(db: widget.db, artistId: artistId),
-      ),
-    );
-  }
+  void _openArtist(int artistId) =>
+      context.pushInTab(SonoRoutes.artist(artistId));
 
   Future<void> _openSheet(Artist artist) => LibrarySheets.openForArtist(
     context: context,
@@ -130,15 +125,11 @@ class _FavoriteArtistsPageState extends State<FavoriteArtistsPage> {
 
               // ==== bottom clearance ====
               SliverToBoxAdapter(
-                child: SizedBox(height: SonoSizes.listBottomInset(context)),
+                child: SizedBox(
+                  height: SonoSizes.listBottomInset(context, bars: 2),
+                ),
               ),
             ],
-          ),
-          Positioned(
-            left: 12,
-            right: 12,
-            bottom: SonoSizes.floatingBarBottom(context),
-            child: SonoMiniPlayer(db: widget.db, navBarVisible: false),
           ),
         ],
       ),

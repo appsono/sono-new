@@ -84,9 +84,7 @@ class SettingsScrobbleCard extends StatelessWidget {
                           label,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            fontFamily: SonoFonts.heading,
-                            fontSize: 16,
+                          style: context.text.titleLarge!.copyWith(
                             fontWeight: FontWeight.w600,
                             height: 1.3,
                             color: c.textPrimary,
@@ -98,9 +96,7 @@ class SettingsScrobbleCard extends StatelessWidget {
                             subtitle!,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                              fontFamily: SonoFonts.primary,
-                              fontSize: 12.5,
+                            style: context.text.labelLarge!.copyWith(
                               height: 1.4,
                               color: c.textSecondary,
                             ),
@@ -183,9 +179,8 @@ class SettingsScrobbleButton extends StatelessWidget {
       ),
       child: Text(
         label,
-        style: TextStyle(
+        style: context.text.bodySmall!.copyWith(
           fontFamily: SonoFonts.heading,
-          fontSize: 13.5,
           fontWeight: FontWeight.w600,
           color: tint,
         ),

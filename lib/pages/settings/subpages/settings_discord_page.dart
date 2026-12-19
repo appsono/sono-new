@@ -321,9 +321,7 @@ class _SettingsDiscordPageState extends State<SettingsDiscordPage> {
                 children: [
                   Text(
                     l.settingsDiscordPreview.toUpperCase(),
-                    style: TextStyle(
-                      fontFamily: SonoFonts.primary,
-                      fontSize: 11,
+                    style: context.text.labelMedium!.copyWith(
                       fontWeight: FontWeight.w500,
                       letterSpacing: 0.6,
                       color: c.textTertiary,
@@ -333,9 +331,7 @@ class _SettingsDiscordPageState extends State<SettingsDiscordPage> {
 
                   Text(
                     l.settingsDiscordPreviewHeading,
-                    style: TextStyle(
-                      fontFamily: SonoFonts.heading,
-                      fontSize: 15,
+                    style: context.text.titleMedium!.copyWith(
                       fontWeight: FontWeight.w600,
                       color: c.textPrimary,
                     ),
@@ -355,9 +351,7 @@ class _SettingsDiscordPageState extends State<SettingsDiscordPage> {
                               song?.title ?? l.settingsDiscordPreviewIdle,
                               maxLines: 2,
                               overflow: TextOverflow.ellipsis,
-                              style: TextStyle(
-                                fontFamily: SonoFonts.primary,
-                                fontSize: 15,
+                              style: context.text.bodyLarge!.copyWith(
                                 height: 1.25,
                                 color: c.textPrimary,
                               ),
@@ -376,9 +370,7 @@ class _SettingsDiscordPageState extends State<SettingsDiscordPage> {
                                     artist,
                                     maxLines: 1,
                                     overflow: TextOverflow.ellipsis,
-                                    style: TextStyle(
-                                      fontFamily: SonoFonts.primary,
-                                      fontSize: 13,
+                                    style: context.text.bodySmall!.copyWith(
                                       color: c.textSecondary,
                                     ),
                                   ),
@@ -447,9 +439,7 @@ class _SettingsDiscordPageState extends State<SettingsDiscordPage> {
                       ),
                       child: Text(
                         l.settingsDiscordPreviewButton,
-                        style: TextStyle(
-                          fontFamily: SonoFonts.heading,
-                          fontSize: 14,
+                        style: context.text.titleSmall!.copyWith(
                           fontWeight: FontWeight.w600,
                           color: c.textPrimary,
                         ),
@@ -465,9 +455,7 @@ class _SettingsDiscordPageState extends State<SettingsDiscordPage> {
     );
   }
 
-  TextStyle _timeStyle(SonoColors c) => TextStyle(
-    fontFamily: SonoFonts.primary,
-    fontSize: 12,
+  TextStyle _timeStyle(SonoColors c) => context.text.labelLarge!.copyWith(
     color: c.textTertiary,
     fontFeatures: const [FontFeature.tabularFigures()],
   );
@@ -551,9 +539,7 @@ class _ActivityCounterState extends State<_ActivityCounter> {
         const SizedBox(width: 5),
         Text(
           fmt(elapsed.isNegative ? Duration.zero : elapsed),
-          style: TextStyle(
-            fontFamily: SonoFonts.primary,
-            fontSize: 13,
+          style: context.text.bodySmall!.copyWith(
             color: c.accentGreen,
             fontFeatures: const [FontFeature.tabularFigures()],
           ),
@@ -620,9 +606,7 @@ class _AccountRow extends StatelessWidget {
                   username == null ? name : '@$username',
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontFamily: SonoFonts.heading,
-                    fontSize: 15.5,
+                  style: context.text.titleMedium!.copyWith(
                     fontWeight: FontWeight.w600,
                     color: c.textPrimary,
                   ),
@@ -630,9 +614,7 @@ class _AccountRow extends StatelessWidget {
                 const SizedBox(height: 2),
                 Text(
                   l.settingsDiscordConnected,
-                  style: TextStyle(
-                    fontFamily: SonoFonts.primary,
-                    fontSize: 12.5,
+                  style: context.text.labelLarge!.copyWith(
                     color: c.accentGreen,
                   ),
                 ),

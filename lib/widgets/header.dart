@@ -187,19 +187,13 @@ class _TimeBasedGreetingState extends State<_TimeBasedGreeting> {
       children: [
         Text(
           '$greeting,',
-          style: TextStyle(
-            fontFamily: SonoFonts.primary,
-            fontSize: 13,
-            color: secondary,
-          ),
+          style: context.text.bodySmall!.copyWith(color: secondary),
         ),
         Text(
           sub,
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
-          style: TextStyle(
-            fontFamily: SonoFonts.heading,
-            fontSize: 16,
+          style: context.text.titleLarge!.copyWith(
             fontWeight: FontWeight.w700,
             color: primary,
           ),
@@ -223,9 +217,7 @@ class _PageTitle extends StatelessWidget {
       title,
       maxLines: 1,
       overflow: TextOverflow.ellipsis,
-      style: TextStyle(
-        fontFamily: SonoFonts.heading,
-        fontSize: 22,
+      style: context.text.headlineLarge!.copyWith(
         fontWeight: FontWeight.w700,
         color: foreground ?? colors.textPrimary,
       ),

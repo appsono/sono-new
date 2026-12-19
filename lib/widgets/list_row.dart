@@ -80,9 +80,7 @@ class SonoListRow extends StatelessWidget {
                   title,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontFamily: SonoFonts.heading,
-                    fontSize: 15,
+                  style: context.text.titleMedium!.copyWith(
                     fontWeight: FontWeight.w600,
                     color: c.textPrimary,
                   ),
@@ -93,9 +91,7 @@ class SonoListRow extends StatelessWidget {
                     subtitle!,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontFamily: SonoFonts.primary,
-                      fontSize: 13,
+                    style: context.text.bodySmall!.copyWith(
                       color: c.textSecondary,
                     ),
                   ),

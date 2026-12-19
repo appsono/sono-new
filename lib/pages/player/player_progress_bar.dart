@@ -15,7 +15,7 @@ import 'package:flutter/material.dart';
 
 import 'package:sono/pages/player/player_colors.dart';
 import 'package:sono/services/audio/audio_service.dart' as player;
-import 'package:sono/theme/tokens.dart';
+import 'package:sono/theme/theme.dart';
 import 'package:sono/utils/format_ms.dart';
 
 /// ==== Progress Bar ====
@@ -76,9 +76,7 @@ class _ProgressBarState extends State<ProgressBar> {
     final muted = c.onBackground.withValues(alpha: 0.5);
     final inactive = c.onBackground.withValues(alpha: 0.2);
 
-    final timeStyle = TextStyle(
-      fontFamily: SonoFonts.primary,
-      fontSize: 13,
+    final timeStyle = context.text.bodySmall!.copyWith(
       fontWeight: FontWeight.w300,
       color: muted,
     );

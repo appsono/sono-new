@@ -11,6 +11,7 @@
 // GNU General Public License for more details.
 
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -19,13 +20,13 @@ import 'package:sono/l10n/localizations.dart';
 import 'package:sono/db/database.dart';
 import 'package:sono/theme/icons.dart';
 import 'package:sono/theme/theme.dart';
-import 'package:sono/theme/tokens.dart';
 import 'package:sono/widgets/changelog_sheet.dart';
+
+import 'package:sono/router/routes.dart';
 
 import 'package:sono/pages/settings/widgets/settings_group.dart';
 import 'package:sono/pages/settings/widgets/settings_row.dart';
 import 'package:sono/pages/settings/widgets/settings_scaffold.dart';
-import 'package:sono/pages/settings/subpages/settings_contributors_page.dart';
 
 // ==== links ====
 const String _repoSlug = 'appsono/sono-new';
@@ -120,12 +121,8 @@ class _SettingsAboutPageState extends State<SettingsAboutPage> {
                       icon: IconsSheet.profileOutlined,
                       accent: c.accentBlue,
                       label: l.settingsAboutContributors,
-                      onTap: () => Navigator.of(context).push(
-                        MaterialPageRoute(
-                          builder: (_) =>
-                              SettingsContributorsPage(db: widget.db),
-                        ),
-                      ),
+                      onTap: () =>
+                          context.push(SonoRoutes.settingsContributors),
                     ),
                     SettingsRow(
                       icon: IconsSheet.shareOutlined,
@@ -201,21 +198,13 @@ class _SettingsAboutPageState extends State<SettingsAboutPage> {
           const SizedBox(height: 14),
           Text(
             'Sono',
-            style: TextStyle(
-              fontFamily: SonoFonts.heading,
-              fontSize: 22,
-              color: c.textPrimary,
-            ),
+            style: context.text.headlineLarge!.copyWith(color: c.textPrimary),
           ),
           if (version != null && build != null) ...[
             const SizedBox(height: 3),
             Text(
               l.settingsAboutVersion(version, build),
-              style: TextStyle(
-                fontFamily: SonoFonts.primary,
-                fontSize: 12.5,
-                color: c.textTertiary,
-              ),
+              style: context.text.labelLarge!.copyWith(color: c.textTertiary),
             ),
           ],
         ],

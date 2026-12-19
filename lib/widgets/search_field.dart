@@ -16,7 +16,6 @@ import 'package:sono/l10n/localizations.dart';
 
 import 'package:sono/theme/icons.dart';
 import 'package:sono/theme/theme.dart';
-import 'package:sono/theme/tokens.dart';
 
 /// ==== Pill search field ====
 class SonoSearchField extends StatelessWidget {
@@ -75,18 +74,12 @@ class SonoSearchField extends StatelessWidget {
                   onSubmitted: onSubmitted,
                   textInputAction: TextInputAction.search,
                   cursorColor: c.primary,
-                  style: TextStyle(
-                    fontFamily: SonoFonts.primary,
-                    fontSize: 15,
-                    color: c.textPrimary,
-                  ),
+                  style: context.text.bodyLarge!.copyWith(color: c.textPrimary),
                   decoration: InputDecoration(
                     isCollapsed: true,
                     border: InputBorder.none,
                     hintText: hintText ?? l.searchFieldHint,
-                    hintStyle: TextStyle(
-                      fontFamily: SonoFonts.primary,
-                      fontSize: 15,
+                    hintStyle: context.text.bodyLarge!.copyWith(
                       color: c.textPlaceholder,
                     ),
                   ),
