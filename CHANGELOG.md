@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+Nothing yet.
+
+## [0.13.3+19] - 2026-12-19
+
 ### Fixed
 
 - Fixed the blurred cover behind the mini player leaving empty edges on wide
@@ -1321,7 +1325,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Prevent double-advance on track completion with repeat-all
 - Clean up the previous cover temp file on song change
 
-[unreleased]: https://github.com/appsono/sono-new/compare/v0.13.2+18...HEAD
+[unreleased]: https://github.com/appsono/sono-new/compare/v0.13.3+19...HEAD
+[0.13.3+19]: https://github.com/appsono/sono-new/compare/v0.13.2+18...v0.13.3+19
 [0.13.2+18]: https://github.com/appsono/sono-new/compare/v0.13.1+17...v0.13.2+18
 [0.13.1+17]: https://github.com/appsono/sono-new/compare/v0.13.0+16...v0.13.1+17
 [0.13.0+16]: https://github.com/appsono/sono-new/compare/v0.12.1+15...v0.13.0+16
