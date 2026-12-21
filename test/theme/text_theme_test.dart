@@ -51,7 +51,7 @@ void main() {
     }
   });
 
-  test('display, headling and title roles use the heading font', () {
+  test('display, heading and title roles use the heading font', () {
     final roles = _roles(buildSonoTheme(SonoColors.dark).textTheme);
     expect(
       roles.take(9).map((s) => s.fontFamily),

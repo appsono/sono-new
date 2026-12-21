@@ -31,7 +31,7 @@ void main() {
     expect(big.shellBottomInset(0), base.shellBottomInset(0) * 1.5);
   });
 
-  test('floating bars clear a thee-button nav bar', () {
+  test('floating bars clear a three-button nav bar', () {
     const s = SonoSizing();
     expect(s.floatingBarBottom(0), 22);
     expect(s.floatingBarBottom(24), 22);

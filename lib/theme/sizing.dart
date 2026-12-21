@@ -19,7 +19,7 @@ extension SonoSizingContext on BuildContext {
 
   double get floatingBarBottom =>
       sizing.floatingBarBottom(MediaQuery.viewPaddingOf(this).bottom);
-  double get shellBarInset =>
+  double get shellBottomInset =>
       sizing.shellBottomInset(MediaQuery.viewPaddingOf(this).bottom);
 }
 
