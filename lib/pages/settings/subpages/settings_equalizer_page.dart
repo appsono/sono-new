@@ -109,7 +109,6 @@ class _SettingsEqualizerPageState extends State<SettingsEqualizerPage> {
                       icon: IconsSheet.equalizerOutlined,
                       accent: c.accentAmber,
                       label: l.settingsEqualizerTitle,
-                      subtitle: l.settingsEqualizerEnableSubtitle,
                       toggle: _enabled,
                       onToggle: (value) {
                         setState(() => _enabled = value);

@@ -149,7 +149,6 @@ class _SettingsAboutPageState extends State<SettingsAboutPage> {
                       brand: true,
                       accent: c.primary,
                       label: l.settingsAboutKofi,
-                      subtitle: l.settingsAboutKofiSubtitle,
                       external: true,
                       onTap: () => _open(_kofiUrl),
                     ),

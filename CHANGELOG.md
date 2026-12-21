@@ -7,7 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-Nothing yet.
+### Changed
+
+- Removed the subtitles under the equalizer toggle, the help translate row,
+  the support row and the note on the Discord presence page
 
 ## [0.13.3+19] - 2026-12-19
 
