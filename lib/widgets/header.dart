@@ -16,13 +16,16 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import 'package:sono/l10n/localizations.dart';
+import 'package:sono/theme/sizing.dart';
 
 import 'package:sono/theme/theme.dart';
 import 'package:sono/theme/tokens.dart';
 import 'package:sono/theme/icons.dart';
 import 'package:sono/widgets/profile_circle.dart';
 
-const double _headerElementHeight = 52;
+const double _elementHeight = 52;
+const double _stickyHeight = 68;
+const double _buttonSize = 36;
 
 /// A single tappable icon in header action pill
 class SonoHeaderAction {
@@ -74,13 +77,18 @@ class SonoHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final sizing = context.sizing;
     return Row(
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         backButton
             ? _BackButton(onTap: onBackTap)
-            : SonoProfileCircle(avatar: avatar, onTap: onProfileTap),
-        const SizedBox(width: 12),
+            : SonoProfileCircle(
+                avatar: avatar,
+                onTap: onProfileTap,
+                size: _elementHeight * sizing.scale,
+              ),
+        SizedBox(width: sizing.space.s12),
         Expanded(
           child: isHomePage
               ? _TimeBasedGreeting(
@@ -93,7 +101,7 @@ class SonoHeader extends StatelessWidget {
                 ),
         ),
         if (actions.isNotEmpty) ...[
-          const SizedBox(width: 12),
+          SizedBox(width: sizing.space.s12),
           _ActionPill(actions: actions),
         ],
       ],
@@ -229,23 +237,24 @@ class _PageTitle extends StatelessWidget {
 
 class _BackButton extends StatelessWidget {
   final VoidCallback? onTap;
-  static const double _size = _headerElementHeight;
 
   const _BackButton({this.onTap});
 
   @override
   Widget build(BuildContext context) {
     final c = context.sono;
+    final sizing = context.sizing;
+    final size = _elementHeight * sizing.scale;
     return GestureDetector(
       behavior: HitTestBehavior.translucent,
       onTap: onTap,
       child: SizedBox(
-        width: _size,
-        height: _size,
+        width: size,
+        height: size,
         child: Center(
           child: IconsSheet.svg(
             IconsSheet.backFilled,
-            size: SonoSizes.iconMd,
+            size: sizing.icon.i24,
             color: c.textPrimary,
           ),
         ),
@@ -264,21 +273,23 @@ class _ActionPill extends StatelessWidget {
   Widget build(BuildContext context) {
     if (actions.isEmpty) return const SizedBox.shrink();
     final colors = context.sono;
+    final sizing = context.sizing;
+    final buttonSize = _buttonSize * sizing.scale;
 
     return Container(
-      height: _headerElementHeight,
+      height: _elementHeight * sizing.scale,
       decoration: BoxDecoration(
         color: colors.bgContainer,
-        borderRadius: BorderRadius.circular(SonoSizes.navBarRadius),
+        borderRadius: BorderRadius.circular(sizing.navBarRadius),
         border: Border.all(color: colors.borderLight10, width: 2),
       ),
-      padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
+      padding: EdgeInsets.all(sizing.space.s4),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: actions.map((action) {
           final icon = IconsSheet.svg(
             action.icon,
-            size: 24,
+            size: sizing.icon.i24,
             color: colors.textSecondary,
           );
           return Tooltip(
@@ -289,7 +300,10 @@ class _ActionPill extends StatelessWidget {
                   : _ActionBadge(listenable: action.badge!, child: icon),
               onPressed: action.onTap,
               padding: EdgeInsets.zero,
-              constraints: const BoxConstraints(minWidth: 36, minHeight: 36),
+              constraints: BoxConstraints(
+                minWidth: buttonSize,
+                minHeight: buttonSize,
+              ),
             ),
           );
         }).toList(),
@@ -309,6 +323,8 @@ class _ActionBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.sono;
+    final sizing = context.sizing;
+    final dot = _dot * sizing.scale;
     return ValueListenableBuilder<bool>(
       valueListenable: listenable,
       builder: (context, on, _) => Stack(
@@ -323,12 +339,15 @@ class _ActionBadge extends StatelessWidget {
               duration: SonoDurations.fast,
               curve: Curves.easeOutBack,
               child: Container(
-                width: _dot,
-                height: _dot,
+                width: dot,
+                height: dot,
                 decoration: BoxDecoration(
                   color: colors.primary,
                   shape: BoxShape.circle,
-                  border: Border.all(color: colors.bgContainer, width: 1.5),
+                  border: Border.all(
+                    color: colors.bgContainer,
+                    width: sizing.borderWidth,
+                  ),
                 ),
               ),
             ),
@@ -345,20 +364,20 @@ class _ActionBadge extends StatelessWidget {
 /// once contend scrolls beneath it
 class SonoStickyHeader extends StatelessWidget {
   final Widget child;
-  final double height;
 
-  const SonoStickyHeader({required this.child, this.height = 68, super.key});
+  const SonoStickyHeader({required this.child, super.key});
 
   @override
   Widget build(BuildContext context) {
     final topInset = MediaQuery.paddingOf(context).top;
     final colors = context.sono;
+    final sizing = context.sizing;
 
     return SliverPersistentHeader(
       pinned: true,
       delegate: _StickyHeaderDelegate(
         child: child,
-        totalHeight: height + topInset,
+        totalHeight: _stickyHeight * sizing.scale + topInset,
         topInset: topInset,
         background: context.sono.bgContainer,
         borderColor: colors.borderLight10,
@@ -394,6 +413,7 @@ class _StickyHeaderDelegate extends SliverPersistentHeaderDelegate {
     double shrinkOffset,
     bool overlapsContent,
   ) {
+    final sizing = context.sizing;
     final scrolled = shrinkOffset > 0 || overlapsContent;
     final t = scrolled ? 1.0 : 0.0;
 
@@ -404,14 +424,19 @@ class _StickyHeaderDelegate extends SliverPersistentHeaderDelegate {
       decoration: BoxDecoration(
         color: background.withValues(alpha: t),
         borderRadius: BorderRadius.only(
-          bottomLeft: Radius.circular(SonoSizes.borderRadiusLg * t),
-          bottomRight: Radius.circular(SonoSizes.borderRadiusLg * t),
+          bottomLeft: Radius.circular(sizing.radius.r16 * t),
+          bottomRight: Radius.circular(sizing.radius.r16 * t),
         ),
         border: Border.all(
           color: borderColor.withValues(alpha: borderColor.a * t),
         ),
       ),
-      padding: EdgeInsets.fromLTRB(16, 5 + topInset, 16, 5),
+      padding: EdgeInsets.fromLTRB(
+        sizing.space.s16,
+        sizing.space.s4 + topInset,
+        sizing.space.s16,
+        sizing.space.s4,
+      ),
       child: child,
     );
   }
