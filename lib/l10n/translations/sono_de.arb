@@ -694,10 +694,6 @@
     "@settingsLanguageHelpTranslate": {
         "description": "Row that opens the Weblate project where translations are contributed."
     },
-    "settingsLanguageHelpTranslateSubtitle": "Öffnet Weblate in deinem Browser",
-    "@settingsLanguageHelpTranslateSubtitle": {
-        "description": "Subtitle under the help translate row."
-    },
     "settingsPlaybackSectionTransitions": "Übergänge",
     "@settingsPlaybackSectionTransitions": {
         "description": "Section label above gapless, crossfade and fade options on the playback subpage."
@@ -782,10 +778,6 @@
     "settingsEqualizerTitle": "Equalizer",
     "@settingsEqualizerTitle": {
         "description": "Title of the equalizer subpage and label of the toggle that switches the equalizer on and off. Shorter than the row label, which is 'Equalizer & effects'."
-    },
-    "settingsEqualizerEnableSubtitle": "Wird über die mpv-Filterkette angewendet",
-    "@settingsEqualizerEnableSubtitle": {
-        "description": "Subtitle under the equalizer toggle. mpv is the playback engine and should stay untranslated."
     },
     "settingsEqualizerSectionPreset": "Voreinstellungen",
     "@settingsEqualizerSectionPreset": {
@@ -1070,10 +1062,6 @@
     "@settingsDiscordOnlyWhilePlayingSubtitle": {
         "description": "Subtitle under the only while playing row."
     },
-    "settingsDiscordNote": "Der Status läuft über eine Headless-Session. Sobald du die Verbindung trennst, wird sie beendet und es werden keine Daten auf einem Server gespeichert.",
-    "@settingsDiscordNote": {
-        "description": "Note explaining how the Discord connection works and that no data is kept remotely."
-    },
     "settingsDiscordPreview": "Vorschau",
     "@settingsDiscordPreview": {
         "description": "Heading of the card showing how the presence will look. Rendered in uppercase."
@@ -1301,10 +1289,6 @@
     "settingsAboutLicences": "Lizenzen",
     "@settingsAboutLicences": {
         "description": "Row that opens the licence list, covering Sono and every dependency."
-    },
-    "settingsAboutKofiSubtitle": "Finanziert den Signierschlüssel und jede Menge Kaffee",
-    "@settingsAboutKofiSubtitle": {
-        "description": "Subtitle under the Ko-fi row."
     },
     "settingsAboutFooterBuilt": "Entwickelt von mathiiiiiis",
     "@settingsAboutFooterBuilt": {

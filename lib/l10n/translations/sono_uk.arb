@@ -702,10 +702,6 @@
     "@settingsLanguageHelpTranslate": {
         "description": "Row that opens the Weblate project where translations are contributed."
     },
-    "settingsLanguageHelpTranslateSubtitle": "Відкриває Weblate у вашому браузері",
-    "@settingsLanguageHelpTranslateSubtitle": {
-        "description": "Subtitle under the help translate row."
-    },
     "settingsPlaybackSectionTransitions": "Переходи",
     "@settingsPlaybackSectionTransitions": {
         "description": "Section label above gapless, crossfade and fade options on the playback subpage."
@@ -849,10 +845,6 @@
     "settingsDiscordOnlyWhilePlayingSubtitle": "Очищає стан активності після хвилини паузи",
     "@settingsDiscordOnlyWhilePlayingSubtitle": {
         "description": "Subtitle under the only while playing row."
-    },
-    "settingsDiscordNote": "Активність працює через сеанс без графічного інтерфейсу. Вона припиняється, як тільки ви від’єднуєтеся, і нічого не зберігається на сервері.",
-    "@settingsDiscordNote": {
-        "description": "Note explaining how the Discord connection works and that no data is kept remotely."
     },
     "settingsDiscordPreview": "Передперегляд",
     "@settingsDiscordPreview": {
@@ -1074,10 +1066,6 @@
     "@settingsAboutLicences": {
         "description": "Row that opens the licence list, covering Sono and every dependency."
     },
-    "settingsAboutKofiSubtitle": "Ці кошти покривають витрати на ключ підпису та море кави",
-    "@settingsAboutKofiSubtitle": {
-        "description": "Subtitle under the Ko-fi row."
-    },
     "settingsAboutFooterBuilt": "Створено mathiiiiiis",
     "@settingsAboutFooterBuilt": {
         "description": "First footer line on the about page. The name is a username and stays as is."
@@ -1249,10 +1237,6 @@
     "settingsEqualizerTitle": "Еквалайзер",
     "@settingsEqualizerTitle": {
         "description": "Title of the equalizer subpage and label of the toggle that switches the equalizer on and off. Shorter than the row label, which is 'Equalizer & effects'."
-    },
-    "settingsEqualizerEnableSubtitle": "Застосовано через ланцюжок фільтрів mpv",
-    "@settingsEqualizerEnableSubtitle": {
-        "description": "Subtitle under the equalizer toggle. mpv is the playback engine and should stay untranslated."
     },
     "settingsEqualizerSectionPreset": "Передустановка",
     "@settingsEqualizerSectionPreset": {

@@ -702,10 +702,6 @@
     "@settingsLanguageHelpTranslate": {
         "description": "Row that opens the Weblate project where translations are contributed."
     },
-    "settingsLanguageHelpTranslateSubtitle": "Адкрывае Weblate у вашым аглядальніку",
-    "@settingsLanguageHelpTranslateSubtitle": {
-        "description": "Subtitle under the help translate row."
-    },
     "settingsPlaybackSectionTransitions": "Пераходы",
     "@settingsPlaybackSectionTransitions": {
         "description": "Section label above gapless, crossfade and fade options on the playback subpage."
@@ -806,10 +802,6 @@
     "settingsEqualizerTitle": "Эквалайзэр",
     "@settingsEqualizerTitle": {
         "description": "Title of the equalizer subpage and label of the toggle that switches the equalizer on and off. Shorter than the row label, which is 'Equalizer & effects'."
-    },
-    "settingsEqualizerEnableSubtitle": "Прыменена праз ланцужок фільтраў mpv",
-    "@settingsEqualizerEnableSubtitle": {
-        "description": "Subtitle under the equalizer toggle. mpv is the playback engine and should stay untranslated."
     },
     "settingsEqualizerSectionPreset": "Набор наладаў",
     "@settingsEqualizerSectionPreset": {
@@ -1086,10 +1078,6 @@
     "@settingsDiscordOnlyWhilePlayingSubtitle": {
         "description": "Subtitle under the only while playing row."
     },
-    "settingsDiscordNote": "Прысутнасьць працуе праз сэанс безь інтэрфэйсу. Яна спыняецца адразу пасьля адлучэньня й на сэрвэры нічога не захоўваецца.",
-    "@settingsDiscordNote": {
-        "description": "Note explaining how the Discord connection works and that no data is kept remotely."
-    },
     "settingsDiscordPreview": "Перадпрагляд",
     "@settingsDiscordPreview": {
         "description": "Heading of the card showing how the presence will look. Rendered in uppercase."
@@ -1309,10 +1297,6 @@
     "settingsAboutLicences": "Ліцэнзыі",
     "@settingsAboutLicences": {
         "description": "Row that opens the licence list, covering Sono and every dependency."
-    },
-    "settingsAboutKofiSubtitle": "Аплата за подпіс аплікацыі й мора кавы",
-    "@settingsAboutKofiSubtitle": {
-        "description": "Subtitle under the Ko-fi row."
     },
     "settingsAboutFooterBuilt": "Створана mathiiiiiis",
     "@settingsAboutFooterBuilt": {

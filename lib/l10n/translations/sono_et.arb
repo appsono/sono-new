@@ -565,10 +565,6 @@
     "@settingsAboutLicences": {
         "description": "Row that opens the licence list, covering Sono and every dependency."
     },
-    "settingsAboutKofiSubtitle": "Aitab maksta allkirjastamisvõtme ja suure koguse kohvi eest",
-    "@settingsAboutKofiSubtitle": {
-        "description": "Subtitle under the Ko-fi row."
-    },
     "settingsAboutFooterBuilt": "Autoriks on mathiiiiiis",
     "@settingsAboutFooterBuilt": {
         "description": "First footer line on the about page. The name is a username and stays as is."
@@ -838,10 +834,6 @@
     "settingsLanguageHelpTranslate": "Aita Sono rakendust tõlkida",
     "@settingsLanguageHelpTranslate": {
         "description": "Row that opens the Weblate project where translations are contributed."
-    },
-    "settingsLanguageHelpTranslateSubtitle": "Ava Weblate oma veebibrauseris",
-    "@settingsLanguageHelpTranslateSubtitle": {
-        "description": "Subtitle under the help translate row."
     },
     "settingsPlaybackSectionTransitions": "Üleminekud",
     "@settingsPlaybackSectionTransitions": {
@@ -1265,10 +1257,6 @@
     "settingsAppearanceReduceMotionSubtitle": "Lülita välja edev graafika ja üleminekud",
     "@settingsAppearanceReduceMotionSubtitle": {
         "description": "Subtitle under the reduce motion row."
-    },
-    "settingsEqualizerEnableSubtitle": "Kehtib tervele mpv-filtriahelale",
-    "@settingsEqualizerEnableSubtitle": {
-        "description": "Subtitle under the equalizer toggle. mpv is the playback engine and should stay untranslated."
     },
     "settingsEqualizerSectionPreset": "Eelseadistused",
     "@settingsEqualizerSectionPreset": {
@@ -1773,10 +1761,6 @@
                 "type": "String"
             }
         }
-    },
-    "settingsDiscordNote": "Discordi olekuteade toimib liideseta sessiooni alusel. Ühenduse katkestamisel lõppeb ka teate kuvamine ja serverisse ei seadistata mitte midagi.",
-    "@settingsDiscordNote": {
-        "description": "Note explaining how the Discord connection works and that no data is kept remotely."
     },
     "settingsDiscordPreview": "Eelvaade",
     "@settingsDiscordPreview": {
