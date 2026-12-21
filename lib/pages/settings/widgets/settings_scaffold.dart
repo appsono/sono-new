@@ -13,6 +13,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:sono/db/database.dart';
+import 'package:sono/theme/sizing.dart';
 import 'package:sono/theme/tokens.dart';
 import 'package:sono/widgets/header.dart';
 import 'package:sono/widgets/mini_player.dart';
@@ -61,7 +62,7 @@ class SettingsScaffold extends StatelessWidget {
           Positioned(
             left: 12,
             right: 12,
-            bottom: SonoSizes.floatingBarBottom(context),
+            bottom: context.floatingBarBottom,
             child: SonoMiniPlayer(db: db, navBarVisible: false),
           ),
         ],

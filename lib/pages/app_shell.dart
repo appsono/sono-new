@@ -32,8 +32,7 @@ import 'package:sono/widgets/mini_player.dart';
 import 'package:sono/widgets/bottom_nav.dart';
 import 'package:sono/widgets/scan_pill.dart';
 
-import 'package:sono/theme/tokens.dart';
-
+import 'package:sono/theme/sizing.dart';
 import 'package:sono/utils/toast.dart';
 
 class AppShell extends ConsumerStatefulWidget {
@@ -145,21 +144,22 @@ class _AppShellState extends ConsumerState<AppShell>
 
   @override
   Widget build(BuildContext context) {
+    final sizing = context.sizing;
     return Scaffold(
       resizeToAvoidBottomInset: false,
       body: Stack(
         children: [
           widget.shell,
           Positioned(
-            top: MediaQuery.paddingOf(context).top + 8,
+            top: MediaQuery.paddingOf(context).top + sizing.space.s8,
             left: 0,
             right: 0,
             child: Center(child: SonoScanPill(progress: _scanner.progress)),
           ),
           Positioned(
-            left: 12,
-            right: 12,
-            bottom: SonoSizes.floatingBarBottom(context),
+            left: sizing.space.s12,
+            right: sizing.space.s12,
+            bottom: context.floatingBarBottom,
             child: StreamBuilder<Song?>(
               stream: AudioService.instance.currentSongStream,
               builder: (context, snap) {
@@ -170,7 +170,7 @@ class _AppShellState extends ConsumerState<AppShell>
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     SonoMiniPlayer(db: widget.db, navBarVisible: true),
-                    const SizedBox(height: 6),
+                    SizedBox(height: sizing.space.s6),
                     SonoNavBar(
                       selectedIndex: widget.shell.currentIndex,
                       onDestinationSelected: (i) {

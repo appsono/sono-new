@@ -16,6 +16,11 @@ import 'package:flutter/material.dart';
 
 extension SonoSizingContext on BuildContext {
   SonoSizing get sizing => Theme.of(this).extension<SonoSizing>()!;
+
+  double get floatingBarBottom =>
+      sizing.floatingBarBottom(MediaQuery.viewPaddingOf(this).bottom);
+  double get shellBarInset =>
+      sizing.shellBottomInset(MediaQuery.viewPaddingOf(this).bottom);
 }
 
 class SonoSizing extends ThemeExtension<SonoSizing> {
@@ -30,9 +35,15 @@ class SonoSizing extends ThemeExtension<SonoSizing> {
   double get playerHeight => 70 * scale;
   double get navBarRadius => 30 * scale;
   double get borderWidth => 1.5 * scale;
-  double get floatingBarBottom => 22 * scale;
-  double get shellBottomInset =>
-      playerHeight * 2 + floatingBarBottom + space.s16;
+  double get navItemWidth => 64 * scale;
+
+  double floatingBarBottom(double systemNav) {
+    final hasButtonNav = systemNav > 40;
+    return hasButtonNav ? systemNav + space.s8 : 22 * scale;
+  }
+
+  double shellBottomInset(double systemNav) =>
+      floatingBarBottom(systemNav) + playerHeight * 2 + space.s16;
 
   @override
   SonoSizing copyWith({double? scale}) =>

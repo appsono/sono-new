@@ -12,7 +12,7 @@ void main() {
     expect(s.headerHeight, SonoSizes.headerHeight);
     expect(s.navBarRadius, SonoSizes.navBarRadius);
     expect(s.borderWidth, SonoSizes.borderWidth);
-    expect(s.shellBottomInset, SonoSizes.playerHeight * 2 + 22 + 16);
+    expect(s.shellBottomInset(0), SonoSizes.playerHeight * 2 + 22 + 16);
     expect(s.radius.r8, SonoSizes.borderRadiusSm);
     expect(s.radius.r12, SonoSizes.borderRadius);
     expect(s.radius.r16, SonoSizes.borderRadiusLg);
@@ -28,7 +28,15 @@ void main() {
     expect(big.radius.r12, base.radius.r12 * 1.5);
     expect(big.icon.i24, base.icon.i24 * 1.5);
     expect(big.playerHeight, base.playerHeight * 1.5);
-    expect(big.shellBottomInset, base.shellBottomInset * 1.5);
+    expect(big.shellBottomInset(0), base.shellBottomInset(0) * 1.5);
+  });
+
+  test('floating bars clear a thee-button nav bar', () {
+    const s = SonoSizing();
+    expect(s.floatingBarBottom(0), 22);
+    expect(s.floatingBarBottom(24), 22);
+    expect(s.floatingBarBottom(48), 56);
+    expect(s.shellBottomInset(48), 56 + SonoSizes.playerHeight * 2 + 16);
   });
 
   test('lerp moves the scale', () {
