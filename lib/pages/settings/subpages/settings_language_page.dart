@@ -161,7 +161,6 @@ class _SettingsLanguagePageState extends State<SettingsLanguagePage> {
                           icon: IconsSheet.globusOutlined,
                           accent: c.primary,
                           label: l.settingsLanguageHelpTranslate,
-                          subtitle: l.settingsLanguageHelpTranslateSubtitle,
                           external: true,
                           onTap: () => launchUrl(
                             Uri.parse(_weblateUrl),

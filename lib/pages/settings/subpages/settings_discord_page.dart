@@ -169,7 +169,6 @@ class _SettingsDiscordPageState extends State<SettingsDiscordPage> {
 
     if (!_connected) {
       return SettingsGroup(
-        note: l.settingsDiscordNote,
         children: [
           SettingsActionRow(
             label: _busy
@@ -271,7 +270,6 @@ class _SettingsDiscordPageState extends State<SettingsDiscordPage> {
     final l = AppLocalizations.of(context);
 
     return SettingsGroup(
-      note: l.settingsDiscordNote,
       children: [
         SettingsRow(
           icon: IconsSheet.castOutlined,
