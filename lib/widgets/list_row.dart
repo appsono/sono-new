@@ -12,8 +12,8 @@
 
 import 'package:flutter/material.dart';
 
+import 'package:sono/theme/sizing.dart';
 import 'package:sono/theme/theme.dart';
-import 'package:sono/theme/tokens.dart';
 import 'package:sono/widgets/bouncy_tap.dart';
 import 'package:sono/widgets/cover_art.dart';
 import 'package:sono/theme/icons.dart';
@@ -33,8 +33,13 @@ class SonoListRow extends StatelessWidget {
   final VoidCallback? onLongPress;
   final VoidCallback? onMore;
 
-  static const double height = 74;
-  static const double coverSize = 56;
+  static const double _height = 74;
+  static const double _coverSize = 56;
+
+  static double heightOf(BuildContext context) =>
+      _height * context.sizing.scale;
+  static double coverSizeOf(BuildContext context) =>
+      _coverSize * context.sizing.scale;
 
   const SonoListRow({
     required this.coverPath,
@@ -52,13 +57,15 @@ class SonoListRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.sono;
+    final sizing = context.sizing;
+    final space = sizing.space;
 
     final content = Container(
-      height: height,
-      padding: const EdgeInsets.fromLTRB(9, 9, 12, 9),
+      height: heightOf(context),
+      padding: EdgeInsets.fromLTRB(space.s8, space.s8, space.s12, space.s8),
       decoration: BoxDecoration(
         color: c.bgContainer,
-        borderRadius: BorderRadius.circular(SonoSizes.borderRadiusLg),
+        borderRadius: BorderRadius.circular(sizing.radius.r16),
         border: Border.all(color: c.borderLight10),
       ),
       child: Row(
@@ -66,11 +73,11 @@ class SonoListRow extends StatelessWidget {
           leading ??
               SonoCoverArt(
                 path: coverPath,
-                size: coverSize,
+                size: coverSizeOf(context),
                 shape: coverShape,
                 bordered: true,
               ),
-          const SizedBox(width: 14),
+          SizedBox(width: space.s14),
           Expanded(
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
@@ -86,7 +93,7 @@ class SonoListRow extends StatelessWidget {
                   ),
                 ),
                 if (subtitle != null) ...[
-                  const SizedBox(height: 2),
+                  SizedBox(height: space.s2),
                   Text(
                     subtitle!,
                     maxLines: 1,
@@ -100,10 +107,10 @@ class SonoListRow extends StatelessWidget {
             ),
           ),
           if (onMore != null) ...[
-            const SizedBox(width: 4),
+            SizedBox(width: space.s4),
             SonoListRowMoreButton(onTap: onMore!),
           ] else if (trailing != null) ...[
-            const SizedBox(width: 8),
+            SizedBox(width: space.s8),
             trailing!,
           ],
         ],
@@ -126,19 +133,22 @@ class SonoListRowMoreButton extends StatelessWidget {
   final VoidCallback onTap;
   const SonoListRowMoreButton({required this.onTap, super.key});
 
+  static const double _width = 40;
+  static const double _circle = 32;
+
   @override
   Widget build(BuildContext context) {
     final c = context.sono;
+    final sizing = context.sizing;
     return GestureDetector(
       onTap: onTap,
       behavior: HitTestBehavior.opaque,
       child: SizedBox(
-        width: 40,
-        height: SonoListRow.height,
+        width: _width * sizing.scale,
+        height: SonoListRow.heightOf(context),
         child: Center(
-          child: SizedBox(
-            width: 32,
-            height: 32,
+          child: SizedBox.square(
+            dimension: _circle * sizing.scale,
             child: DecoratedBox(
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
@@ -146,7 +156,7 @@ class SonoListRowMoreButton extends StatelessWidget {
               ),
               child: Center(
                 child: SizedBox.square(
-                  dimension: 20,
+                  dimension: sizing.icon.i20,
                   child: IconsSheet.svg(
                     IconsSheet.moreOptionsVeticalFilled,
                     color: c.textSecondary,

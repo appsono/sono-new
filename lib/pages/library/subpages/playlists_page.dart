@@ -182,7 +182,7 @@ class _PlaylistRow extends StatelessWidget {
     final l = AppLocalizations.of(context);
 
     final content = Container(
-      height: SonoListRow.height,
+      height: SonoListRow.heightOf(context),
       padding: const EdgeInsets.fromLTRB(9, 9, 12, 9),
       decoration: BoxDecoration(
         color: c.bgContainer,
@@ -194,7 +194,7 @@ class _PlaylistRow extends StatelessWidget {
           SonoPlaylistCover(
             coverPath: playlist.coverPath,
             songPaths: songPaths,
-            size: SonoListRow.coverSize,
+            size: SonoListRow.coverSizeOf(context),
             bordered: true,
           ),
           const SizedBox(width: 14),

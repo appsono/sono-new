@@ -242,7 +242,7 @@ class _PlaylistDetailPageState extends State<PlaylistDetailPage> {
                   padding: const EdgeInsets.symmetric(horizontal: 12),
                   sliver: SliverReorderableList(
                     itemCount: songs.length,
-                    itemExtent: SonoListRow.height + 8,
+                    itemExtent: SonoListRow.heightOf(context) + 8,
                     onReorder: _reorder,
                     proxyDecorator: (child, _, _) =>
                         Material(color: Colors.transparent, child: child),

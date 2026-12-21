@@ -590,7 +590,7 @@ class _SearchPageState extends State<SearchPage> {
                           leading: SonoPlaylistCover(
                             coverPath: p.coverPath,
                             songPaths: _playlistCovers[p.id] ?? const [],
-                            size: SonoListRow.coverSize,
+                            size: SonoListRow.coverSizeOf(context),
                             bordered: true,
                           ),
                           title: p.name,
@@ -631,7 +631,7 @@ class _SearchPageState extends State<SearchPage> {
                           coverPath: '',
                           leading: SonoCardStackCover(
                             coverPath: g.firstPath,
-                            size: SonoListRow.coverSize - 10,
+                            size: SonoListRow.coverSizeOf(context) - 10,
                           ),
                           title: g.genre,
                           subtitle: l.commonSongsCount(g.count),

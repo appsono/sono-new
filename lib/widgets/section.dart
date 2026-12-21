@@ -14,36 +14,37 @@ import 'package:flutter/material.dart';
 
 import 'package:sono/l10n/localizations.dart';
 
+import 'package:sono/theme/sizing.dart';
 import 'package:sono/theme/theme.dart';
-import 'package:sono/theme/tokens.dart';
 import 'package:sono/theme/icons.dart';
 import 'package:sono/services/appearance_service.dart';
 
 const double _seeAllSize = 45;
-const double _seeAllLabelGap = 4;
 
 class SonoSection extends StatelessWidget {
   final String title;
   final TextStyle? titleStyle;
   final VoidCallback? onSeeAll;
   final double itemExtent;
-  final double spacing;
-  final EdgeInsetsGeometry padding;
+  final double? spacing;
+  final EdgeInsets? padding;
   final List<Widget> children;
 
   const SonoSection({
     required this.title,
+    required this.itemExtent,
     required this.children,
     this.titleStyle,
     this.onSeeAll,
-    this.itemExtent = 120,
-    this.spacing = 12,
-    this.padding = const EdgeInsets.symmetric(horizontal: 16),
+    this.spacing,
+    this.padding,
     super.key,
   });
 
   @override
   Widget build(BuildContext context) {
+    final space = context.sizing.space;
+    final padding = this.padding ?? EdgeInsets.symmetric(horizontal: space.s16);
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -54,17 +55,14 @@ class SonoSection extends StatelessWidget {
           onSeeAll: onSeeAll,
           padding: padding,
         ),
-        const SizedBox(height: 12),
+        SizedBox(height: space.s12),
         SizedBox(
           height: itemExtent,
           child: ListView.separated(
             scrollDirection: Axis.horizontal,
-            padding: EdgeInsets.only(
-              left: padding.resolve(TextDirection.ltr).left,
-              right: padding.resolve(TextDirection.ltr).right,
-            ),
+            padding: EdgeInsets.only(left: padding.left, right: padding.right),
             itemCount: children.length,
-            separatorBuilder: (_, _) => SizedBox(width: spacing),
+            separatorBuilder: (_, _) => SizedBox(width: spacing ?? space.s12),
             itemBuilder: (_, index) => children[index],
           ),
         ),
@@ -77,20 +75,21 @@ class SonoSectionHeader extends StatelessWidget {
   final String title;
   final TextStyle? titleStyle;
   final VoidCallback? onSeeAll;
-  final EdgeInsetsGeometry padding;
+  final EdgeInsets? padding;
 
   const SonoSectionHeader({
     required this.title,
     this.titleStyle,
     this.onSeeAll,
-    this.padding = const EdgeInsets.symmetric(horizontal: 16),
+    this.padding,
     super.key,
   });
 
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: padding,
+      padding:
+          padding ?? EdgeInsets.symmetric(horizontal: context.sizing.space.s16),
       child: Row(
         children: [
           Text(title, style: context.text.displaySmall!.merge(titleStyle)),
@@ -124,6 +123,8 @@ class SonoSeeAll extends StatelessWidget {
 
   Widget _build(BuildContext context, SeeAllStyle style) {
     final colors = context.sono;
+    final sizing = context.sizing;
+    final seeAllSize = _seeAllSize * sizing.scale;
     final l = AppLocalizations.of(context);
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final labelStyle = context.text.bodyMedium!.copyWith(
@@ -136,8 +137,8 @@ class SonoSeeAll extends StatelessWidget {
       SeeAllStyle.button => GestureDetector(
         onTap: onTap,
         child: Container(
-          width: _seeAllSize,
-          height: _seeAllSize,
+          width: seeAllSize,
+          height: seeAllSize,
           decoration: BoxDecoration(
             shape: BoxShape.circle,
             color: isDark ? colors.textLight : colors.textDark,
@@ -147,7 +148,7 @@ class SonoSeeAll extends StatelessWidget {
               quarterTurns: 2,
               child: IconsSheet.svg(
                 IconsSheet.backOutlined,
-                size: SonoSizes.iconSm,
+                size: sizing.icon.i18,
                 color: isDark ? colors.textDark : colors.textLight,
               ),
             ),
@@ -161,7 +162,7 @@ class SonoSeeAll extends StatelessWidget {
         behavior: HitTestBehavior.opaque,
         //keeps row height stable against 45px button
         child: ConstrainedBox(
-          constraints: const BoxConstraints(minHeight: _seeAllSize),
+          constraints: BoxConstraints(minHeight: seeAllSize),
           child: Center(child: Text(l.commonSeeAll, style: labelStyle)),
         ),
       ),
@@ -171,17 +172,17 @@ class SonoSeeAll extends StatelessWidget {
         onTap: onTap,
         behavior: HitTestBehavior.opaque,
         child: ConstrainedBox(
-          constraints: const BoxConstraints(minHeight: _seeAllSize),
+          constraints: BoxConstraints(minHeight: seeAllSize),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
               Flexible(child: Text(l.commonSeeAll, style: labelStyle)),
-              const SizedBox(width: _seeAllLabelGap),
+              SizedBox(width: sizing.space.s4),
               RotatedBox(
                 quarterTurns: 2,
                 child: IconsSheet.svg(
                   IconsSheet.backOutlined,
-                  size: SonoSizes.iconSm,
+                  size: sizing.icon.i18,
                   color: colors.textSecondary,
                 ),
               ),

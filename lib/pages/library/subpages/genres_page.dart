@@ -89,7 +89,7 @@ class _GenresPageState extends State<GenresPage> {
                         coverPath: '', //ignored when leading is provided
                         leading: SonoCardStackCover(
                           coverPath: g.firstPath,
-                          size: SonoListRow.coverSize - 10,
+                          size: SonoListRow.coverSizeOf(context) - 10,
                         ),
                         title: g.genre,
                         subtitle: l.commonSongsCount(g.count),
