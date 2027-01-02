@@ -22,10 +22,13 @@ class AppearanceService {
   static final AppearanceService instance = AppearanceService._();
 
   static const _homeTintKey = 'appearance.homeTint';
+  static const _colorFromArtKey = 'appearance.colorFromArt';
   static const _seeAllStyleKey = 'appearance.sectionSeeAllStyle';
 
   /// Wether the home header tint from current song is shown
   static final homeTintNotifier = ValueNotifier<bool>(true);
+
+  static final colorFromArtNotifier = ValueNotifier<bool>(true);
 
   /// How every section header draws its see all control
   static final seeAllStyleNotifier = ValueNotifier<SeeAllStyle>(
@@ -40,6 +43,9 @@ class AppearanceService {
     final raw = await _db?.getSetting(_homeTintKey);
     homeTintNotifier.value = raw != 'false';
 
+    final colorFromArt = await _db?.getSetting(_colorFromArtKey);
+    colorFromArtNotifier.value = colorFromArt != 'false';
+
     final style = await _db?.getSetting(_seeAllStyleKey);
     seeAllStyleNotifier.value = switch (style) {
       'text' => SeeAllStyle.text,
@@ -52,6 +58,11 @@ class AppearanceService {
   Future<void> setHomeTint(bool enabled) async {
     homeTintNotifier.value = enabled;
     await _db?.setSetting(_homeTintKey, enabled.toString());
+  }
+
+  Future<void> setColorFromArt(bool enabled) async {
+    colorFromArtNotifier.value = enabled;
+    await _db?.setSetting(_colorFromArtKey, enabled.toString());
   }
 
   /// Persist see all style and repaint every section header

@@ -31,6 +31,7 @@ class BackupExportService {
     'app.locale',
     'theme.mode',
     'appearance.homeTint',
+    'appearance.colorFromArt',
     'appearance.sectionSeeAllStyle',
     'library.albumGrouping',
     'scan.excludedPaths',

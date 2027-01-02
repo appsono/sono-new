@@ -60,7 +60,7 @@ class PlayerColors {
 
   static PlayerColors fromTheme(SonoColors c) => PlayerColors(
     background: c.bgPrimary,
-    surface: c.bgContainer,
+    surface: Color.alphaBlend(c.bgSurfaceHover, c.bgPrimary),
     accent: c.primary,
     progressBar: c.primary,
     onBackground: c.textPrimary,

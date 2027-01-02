@@ -70,12 +70,16 @@ class SettingsAppearancePage extends StatelessWidget {
                         onToggle: AppearanceService.instance.setHomeTint,
                       ),
                     ),
-                    SettingsRow(
-                      icon: IconsSheet.appearanceOutlined,
-                      accent: c.accentPurple,
-                      label: l.settingsAppearanceColourFromArt,
-                      subtitle: l.settingsAppearanceColourFromArtSubtitle,
-                      planned: true,
+                    ValueListenableBuilder<bool>(
+                      valueListenable: AppearanceService.colorFromArtNotifier,
+                      builder: (context, enabled, _) => SettingsRow(
+                        icon: IconsSheet.appearanceOutlined,
+                        accent: c.accentPurple,
+                        label: l.settingsAppearanceColourFromArt,
+                        subtitle: l.settingsAppearanceColourFromArtSubtitle,
+                        toggle: enabled,
+                        onToggle: AppearanceService.instance.setColorFromArt,
+                      ),
                     ),
                     SettingsRow(
                       icon: IconsSheet.castOutlined,

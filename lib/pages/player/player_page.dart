@@ -18,6 +18,7 @@ import 'package:sono/main.dart';
 import 'package:sono/db/database.dart';
 import 'package:sono/services/audio/audio_service.dart' as player;
 import 'package:sono/services/covers/cover_thumbs.dart';
+import 'package:sono/services/appearance_service.dart';
 import 'package:sono/services/theme_service.dart';
 import 'package:sono/theme/icons.dart';
 import 'package:sono/l10n/localizations.dart';
@@ -59,6 +60,7 @@ class _FullscreenPlayerState extends State<FullscreenPlayer>
   late final ValueNotifier<PlayerColors> _colorsNotifer = ValueNotifier(
     PlayerColors.fallback,
   );
+  final bool _colorFromArt = AppearanceService.colorFromArtNotifier.value;
   bool _liked = false;
 
   StreamSubscription<Song?>? _songSub;
@@ -140,7 +142,7 @@ class _FullscreenPlayerState extends State<FullscreenPlayer>
   }
 
   void _onThemeChanged() {
-    if (!mounted || _lastSongId != null) return;
+    if (!mounted || (_colorFromArt && _lastSongId != null)) return;
     setState(() {
       _prevColors = _colors;
       _colors = PlayerColors.fallback;
@@ -149,6 +151,7 @@ class _FullscreenPlayerState extends State<FullscreenPlayer>
   }
 
   PlayerColors? _warmColors() {
+    if (!_colorFromArt) return null;
     final song = player.AudioService.instance.currentSong;
     if (song == null) return null;
     final bytes = CoverThumbs.peek(song.path);
@@ -173,6 +176,8 @@ class _FullscreenPlayerState extends State<FullscreenPlayer>
     if (_sheetController != null) {
       unawaited(_syncSheetContent(song));
     }
+
+    if (!_colorFromArt) return;
 
     try {
       final bytes = await CoverThumbs.get(song.path);
