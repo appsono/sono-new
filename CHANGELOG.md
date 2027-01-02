@@ -7,10 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Added a switch to turn off the cover colours in the fullscreen player
+
 ### Changed
 
 - Removed the subtitles under the equalizer toggle, the help translate row,
   the support row and the note on the Discord presence page
+
+### Fixed
+
+- Fixed the buttons in the fullscreen player blending into the background in
+  light mode
 
 ## [0.13.3+19] - 2026-12-19
 

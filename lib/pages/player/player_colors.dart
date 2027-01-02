@@ -1,4 +1,4 @@
-// Copyright (C) 2026 mathiiiiiis
+// Copyright (C) 2026-2027 mathiiiiiis
 //
 // This program is free software: you can redistribute it and/or modify
 // it under the terms of the GNU General Public License as published by
@@ -60,7 +60,7 @@ class PlayerColors {
 
   static PlayerColors fromTheme(SonoColors c) => PlayerColors(
     background: c.bgPrimary,
-    surface: c.bgContainer,
+    surface: Color.alphaBlend(c.bgSurfaceHover, c.bgPrimary),
     accent: c.primary,
     progressBar: c.primary,
     onBackground: c.textPrimary,

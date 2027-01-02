@@ -1,4 +1,4 @@
-// Copyright (C) 2026 mathiiiiiis
+// Copyright (C) 2026-2027 mathiiiiiis
 //
 // This program is free software: you can redistribute it and/or modify
 // it under the terms of the GNU General Public License as published by
@@ -70,12 +70,16 @@ class SettingsAppearancePage extends StatelessWidget {
                         onToggle: AppearanceService.instance.setHomeTint,
                       ),
                     ),
-                    SettingsRow(
-                      icon: IconsSheet.appearanceOutlined,
-                      accent: c.accentPurple,
-                      label: l.settingsAppearanceColourFromArt,
-                      subtitle: l.settingsAppearanceColourFromArtSubtitle,
-                      planned: true,
+                    ValueListenableBuilder<bool>(
+                      valueListenable: AppearanceService.colorFromArtNotifier,
+                      builder: (context, enabled, _) => SettingsRow(
+                        icon: IconsSheet.appearanceOutlined,
+                        accent: c.accentPurple,
+                        label: l.settingsAppearanceColourFromArt,
+                        subtitle: l.settingsAppearanceColourFromArtSubtitle,
+                        toggle: enabled,
+                        onToggle: AppearanceService.instance.setColorFromArt,
+                      ),
                     ),
                     SettingsRow(
                       icon: IconsSheet.castOutlined,
