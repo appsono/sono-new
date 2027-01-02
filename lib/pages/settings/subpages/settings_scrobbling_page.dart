@@ -17,7 +17,6 @@ import 'package:sono/l10n/localizations.dart';
 import 'package:sono/db/database.dart';
 import 'package:sono/theme/icons.dart';
 import 'package:sono/theme/theme.dart';
-import 'package:sono/theme/tokens.dart';
 import 'package:sono/widgets/header.dart';
 
 import 'package:sono/services/scrobble/account/account.dart';
@@ -248,9 +247,7 @@ class _SettingsScrobblingPageState extends State<SettingsScrobblingPage> {
               Expanded(
                 child: Text(
                   l.settingsScrobblingScrobble,
-                  style: TextStyle(
-                    fontFamily: SonoFonts.primary,
-                    fontSize: 14.5,
+                  style: context.text.bodyMedium!.copyWith(
                     color: c.textPrimary,
                   ),
                 ),
@@ -272,9 +269,7 @@ class _SettingsScrobblingPageState extends State<SettingsScrobblingPage> {
                 rejected
                     ? l.settingsScrobblingSessionExpired
                     : l.settingsScrobblingLoggedInAs(account.username),
-                style: TextStyle(
-                  fontFamily: SonoFonts.primary,
-                  fontSize: 13,
+                style: context.text.bodySmall!.copyWith(
                   height: 1.5,
                   color: rejected ? danger : c.textSecondary,
                 ),
@@ -327,9 +322,7 @@ class _SettingsScrobblingPageState extends State<SettingsScrobblingPage> {
         children: [
           Text(
             _awaitingError ?? l.settingsScrobblingWaiting,
-            style: TextStyle(
-              fontFamily: SonoFonts.primary,
-              fontSize: 13,
+            style: context.text.bodySmall!.copyWith(
               height: 1.5,
               color: _awaitingError == null ? c.textSecondary : c.errorText,
             ),

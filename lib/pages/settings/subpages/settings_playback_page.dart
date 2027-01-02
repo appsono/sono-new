@@ -11,10 +11,13 @@
 // GNU General Public License for more details.
 
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import 'package:sono/l10n/localizations.dart';
 
 import 'package:sono/db/database.dart';
+import 'package:sono/pages/settings/settings_search.dart';
+import 'package:sono/router/routes.dart';
 import 'package:sono/services/audio/audio_service.dart' as sono;
 import 'package:sono/services/audio/sleep_timer_service.dart';
 import 'package:sono/services/audio/audio_effects_service.dart';
@@ -26,9 +29,6 @@ import 'package:sono/pages/settings/widgets/settings_group.dart';
 import 'package:sono/pages/settings/widgets/settings_row.dart';
 import 'package:sono/pages/settings/widgets/settings_scaffold.dart';
 import 'package:sono/pages/settings/widgets/settings_sleep_timer_sheet.dart';
-
-import 'package:sono/pages/settings/subpages/settings_equalizer_page.dart';
-import 'package:sono/pages/settings/subpages/settings_normalisation_page.dart';
 
 /// Playback subpage
 class SettingsPlaybackPage extends StatefulWidget {
@@ -138,10 +138,9 @@ class _SettingsPlaybackPageState extends State<SettingsPlaybackPage> {
                       label: l.settingsEqualizer,
                       value: eqSummary(l),
                       onTap: () async {
-                        await Navigator.of(context).push(
-                          MaterialPageRoute(
-                            builder: (_) =>
-                                SettingsEqualizerPage(db: widget.db),
+                        await context.push(
+                          SonoRoutes.settingsSection(
+                            SettingsDestination.equalizer,
                           ),
                         );
                         if (mounted) setState(() {});
@@ -153,10 +152,9 @@ class _SettingsPlaybackPageState extends State<SettingsPlaybackPage> {
                       label: l.settingsPlaybackNormalisation,
                       value: _normalisationValue(l),
                       onTap: () async {
-                        await Navigator.of(context).push(
-                          MaterialPageRoute(
-                            builder: (_) =>
-                                SettingsNormalisationPage(db: widget.db),
+                        await context.push(
+                          SonoRoutes.settingsSection(
+                            SettingsDestination.normalisation,
                           ),
                         );
                         if (mounted) setState(() {});

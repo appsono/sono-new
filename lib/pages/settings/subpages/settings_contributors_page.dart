@@ -162,9 +162,8 @@ class _SettingsContributorsPageState extends State<SettingsContributorsPage> {
                   Text(
                     entries[i].key,
                     textAlign: TextAlign.center,
-                    style: TextStyle(
+                    style: context.text.bodySmall!.copyWith(
                       fontFamily: SonoFonts.heading,
-                      fontSize: 13.5,
                       fontWeight: FontWeight.w600,
                       color: c.textPrimary,
                     ),
@@ -242,9 +241,7 @@ class _PersonTile extends StatelessWidget {
               textAlign: TextAlign.center,
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                fontFamily: SonoFonts.primary,
-                fontSize: 11,
+              style: context.text.labelMedium!.copyWith(
                 height: 1.3,
                 color: c.textSecondary,
               ),
@@ -285,9 +282,7 @@ class _PlaceholderTile extends StatelessWidget {
               textAlign: TextAlign.center,
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                fontFamily: SonoFonts.primary,
-                fontSize: 11,
+              style: context.text.labelMedium!.copyWith(
                 height: 1.3,
                 color: c.textPlaceholder,
               ),
@@ -334,9 +329,7 @@ class _PersonRow extends StatelessWidget {
                     name,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontFamily: SonoFonts.heading,
-                      fontSize: 16,
+                    style: context.text.titleLarge!.copyWith(
                       fontWeight: FontWeight.w600,
                       color: c.textPrimary,
                     ),
@@ -346,9 +339,7 @@ class _PersonRow extends StatelessWidget {
                     subtitle,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontFamily: SonoFonts.primary,
-                      fontSize: 12.5,
+                    style: context.text.labelLarge!.copyWith(
                       color: c.textSecondary,
                     ),
                   ),

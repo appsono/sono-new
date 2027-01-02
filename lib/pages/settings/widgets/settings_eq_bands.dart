@@ -14,7 +14,6 @@ import 'package:flutter/material.dart';
 
 import 'package:sono/services/audio/audio_effects_service.dart';
 import 'package:sono/theme/theme.dart';
-import 'package:sono/theme/tokens.dart';
 
 // ==== layout constants ====
 const double _slotHeight = 150;
@@ -78,9 +77,7 @@ class SettingsEqBands extends StatelessWidget {
                   const SizedBox(height: 8),
                   Text(
                     eqBands[i].label,
-                    style: TextStyle(
-                      fontFamily: SonoFonts.primary,
-                      fontSize: 9.5,
+                    style: context.text.labelSmall!.copyWith(
                       letterSpacing: 0.2,
                       color: c.textTertiary,
                     ),
@@ -88,9 +85,7 @@ class SettingsEqBands extends StatelessWidget {
                   const SizedBox(height: 2),
                   Text(
                     _format(gains[i]),
-                    style: TextStyle(
-                      fontFamily: SonoFonts.primary,
-                      fontSize: 10,
+                    style: context.text.labelSmall!.copyWith(
                       color: c.textSecondary,
                       fontFeatures: const [FontFeature.tabularFigures()],
                     ),

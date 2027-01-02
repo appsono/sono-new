@@ -60,9 +60,8 @@ class SonoLibraryCards extends StatelessWidget {
             const Spacer(),
             Text(
               title,
-              style: theme.textTheme.titleLarge?.copyWith(
+              style: theme.textTheme.headlineLarge!.copyWith(
                 height: 1.1,
-                fontSize: 21,
                 fontWeight: FontWeight.w600,
               ),
               maxLines: 2,
@@ -73,9 +72,7 @@ class SonoLibraryCards extends StatelessWidget {
               const SizedBox(height: 2),
               Text(
                 subtitle!,
-                style: TextStyle(
-                  fontFamily: SonoFonts.primary,
-                  fontSize: 12,
+                style: context.text.labelLarge!.copyWith(
                   fontWeight: FontWeight.w500,
                   color: c.textSecondary,
                 ),

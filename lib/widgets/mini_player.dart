@@ -12,27 +12,32 @@
 
 import 'dart:typed_data';
 import 'dart:ui' as ui;
-import 'package:flutter/material.dart';
-import 'package:sono/pages/player/player_page.dart';
 
+import 'package:flutter/material.dart';
+
+import 'package:sono/pages/player/player_page.dart';
 import 'package:sono/services/audio/audio_service.dart';
 import 'package:sono/services/covers/cover_thumbs.dart';
 import 'package:sono/db/database.dart';
+import 'package:sono/theme/sizing.dart';
 import 'package:sono/widgets/cover_art.dart';
 import 'package:sono/widgets/marquee_text.dart';
 import 'package:sono/theme/theme.dart';
 import 'package:sono/theme/tokens.dart';
 import 'package:sono/theme/icons.dart';
 
+const double _height = 72;
+const double _borderWidth = 2;
+const double _coverSize = 54;
+const double _buttonSize = 36;
+
 class SonoMiniPlayer extends StatelessWidget {
   final SonoDatabase db;
   final bool navBarVisible;
-  final double borderRadius;
 
   const SonoMiniPlayer({
     required this.db,
     this.navBarVisible = true,
-    this.borderRadius = SonoSizes.navBarRadius,
     super.key,
   });
 
@@ -49,11 +54,7 @@ class SonoMiniPlayer extends StatelessWidget {
 
         return GestureDetector(
           onTap: () => _openPlayer(context),
-          child: _MiniPlayerContent(
-            song: song,
-            navBarVisible: navBarVisible,
-            borderRadius: borderRadius,
-          ),
+          child: _MiniPlayerContent(song: song, navBarVisible: navBarVisible),
         );
       },
     );
@@ -84,14 +85,8 @@ class SonoMiniPlayer extends StatelessWidget {
 class _MiniPlayerContent extends StatefulWidget {
   final Song song;
   final bool navBarVisible;
-  final double borderRadius;
-  final innerRadius = SonoSizes.borderRadiusSm;
 
-  const _MiniPlayerContent({
-    required this.song,
-    required this.navBarVisible,
-    required this.borderRadius,
-  });
+  const _MiniPlayerContent({required this.song, required this.navBarVisible});
 
   @override
   State<_MiniPlayerContent> createState() => _MiniPlayerContentState();
@@ -130,36 +125,32 @@ class _MiniPlayerContentState extends State<_MiniPlayerContent> {
   @override
   Widget build(BuildContext context) {
     final colors = context.sono;
+    final sizing = context.sizing;
     final audio = AudioService.instance;
 
+    final outer = Radius.circular(sizing.navBarRadius);
+    final inner = Radius.circular(sizing.radius.r8);
     final radius = widget.navBarVisible
         ? BorderRadius.only(
-            topLeft: Radius.circular(widget.borderRadius),
-            topRight: Radius.circular(widget.borderRadius),
-            bottomLeft: Radius.circular(widget.innerRadius),
-            bottomRight: Radius.circular(widget.innerRadius),
+            topLeft: outer,
+            topRight: outer,
+            bottomLeft: inner,
+            bottomRight: inner,
           )
-        : BorderRadius.circular(widget.borderRadius);
+        : BorderRadius.all(outer);
 
-    final innerRadius = widget.navBarVisible
-        ? BorderRadius.only(
-            topLeft: Radius.circular(widget.borderRadius - 2),
-            topRight: Radius.circular(widget.borderRadius - 2),
-            bottomLeft: Radius.circular(widget.innerRadius - 2),
-            bottomRight: Radius.circular(widget.innerRadius - 2),
-          )
-        : BorderRadius.circular(widget.borderRadius - 2);
+    final onCover = _coverLoaded && _coverBytes != null;
 
     return Container(
-      height: 72,
+      height: _height * sizing.scale,
       decoration: BoxDecoration(
         color: colors.bgNav,
         borderRadius: radius,
-        border: Border.all(color: colors.borderLight10, width: 2),
+        border: Border.all(color: colors.borderLight10, width: _borderWidth),
         boxShadow: SonoShadows.miniPlayer(Theme.of(context).brightness),
       ),
       child: ClipRRect(
-        borderRadius: innerRadius,
+        borderRadius: radius - BorderRadius.circular(_borderWidth),
         child: Container(
           height: 72,
           color: colors.bgNav,
@@ -167,12 +158,11 @@ class _MiniPlayerContentState extends State<_MiniPlayerContent> {
             fit: StackFit.expand,
             children: [
               //blurred cover bg
-              if (_coverLoaded && _coverBytes != null)
-                _BlurredCoverBg(coverBytes: _coverBytes!),
+              if (onCover) _BlurredCoverBg(coverBytes: _coverBytes!),
 
               //content row
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 8),
+                padding: EdgeInsets.symmetric(horizontal: sizing.space.s8),
                 child: Center(
                   child: StreamBuilder<bool>(
                     stream: audio.playingStream,
@@ -186,11 +176,11 @@ class _MiniPlayerContentState extends State<_MiniPlayerContent> {
                             key: ValueKey(widget.song.path),
                             path: widget.song.path,
                             coverBytes: _coverBytes,
-                            size: 54,
+                            size: _coverSize * sizing.scale,
                             shape: CoverShape.circle,
                             spinning: playing,
                           ),
-                          const SizedBox(width: 10),
+                          SizedBox(width: sizing.space.s10),
 
                           //title + artist
                           Expanded(
@@ -203,30 +193,29 @@ class _MiniPlayerContentState extends State<_MiniPlayerContent> {
                                     'Unknown Artist';
                                 return SonoMarqueeText(
                                   title: widget.song.title,
-                                  titleStyle: TextStyle(
-                                    fontFamily: SonoFonts.heading,
-                                    fontSize: 14,
+                                  titleStyle: context.text.titleSmall!.copyWith(
                                     fontWeight: FontWeight.w600,
-                                    color: (_coverLoaded && _coverBytes != null)
+                                    color: onCover
                                         ? Colors.white
                                         : colors.textPrimary,
                                   ),
                                   subtitle: artistName,
-                                  subtitleStyle: TextStyle(
-                                    fontFamily: SonoFonts.primary,
-                                    fontSize: 12,
-                                    color: (_coverLoaded && _coverBytes != null)
-                                        ? Colors.white.withValues(alpha: 0.6)
-                                        : colors.textSecondary,
-                                  ),
+                                  subtitleStyle: context.text.labelLarge!
+                                      .copyWith(
+                                        color: onCover
+                                            ? Colors.white.withValues(
+                                                alpha: 0.6,
+                                              )
+                                            : colors.textSecondary,
+                                      ),
                                 );
                               },
                             ),
                           ),
-                          const SizedBox(width: 8),
+                          SizedBox(width: sizing.space.s8),
 
                           //controls pill
-                          _ControlsPill(borderRadius: widget.borderRadius),
+                          _ControlsPill(),
                         ],
                       );
                     },
@@ -362,25 +351,28 @@ class _AdaptiveOverlayState extends State<_AdaptiveOverlay> {
 /// ===========================
 
 class _ControlsPill extends StatelessWidget {
-  final double borderRadius;
-
-  const _ControlsPill({required this.borderRadius});
+  const _ControlsPill();
 
   @override
   Widget build(BuildContext context) {
     final colors = context.sono;
+    final sizing = context.sizing;
     final audio = AudioService.instance;
 
-    //pill radius: follows mini player radius but smaller
-    final pillRadius = (borderRadius * 0.6).clamp(12.0, 24.0);
+    final iconSize = sizing.icon.i20;
+    final buttonSize = _buttonSize * sizing.scale;
+    final buttonBox = BoxConstraints(
+      minWidth: buttonSize,
+      minHeight: buttonSize,
+    );
 
     return Container(
       decoration: BoxDecoration(
         color: colors.bgNav,
-        borderRadius: BorderRadius.circular(pillRadius),
-        border: Border.all(color: colors.borderLight10, width: 2),
+        borderRadius: BorderRadius.circular(sizing.navBarRadius * 0.6),
+        border: Border.all(color: colors.borderLight10, width: _borderWidth),
       ),
-      padding: const EdgeInsets.symmetric(horizontal: 4),
+      padding: EdgeInsets.symmetric(horizontal: sizing.space.s4),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -388,12 +380,12 @@ class _ControlsPill extends StatelessWidget {
           IconButton(
             icon: IconsSheet.svg(
               IconsSheet.skipPreviousFilled,
-              size: 21,
+              size: iconSize,
               color: colors.textPrimary,
             ),
             onPressed: audio.skipPrevious,
             padding: EdgeInsets.zero,
-            constraints: const BoxConstraints(minWidth: 36, minHeight: 36),
+            constraints: buttonBox,
           ),
 
           //play / pause
@@ -404,12 +396,12 @@ class _ControlsPill extends StatelessWidget {
               return IconButton(
                 icon: IconsSheet.svg(
                   playing ? IconsSheet.pauseFilled : IconsSheet.playFilled,
-                  size: 21,
+                  size: iconSize,
                   color: colors.textPrimary,
                 ),
                 onPressed: audio.playOrPause,
                 padding: EdgeInsets.zero,
-                constraints: const BoxConstraints(minWidth: 36, minHeight: 36),
+                constraints: buttonBox,
               );
             },
           ),
@@ -418,12 +410,12 @@ class _ControlsPill extends StatelessWidget {
           IconButton(
             icon: IconsSheet.svg(
               IconsSheet.skipNextFilled,
-              size: 21,
+              size: iconSize,
               color: colors.textPrimary,
             ),
             onPressed: audio.skipNext,
             padding: EdgeInsets.zero,
-            constraints: const BoxConstraints(minWidth: 36, minHeight: 36),
+            constraints: buttonBox,
           ),
         ],
       ),

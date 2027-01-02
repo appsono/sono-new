@@ -60,9 +60,7 @@ class _StartupErrorPage extends StatelessWidget {
           children: [
             Text(
               "Sono couldn't start >_<",
-              style: TextStyle(
-                fontFamily: SonoFonts.heading,
-                fontSize: 22,
+              style: context.text.headlineLarge!.copyWith(
                 color: colors.textPrimary,
               ),
             ),
@@ -85,7 +83,9 @@ class _StartupErrorPage extends StatelessWidget {
             const SizedBox(height: 24),
             SelectableText(
               details,
-              style: TextStyle(fontSize: 12, color: colors.textSecondary),
+              style: context.text.labelLarge!.copyWith(
+                color: colors.textSecondary,
+              ),
             ),
           ],
         ),

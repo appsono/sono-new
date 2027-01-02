@@ -14,6 +14,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 import 'package:sono/l10n/localizations.dart';
+import 'package:sono/theme/sizing.dart';
 
 import 'package:sono/theme/theme.dart';
 import 'package:sono/theme/tokens.dart';
@@ -23,14 +24,11 @@ class SonoNavBar extends StatelessWidget {
   final int selectedIndex;
   final ValueChanged<int> onDestinationSelected;
   final bool miniPlayerVisible;
-  final double borderRadius;
-  final innerRadius = SonoSizes.borderRadiusSm;
 
   const SonoNavBar({
     required this.selectedIndex,
     required this.onDestinationSelected,
     this.miniPlayerVisible = false,
-    this.borderRadius = SonoSizes.navBarRadius,
     super.key,
   });
 
@@ -62,16 +60,19 @@ class SonoNavBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.sono;
+    final sizing = context.sizing;
     final l = AppLocalizations.of(context);
 
+    final inner = Radius.circular(sizing.radius.r8);
+    final outer = Radius.circular(sizing.navBarRadius);
     final radius = miniPlayerVisible
         ? BorderRadius.only(
-            topLeft: Radius.circular(innerRadius),
-            topRight: Radius.circular(innerRadius),
-            bottomLeft: Radius.circular(borderRadius),
-            bottomRight: Radius.circular(borderRadius),
+            topLeft: inner,
+            topRight: inner,
+            bottomLeft: outer,
+            bottomRight: outer,
           )
-        : BorderRadius.circular(borderRadius);
+        : BorderRadius.all(outer);
 
     return Container(
       decoration: BoxDecoration(
@@ -80,7 +81,7 @@ class SonoNavBar extends StatelessWidget {
         border: Border.all(color: colors.borderLight10, width: 2),
         boxShadow: SonoShadows.navBar(Theme.of(context).brightness),
       ),
-      padding: const EdgeInsets.only(top: 12, bottom: 12),
+      padding: EdgeInsets.symmetric(vertical: sizing.space.s12),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceAround,
         children: List.generate(_items.length, (i) {
@@ -106,6 +107,8 @@ class _NavItem {
   const _NavItem({required this.icon, required this.iconFilled});
 }
 
+const double _labelMaxWidth = 120;
+
 class _NavBarItem extends StatelessWidget {
   final String icon;
   final String iconFilled;
@@ -124,36 +127,35 @@ class _NavBarItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.sono;
+    final sizing = context.sizing;
     final color = selected ? colors.textPrimary : colors.textSecondary;
 
     return GestureDetector(
       onTap: onTap,
       behavior: HitTestBehavior.opaque,
       child: SizedBox(
-        width: 64,
+        width: sizing.navItemWidth,
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             SvgPicture.asset(
               selected ? iconFilled : icon,
-              width: 24,
-              height: 24,
+              width: sizing.icon.i24,
+              height: sizing.icon.i24,
               colorFilter: ColorFilter.mode(color, BlendMode.srcIn),
             ),
-            const SizedBox(height: 4),
+            SizedBox(height: sizing.space.s4),
             SizedBox(
-              height: 16,
+              height: sizing.space.s16,
               child: OverflowBox(
-                maxWidth: 120,
+                maxWidth: _labelMaxWidth * sizing.scale,
                 alignment: Alignment.center,
                 child: Text(
                   label,
                   maxLines: 1,
                   softWrap: false,
                   textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontFamily: SonoFonts.primary,
-                    fontSize: 11,
+                  style: context.text.labelMedium!.copyWith(
                     fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
                     color: color,
                   ),

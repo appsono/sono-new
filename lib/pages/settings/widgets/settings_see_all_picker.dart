@@ -30,12 +30,6 @@ const double _cardPadding = 9;
 const double _controlGap = 8;
 const double _seeAllArrowGap = 4;
 
-const TextStyle _measureStyle = TextStyle(
-  fontFamily: SonoFonts.primary,
-  fontSize: 14,
-  fontWeight: FontWeight.w600,
-);
-
 /// ==== picker ====
 /// Three card picker for section header see all control
 ///
@@ -48,7 +42,10 @@ class SettingsSeeAllPicker extends StatelessWidget {
     final inner = card - _cardPadding * 2;
 
     final label = TextPainter(
-      text: TextSpan(text: seeAll, style: _measureStyle),
+      text: TextSpan(
+        text: seeAll,
+        style: context.text.bodyMedium!.copyWith(fontWeight: FontWeight.w600),
+      ),
       textDirection: Directionality.of(context),
       textScaler: TextScaler.noScaling,
     )..layout();
@@ -176,9 +173,7 @@ class _StyleCard extends StatelessWidget {
         Text(
           label,
           textAlign: TextAlign.center,
-          style: TextStyle(
-            fontFamily: SonoFonts.primary,
-            fontSize: 12.5,
+          style: context.text.labelLarge!.copyWith(
             color: selected ? c.textPrimary : c.textSecondary,
           ),
         ),

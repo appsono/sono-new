@@ -11,6 +11,7 @@
 // GNU General Public License for more details.
 
 import 'package:flutter/material.dart';
+import 'package:sono/theme/theme.dart';
 import 'package:sono/widgets/cover_art.dart';
 
 class SonoMediaCard extends StatefulWidget {
@@ -80,7 +81,11 @@ class _SonoMediaCardState extends State<SonoMediaCard> {
               widget.title,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: widget.titleStyle ?? Theme.of(context).textTheme.bodySmall,
+              style:
+                  widget.titleStyle ??
+                  context.text.labelLarge!.copyWith(
+                    color: context.sono.textTertiary,
+                  ),
             ),
             if (widget.subtitle != null)
               Text(
@@ -89,7 +94,9 @@ class _SonoMediaCardState extends State<SonoMediaCard> {
                 overflow: TextOverflow.ellipsis,
                 style:
                     widget.subtitleStyle ??
-                    Theme.of(context).textTheme.labelSmall,
+                    context.text.labelMedium!.copyWith(
+                      color: context.sono.textTertiary,
+                    ),
               ),
           ],
         ),

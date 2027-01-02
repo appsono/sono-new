@@ -27,11 +27,8 @@ const double _iconGap = 8;
 const int _maxLabelLines = 2;
 
 //shared by buttons and by measuring pass, so both agree
-const TextStyle _kActionLabelStyle = TextStyle(
-  fontFamily: SonoFonts.primary,
-  fontSize: 15,
-  fontWeight: FontWeight.w500,
-);
+TextStyle _actionLabelStyle(BuildContext context) =>
+    context.text.bodyLarge!.copyWith(fontWeight: FontWeight.w500);
 
 class SonoHomeActions extends StatelessWidget {
   final VoidCallback? onShuffleAll;
@@ -42,7 +39,7 @@ class SonoHomeActions extends StatelessWidget {
   //natural single line width of a label
   double _labelWidth(BuildContext context, String label) {
     return (TextPainter(
-      text: TextSpan(text: label, style: _kActionLabelStyle),
+      text: TextSpan(text: label, style: _actionLabelStyle(context)),
       maxLines: 1,
       textDirection: Directionality.of(context),
       textScaler: TextScaler.noScaling,
@@ -55,7 +52,7 @@ class SonoHomeActions extends StatelessWidget {
 
   double _rowHeight(BuildContext context, String label, double textWidth) {
     final painter = TextPainter(
-      text: TextSpan(text: label, style: _kActionLabelStyle),
+      text: TextSpan(text: label, style: _actionLabelStyle(context)),
       maxLines: _maxLabelLines,
       textDirection: Directionality.of(context),
       textScaler: TextScaler.noScaling,
@@ -183,7 +180,7 @@ class _ActionButton extends StatelessWidget {
                   child: Text(
                     label,
                     maxLines: _maxLabelLines,
-                    style: _kActionLabelStyle.copyWith(color: fgColor),
+                    style: _actionLabelStyle(context).copyWith(color: fgColor),
                   ),
                 ),
               ],

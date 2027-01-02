@@ -26,6 +26,7 @@ enum SettingsDestination {
   appearance,
   language,
   playback,
+  normalisation,
   equalizer,
   library,
   discord,
@@ -49,6 +50,7 @@ List<SettingsSearchEntry> settingsSearchIndex(AppLocalizations l) {
   const appearance = SettingsDestination.appearance;
   const language = SettingsDestination.language;
   const playback = SettingsDestination.playback;
+  const normalisation = SettingsDestination.normalisation;
   const equalizer = SettingsDestination.equalizer;
   const library = SettingsDestination.library;
   const discord = SettingsDestination.discord;
@@ -70,6 +72,8 @@ List<SettingsSearchEntry> settingsSearchIndex(AppLocalizations l) {
     SettingsSearchEntry(l.settingsAppearanceReduceMotion, appearance),
     SettingsSearchEntry(l.settingsAppearanceGridDensity, appearance),
     SettingsSearchEntry(l.settingsAppearanceTrackNumbers, appearance),
+    SettingsSearchEntry(l.settingsAppearanceHomeTint, appearance),
+    SettingsSearchEntry(l.settingsAppearanceSeeAll, appearance),
 
     SettingsSearchEntry(l.settingsLanguage, language),
     SettingsSearchEntry(l.settingsLanguageHelpTranslate, language),
@@ -78,11 +82,17 @@ List<SettingsSearchEntry> settingsSearchIndex(AppLocalizations l) {
     SettingsSearchEntry(l.settingsPlaybackGapless, playback),
     SettingsSearchEntry(l.settingsPlaybackCrossfade, playback),
     SettingsSearchEntry(l.settingsPlaybackFadeOnPause, playback),
-    SettingsSearchEntry(l.settingsPlaybackNormalisation, playback),
     SettingsSearchEntry(l.settingsPlaybackVolume, playback),
     SettingsSearchEntry(l.settingsPlaybackSectionTransitions, playback),
     SettingsSearchEntry(l.settingsPlaybackResumeOnConnect, playback),
     SettingsSearchEntry(l.settingsPlaybackPauseOnDisconnect, playback),
+    SettingsSearchEntry(l.settingsPlaybackSleepTimer, playback),
+
+    SettingsSearchEntry(l.settingsPlaybackNormalisation, normalisation),
+    SettingsSearchEntry(l.settingsNormalisationTrack, normalisation),
+    SettingsSearchEntry(l.settingsNormalisationAlbum, normalisation),
+    SettingsSearchEntry(l.settingsNormalisationPreamp, normalisation),
+    SettingsSearchEntry(l.settingsNormalisationPreventClipping, normalisation),
 
     SettingsSearchEntry(l.settingsEqualizer, equalizer),
     SettingsSearchEntry(l.settingsEqualizerBassBoost, equalizer),
@@ -102,6 +112,7 @@ List<SettingsSearchEntry> settingsSearchIndex(AppLocalizations l) {
     SettingsSearchEntry(l.settingsLibraryRescan, library),
 
     SettingsSearchEntry(l.settingsDiscord, discord),
+    SettingsSearchEntry(l.settingsDiscordConnect, discord),
     SettingsSearchEntry(l.settingsDiscordShowSong, discord),
     SettingsSearchEntry(l.settingsDiscordShowArt, discord),
     SettingsSearchEntry(l.settingsDiscordShowElapsed, discord),
@@ -151,6 +162,7 @@ String destinationLabel(AppLocalizations l, SettingsDestination d) {
     SettingsDestination.appearance => l.settingsAppearance,
     SettingsDestination.language => l.settingsLanguage,
     SettingsDestination.playback => l.settingsPlayback,
+    SettingsDestination.normalisation => l.settingsPlaybackNormalisation,
     SettingsDestination.equalizer => l.settingsEqualizer,
     SettingsDestination.library => l.settingsLibrary,
     SettingsDestination.discord => l.settingsDiscord,
@@ -167,6 +179,7 @@ String destinationIcon(SettingsDestination d) {
     SettingsDestination.appearance => IconsSheet.appearanceOutlined,
     SettingsDestination.language => IconsSheet.globusOutlined,
     SettingsDestination.playback => IconsSheet.songOutlined,
+    SettingsDestination.normalisation => IconsSheet.volumeOutlined,
     SettingsDestination.equalizer => IconsSheet.equalizerOutlined,
     SettingsDestination.library => IconsSheet.libraryOutlined,
     SettingsDestination.discord => SonoBrands.discord,
@@ -183,6 +196,7 @@ Color destinationAccent(SonoColors c, SettingsDestination d) {
     SettingsDestination.appearance => c.accentPurple,
     SettingsDestination.language => c.accentBlue,
     SettingsDestination.playback => c.accentGreen,
+    SettingsDestination.normalisation => c.accentPurple,
     SettingsDestination.equalizer => c.accentAmber,
     SettingsDestination.library => c.accentTeal,
     SettingsDestination.discord => c.accentLightBlue,

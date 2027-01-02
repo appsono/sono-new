@@ -19,7 +19,6 @@ import 'package:sono/db/database.dart';
 import 'package:sono/services/locale_service.dart';
 import 'package:sono/theme/icons.dart';
 import 'package:sono/theme/theme.dart';
-import 'package:sono/theme/tokens.dart';
 import 'package:sono/widgets/search_field.dart';
 
 import 'package:sono/pages/settings/widgets/settings_group.dart';
@@ -130,9 +129,7 @@ class _SettingsLanguagePageState extends State<SettingsLanguagePage> {
                         child: Text(
                           l.settingsLanguageNoMatches,
                           textAlign: TextAlign.center,
-                          style: TextStyle(
-                            fontFamily: SonoFonts.primary,
-                            fontSize: 13,
+                          style: context.text.bodySmall!.copyWith(
                             color: c.textTertiary,
                           ),
                         ),
