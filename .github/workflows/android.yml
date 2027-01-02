@@ -17,6 +17,10 @@ on:
         description: Sign release builds with the upload keystore
         type: boolean
         default: true
+      shots:
+        description: Screenshot build with SONO_SHOTS
+        type: boolean
+        default: false
       build_name:
         description: Version name override, empty uses pubspec
         type: string
@@ -30,7 +34,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: apk-${{ github.ref }}-${{ inputs.flavor }}-${{ inputs.mode }}
+  group: apk-${{ github.ref }}-${{ inputs.flavor }}-${{ inputs.mode }}-${{ inputs.shots }}
   cancel-in-progress: true
 
 jobs:
@@ -82,12 +86,16 @@ jobs:
         env:
           FLAVOR: ${{ inputs.flavor }}
           MODE: ${{ inputs.mode }}
+          SHOTS: ${{ inputs.shots }}
           BUILD_NAME: ${{ inputs.build_name }}
           BUILD_NUMBER: ${{ inputs.build_number }}
         run: |
           set -euo pipefail
 
           ARGS=("--$MODE" --flavor "$FLAVOR" --dart-define-from-file=env.json)
+          if [ "$SHOTS" = true ]; then
+            ARGS+=(--dart-define=SONO_SHOTS=true)
+          fi
           if [ -n "$BUILD_NAME" ]; then
             ARGS+=("--build-name=$BUILD_NAME")
           fi
@@ -103,12 +111,17 @@ jobs:
         env:
           FLAVOR: ${{ inputs.flavor }}
           MODE: ${{ inputs.mode }}
+          SHOTS: ${{ inputs.shots }}
         run: |
           set -euo pipefail
 
           REF=$(echo "$GITHUB_REF_NAME" | tr '/' '-')
           SHA=$(git rev-parse --short HEAD)
-          echo "name=sono-$FLAVOR-$MODE-$REF-$SHA" >> "$GITHUB_OUTPUT"
+          NAME="sono-$FLAVOR-$MODE-$REF-$SHA"
+          if [ "$SHOTS" = true ]; then
+            NAME+="-shots"
+          fi
+          echo "name=$NAME" >> "$GITHUB_OUTPUT"
 
       - name: Summarize outputs
         run: |
