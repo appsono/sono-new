@@ -700,10 +700,6 @@
     "@settingsLanguageHelpTranslate": {
         "description": "Row that opens the Weblate project where translations are contributed."
     },
-    "settingsLanguageHelpTranslateSubtitle": "Ouvre Weblate dans votre navigateur",
-    "@settingsLanguageHelpTranslateSubtitle": {
-        "description": "Subtitle under the help translate row."
-    },
     "settingsPlaybackSectionTransitions": "Transitions",
     "@settingsPlaybackSectionTransitions": {
         "description": "Section label above gapless, crossfade and fade options on the playback subpage."
@@ -804,10 +800,6 @@
     "settingsEqualizerTitle": "Égaliseur",
     "@settingsEqualizerTitle": {
         "description": "Title of the equalizer subpage and label of the toggle that switches the equalizer on and off. Shorter than the row label, which is 'Equalizer & effects'."
-    },
-    "settingsEqualizerEnableSubtitle": "Appliqué à partir de la chaîne du filtre mpv",
-    "@settingsEqualizerEnableSubtitle": {
-        "description": "Subtitle under the equalizer toggle. mpv is the playback engine and should stay untranslated."
     },
     "settingsEqualizerSectionPreset": "Préréglages",
     "@settingsEqualizerSectionPreset": {
@@ -1092,10 +1084,6 @@
     "@settingsDiscordOnlyWhilePlayingSubtitle": {
         "description": "Subtitle under the only while playing row."
     },
-    "settingsDiscordNote": "Discord Rich Presence fonctionne sans aucune interface. Il s'arrête dès que vous vous déconnectez, rien n'est gardé sur des serveurs.",
-    "@settingsDiscordNote": {
-        "description": "Note explaining how the Discord connection works and that no data is kept remotely."
-    },
     "settingsDiscordPreview": "Aperçu",
     "@settingsDiscordPreview": {
         "description": "Heading of the card showing how the presence will look. Rendered in uppercase."
@@ -1315,10 +1303,6 @@
     "settingsAboutLicences": "Licenses",
     "@settingsAboutLicences": {
         "description": "Row that opens the licence list, covering Sono and every dependency."
-    },
-    "settingsAboutKofiSubtitle": "Paie pour la clé de signature et beaucoup de café",
-    "@settingsAboutKofiSubtitle": {
-        "description": "Subtitle under the Ko-fi row."
     },
     "settingsAboutFooterBuilt": "Construit par mathiiis",
     "@settingsAboutFooterBuilt": {

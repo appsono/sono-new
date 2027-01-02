@@ -810,10 +810,6 @@
     "@settingsLanguageHelpTranslate": {
         "description": "Row that opens the Weblate project where translations are contributed."
     },
-    "settingsLanguageHelpTranslateSubtitle": "Abrir Weblate no seu navegador",
-    "@settingsLanguageHelpTranslateSubtitle": {
-        "description": "Subtitle under the help translate row."
-    },
     "settingsPlaybackSectionTransitions": "Transições",
     "@settingsPlaybackSectionTransitions": {
         "description": "Section label above gapless, crossfade and fade options on the playback subpage."
@@ -1125,10 +1121,6 @@
     "@settingsEqualizerTitle": {
         "description": "Title of the equalizer subpage and label of the toggle that switches the equalizer on and off. Shorter than the row label, which is 'Equalizer & effects'."
     },
-    "settingsEqualizerEnableSubtitle": "Aplicado através da cadeia de filtros do mpv",
-    "@settingsEqualizerEnableSubtitle": {
-        "description": "Subtitle under the equalizer toggle. mpv is the playback engine and should stay untranslated."
-    },
     "settingsEqualizerSectionPreset": "Preset",
     "@settingsEqualizerSectionPreset": {
         "description": "Section label above the preset chips on the equalizer subpage."
@@ -1400,10 +1392,6 @@
     "@settingsDiscordOnlyWhilePlayingSubtitle": {
         "description": "Subtitle under the only while playing row."
     },
-    "settingsDiscordNote": "A presença funciona por meio de uma sessão headless. Ela para assim que você se desconecta e nada é armazenado em um servidor.",
-    "@settingsDiscordNote": {
-        "description": "Note explaining how the Discord connection works and that no data is kept remotely."
-    },
     "settingsDiscordPreview": "Preview",
     "@settingsDiscordPreview": {
         "description": "Heading of the card showing how the presence will look. Rendered in uppercase."
@@ -1625,10 +1613,6 @@
         "description": "Row that opens the licence list, covering Sono and every dependency."
     },
     "settingsAboutKofi": "Me ajude",
-    "settingsAboutKofiSubtitle": "Pagar pela chave de assinatura e um monte de café",
-    "@settingsAboutKofiSubtitle": {
-        "description": "Subtitle under the Ko-fi row."
-    },
     "settingsAboutFooterBuilt": "Feito por mathiiiiiis",
     "@settingsAboutFooterBuilt": {
         "description": "First footer line on the about page. The name is a username and stays as is."
